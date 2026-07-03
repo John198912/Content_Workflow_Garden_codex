@@ -1,0 +1,323 @@
+/* ─── Coldopen Chapter — newsroom theme ─── */
+.co-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+}
+
+/* ─── Layout helpers ─── */
+.co-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.co-overlay-right {
+  position: absolute;
+  right: 120px;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: right;
+}
+
+/* ─── Typography ─── */
+.co-hook {
+  font-family: var(--font-body);
+  font-size: 36px;
+  color: var(--text-mute);
+  margin-bottom: 20px;
+}
+
+.co-thesis {
+  font-family: var(--font-display-cn);
+  font-size: 96px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.25;
+  letter-spacing: var(--track-tight);
+}
+
+.co-subthesis {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 400;
+  color: var(--text-mute);
+  margin-top: 12px;
+}
+
+.co-bridge {
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.co-bridge-sub {
+  font-family: var(--font-body);
+  font-size: 34px;
+  color: var(--text-mute);
+  margin-top: 16px;
+}
+
+.co-accent-text {
+  color: var(--accent);
+}
+
+/* ─── SVG text ─── */
+.co-accent-svg {
+  fill: var(--accent);
+}
+
+/* ─── Highlight numbers (step 5 overlay) ─── */
+.co-highlight-label {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  margin: 0;
+}
+
+.co-highlight-num {
+  font-family: var(--hero-num-font);
+  font-style: var(--hero-num-style);
+  font-weight: var(--hero-num-weight);
+  font-size: 220px;
+  color: var(--accent);
+  line-height: 0.85;
+  letter-spacing: var(--hero-num-track);
+  margin: 4px 0;
+}
+
+/* ─── Timeline SVG ─── */
+.co-timeline-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.co-timeline-line {
+  stroke: var(--rule);
+  stroke-width: 2px;
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  transition: stroke-dashoffset 1800ms var(--ease-expo);
+}
+
+.co-timeline-line.co-drawn {
+  stroke-dashoffset: 0;
+}
+
+/* ─── Timeline nodes ─── */
+.co-node {
+  opacity: 0;
+  transition: opacity 600ms var(--ease-quart);
+}
+
+.co-node.co-node-visible {
+  opacity: 1;
+}
+
+.co-node-dot {
+  fill: var(--text);
+  transition: r 500ms var(--ease-overshoot), fill 500ms var(--ease-quart);
+}
+
+.co-node-dot.co-node-accent {
+  fill: var(--accent);
+  filter: drop-shadow(0 0 8px var(--accent-glow));
+}
+
+.co-node-label {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 600;
+  fill: var(--accent);
+  letter-spacing: 0.06em;
+}
+
+.co-node-event {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 700;
+  fill: var(--text);
+}
+
+.co-node-sub {
+  font-family: var(--font-body);
+  font-size: 20px;
+  fill: var(--text-mute);
+  font-style: italic;
+}
+
+/* ─── 4-day segment ─── */
+.co-segment-accent {
+  stroke: var(--accent);
+  stroke-width: 5px;
+  stroke-linecap: round;
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  animation: co-draw-segment 800ms var(--ease-expo) forwards;
+  animation-delay: 400ms;
+}
+
+@keyframes co-draw-segment {
+  to { stroke-dashoffset: 0; }
+}
+
+.co-segment-label {
+  font-family: var(--hero-num-font);
+  font-style: var(--hero-num-style);
+  font-weight: var(--hero-num-weight);
+  font-size: 40px;
+  fill: var(--accent);
+  letter-spacing: var(--hero-num-track);
+}
+
+/* ─── Headline cards (step 6) ─── */
+.co-headline-group {
+  opacity: 0;
+  transition: opacity 700ms var(--ease-quart);
+}
+
+.co-headline-group.co-card-enter {
+  opacity: 1;
+}
+
+.co-headline-card {
+  fill: var(--surface-2);
+  stroke: var(--rule);
+  stroke-width: 1px;
+}
+
+.co-headline-source {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  fill: var(--text-mute);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.co-headline-text {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 700;
+  fill: var(--text);
+}
+
+/* ─── Finale (step 7) ─── */
+.co-finale-group {
+  animation: co-finale-in 500ms var(--ease-quart) forwards;
+}
+
+@keyframes co-finale-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.co-triangle {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 2px;
+  stroke-dasharray: 1600;
+  stroke-dashoffset: 1600;
+  animation: co-draw-triangle 1400ms var(--ease-expo) forwards;
+}
+
+@keyframes co-draw-triangle {
+  to { stroke-dashoffset: 0; }
+}
+
+.co-triangle-dot {
+  fill: var(--text);
+  animation: co-dot-pulse 600ms var(--ease-overshoot) forwards;
+  animation-delay: 1000ms;
+  opacity: 0;
+}
+
+.co-triangle-dot.co-triangle-dot-accent {
+  fill: var(--accent);
+  filter: drop-shadow(0 0 12px var(--accent-glow));
+}
+
+@keyframes co-dot-pulse {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.co-final-top {
+  font-family: var(--font-body);
+  font-size: 32px;
+  fill: var(--text-mute);
+  text-anchor: middle;
+}
+
+.co-final-main {
+  font-family: var(--font-display-cn);
+  font-size: 80px;
+  font-weight: 700;
+  fill: var(--text);
+  text-anchor: middle;
+  letter-spacing: var(--track-tight);
+}
+
+.co-final-rule-svg {
+  stroke: var(--accent);
+  stroke-width: 2px;
+  stroke-dasharray: 480;
+  stroke-dashoffset: 480;
+  animation: co-draw-rule 800ms var(--ease-expo) forwards;
+  animation-delay: 600ms;
+}
+
+@keyframes co-draw-rule {
+  to { stroke-dashoffset: 0; }
+}
+
+.co-final-sub-svg {
+  font-family: var(--font-body);
+  font-size: 26px;
+  fill: var(--text-2);
+  text-anchor: middle;
+}
+
+/* ─── Shared animations ─── */
+.co-fade-in {
+  animation: co-fade 600ms var(--ease-quart) both;
+}
+
+.co-fade-in-delay {
+  animation: co-fade 600ms var(--ease-quart) both;
+  animation-delay: 300ms;
+}
+
+.co-fade-in-slow {
+  animation: co-fade 900ms var(--ease-quart) both;
+  animation-delay: 500ms;
+}
+
+@keyframes co-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.co-rise-in {
+  animation: co-rise 700ms var(--ease-expo) both;
+}
+
+.co-rise-in-delay {
+  animation: co-rise 700ms var(--ease-expo) both;
+  animation-delay: 200ms;
+}
+
+@keyframes co-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}

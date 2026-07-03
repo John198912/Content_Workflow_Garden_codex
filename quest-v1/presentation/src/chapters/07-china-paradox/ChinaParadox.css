@@ -1,0 +1,578 @@
+/* Chapter 7 · china-paradox — CSS prefix: .cp- */
+
+/* ═══ shared ═══ */
+.cp-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+  box-sizing: border-box;
+  gap: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cp-kicker {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cp-rule {
+  flex: 1;
+  width: 100%;
+}
+
+.cp-source {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.cp-accent { color: var(--accent); }
+.cp-ink { color: var(--text); }
+.cp-mute { color: var(--text-mute); }
+
+.cp-triple-suffix { font-size: 48px; }
+
+.cp-num-pop {
+  opacity: 0;
+  transform: scale(0.8);
+  animation: cp-num-pop 600ms var(--ease-overshoot) forwards;
+  animation-delay: calc(var(--i, 0) * 200ms + 300ms);
+}
+@keyframes cp-num-pop {
+  60% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ═══ step 0: 三高并存 — 数字计数 + clip 擦除 ═══ */
+.cp-triple-scene {
+  gap: 24px;
+}
+
+.cp-triple-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.cp-triple-numbers {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cp-triple-row {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+  clip-path: inset(0 0 100% 0);
+  animation: cp-wipe-down 700ms var(--ease-quart) forwards;
+  animation-delay: calc(var(--i, 0) * 200ms);
+}
+.cp-triple-row:last-child { border-bottom: none; }
+
+.cp-triple-row--warn::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+  flex-shrink: 0;
+  margin-right: -20px;
+}
+
+@keyframes cp-wipe-down {
+  to { clip-path: inset(0 0 0 0); }
+}
+
+.cp-triple-num {
+  font-size: 80px;
+  line-height: 1;
+  min-width: 220px;
+  text-align: right;
+}
+.cp-triple-num.cp-ink { color: var(--text); }
+.cp-triple-num.cp-accent { color: var(--accent); }
+
+.cp-triple-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cp-triple-desc {
+  font-family: var(--font-body);
+  font-size: 26px;
+  color: var(--text-2);
+  margin: 0;
+  line-height: 1.3;
+}
+.cp-triple-desc.cp-accent { color: var(--accent); }
+
+.cp-triple-note {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-faint);
+  letter-spacing: 0.06em;
+}
+.cp-triple-note.cp-accent { color: var(--accent); }
+
+.cp-triple-hero {
+  text-align: center;
+  margin-top: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+
+.cp-hero-title {
+  font-family: var(--font-display-cn);
+  font-size: 80px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.cp-hero-sub {
+  font-family: var(--font-body);
+  font-size: 22px;
+  color: var(--text-mute);
+  margin: 14px 0 0;
+  font-style: italic;
+}
+
+/* ═══ step 1: 场景信任差距 — 双柱垂直生长 ═══ */
+.cp-trust-scene {
+  gap: 20px;
+}
+
+.cp-trust-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.cp-trust-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+  justify-content: center;
+}
+
+.cp-trust-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 48px;
+  justify-content: center;
+  flex: 1;
+}
+
+.cp-trust-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.cp-trust-group-label {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--text-2);
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+.cp-trust-group-label.cp-accent { color: var(--accent); }
+
+.cp-trust-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.cp-trust-bar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: cp-bar-rise 600ms var(--ease-expo) forwards;
+  animation-delay: calc(var(--i, 0) * 200ms + 200ms);
+}
+@keyframes cp-bar-rise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cp-trust-bar-num {
+  font-size: 64px;
+  line-height: 1;
+}
+.cp-trust-bar-num.cp-ink { color: var(--text); }
+.cp-trust-bar-num.cp-accent { color: var(--accent); }
+
+.cp-trust-bar-track {
+  width: 72px;
+  height: 240px;
+  background: var(--surface-3);
+  position: relative;
+  overflow: hidden;
+}
+
+.cp-trust-bar-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  animation: cp-bar-v-grow 1s var(--ease-expo) forwards;
+  animation-delay: calc(var(--i, 0) * 200ms + 500ms);
+}
+@keyframes cp-bar-v-grow {
+  to { height: var(--h, 50%); }
+}
+
+.cp-bar-ink { background: var(--text); }
+.cp-bar-accent { background: var(--accent); }
+
+.cp-trust-bar-label {
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-2);
+  margin: 0;
+  text-align: center;
+}
+
+.cp-trust-divider {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  height: 320px;
+}
+
+.cp-trust-gap {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+  padding: 8px 16px;
+  border: 1px solid var(--accent);
+  opacity: 0;
+  transform: scale(0.8);
+  animation: cp-gap-in 600ms var(--ease-overshoot) forwards;
+  animation-delay: 1000ms;
+}
+@keyframes cp-gap-in {
+  60% { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.cp-trust-caption {
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--text-mute);
+  text-align: center;
+  margin: 0;
+  font-style: italic;
+}
+
+/* ═══ step 2: Z世代 — stamp 弹出 + 水平生长条 ═══ */
+.cp-gen-scene {
+  gap: 24px;
+}
+
+.cp-gen-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.cp-gen-body {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  flex: 1;
+  justify-content: center;
+}
+
+.cp-gen-compare {
+  display: flex;
+  align-items: stretch;
+  gap: 40px;
+  width: 100%;
+}
+
+.cp-gen-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+}
+
+.cp-gen-num {
+  font-size: 88px;
+  line-height: 1;
+}
+.cp-gen-num.cp-ink { color: var(--text); }
+.cp-gen-num.cp-accent { color: var(--accent); }
+
+.cp-gen-label {
+  font-family: var(--font-body);
+  font-size: 22px;
+  color: var(--text-2);
+  margin: 0;
+  text-align: center;
+}
+.cp-gen-label.cp-accent { color: var(--accent); }
+
+.cp-gen-bar-track {
+  width: 100%;
+  max-width: 360px;
+  height: 12px;
+  background: var(--surface-3);
+  position: relative;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.cp-gen-bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0;
+  animation: cp-bar-h-grow 1s var(--ease-expo) forwards;
+  animation-delay: 700ms;
+}
+@keyframes cp-bar-h-grow {
+  to { width: var(--w, 50%); }
+}
+
+.cp-gen-center {
+  display: flex;
+  align-items: center;
+}
+
+.cp-gen-vs {
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--text-faint);
+  font-style: italic;
+  white-space: nowrap;
+}
+
+/* stamp-in animation */
+.cp-stamp-in {
+  opacity: 0;
+  transform: scale(0.8);
+  animation: cp-stamp 600ms var(--ease-overshoot) forwards;
+  animation-delay: calc(var(--i, 0) * 200ms + 300ms);
+}
+@keyframes cp-stamp {
+  60% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.cp-gen-conclusion {
+  text-align: center;
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+}
+
+.cp-gen-conclusion-text {
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.cp-gen-conclusion-text .cp-accent { color: var(--accent); }
+
+.cp-gen-sub {
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--text-mute);
+  margin: 12px 0 0;
+  font-style: italic;
+}
+
+/* ═══ step 3: 东西方对比 — 左右分栏滑入 ═══ */
+.cp-ew-scene {
+  gap: 28px;
+}
+
+.cp-ew-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.cp-ew-body {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  flex: 1;
+  justify-content: center;
+}
+
+.cp-ew-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+  padding: 32px 40px;
+  text-align: center;
+}
+
+.cp-ew-tag {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--text-mute);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.cp-ew-tag.cp-accent { color: var(--accent); }
+
+.cp-ew-quote {
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.cp-ew-quote.cp-mute { color: var(--text-mute); }
+.cp-ew-quote.cp-accent { color: var(--accent); }
+
+.cp-ew-rule {
+  width: 60px;
+  height: 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+.cp-ew-rule-accent {
+  border-top: 2px solid var(--accent);
+}
+
+.cp-ew-desc {
+  font-family: var(--font-body);
+  font-size: 26px;
+  color: var(--text-2);
+  margin: 0;
+  font-style: italic;
+}
+
+.cp-ew-detail {
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-faint);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.cp-ew-divider {
+  width: 1px;
+  background: var(--rule);
+  align-self: stretch;
+}
+
+/* slide animations */
+.cp-slide-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  animation: cp-slide-left 700ms var(--ease-expo) forwards;
+  animation-delay: 200ms;
+}
+@keyframes cp-slide-left {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.cp-slide-right {
+  opacity: 0;
+  transform: translateX(60px);
+  animation: cp-slide-right 700ms var(--ease-expo) forwards;
+  animation-delay: 400ms;
+}
+@keyframes cp-slide-right {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ═══ step 4: 共同点 — MaskReveal + letter-stagger ═══ */
+.cp-common-scene {
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+}
+
+.cp-common-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display-cn);
+  font-size: 200px;
+  font-weight: 700;
+  color: var(--text-ghost);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;
+  letter-spacing: -0.03em;
+  opacity: 0.4;
+}
+
+.cp-common-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  text-align: center;
+}
+
+.cp-common-kicker {
+  color: var(--accent);
+}
+
+.cp-common-hero {
+  font-family: var(--font-display-cn);
+  font-size: 88px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cp-common-sub {
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.cp-common-sub .cp-accent { color: var(--accent); }

@@ -1,0 +1,29 @@
+{
+  "id": "midnight-press-v2",
+  "name": "Midnight Press v2",
+  "nameZh": "暗色印刷·动态",
+  "description": "V2 upgrade of Midnight Press with Vizplainer-inspired dynamic effects. Cinematic glow breathes, embers float, spotlight focuses the eye. Same warm espresso dark + hot orange DNA, now with living atmosphere.",
+  "descriptionZh": "Midnight Press 动态升级版。参考 Vizplainer 动效哲学：呼吸发光、火星漂浮、聚光聚焦。保留暖色 espresso 暗底 + 火热橙 DNA，赋予电影感生命力。",
+  "mood": [
+    "dark",
+    "cinematic",
+    "terminal",
+    "developer",
+    "warm",
+    "dynamic",
+    "atmospheric"
+  ],
+  "bestFor": [
+    "开发者教程",
+    "AI / 工具评测",
+    "极客向产品介绍",
+    "技术 deep dive",
+    "戏剧性产品发布"
+  ],
+  "preview": {
+    "shell": "#0d0b09",
+    "surface": "#1a1714",
+    "text": "#f5f0e5",
+    "accent": "#ff4a2b"
+  }
+}

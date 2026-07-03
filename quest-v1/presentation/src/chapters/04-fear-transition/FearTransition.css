@@ -1,0 +1,188 @@
+/* Chapter 4 · fear-transition — CSS prefix: .ft- */
+
+/* ═══ shared ═══ */
+.ft-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+  box-sizing: border-box;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ft-rule { flex: 1; width: 100%; }
+.ft-accent { color: var(--accent); }
+
+/* shared animations */
+.ft-stamp-in {
+  opacity: 0;
+  transform: scale(0.8);
+  animation: ft-stamp 600ms var(--ease-overshoot) forwards;
+  animation-delay: calc(var(--i, 0) * 200ms + 2.5s);
+}
+@keyframes ft-stamp {
+  60% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ═══ step 0: 三层恐惧灰化 ═══ */
+.ft-gray-scene {
+  align-items: stretch;
+  gap: 20px;
+}
+
+.ft-gray-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ft-gray-kicker {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.ft-gray-labels {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  flex: 1;
+  justify-content: center;
+}
+
+.ft-fear-label {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  opacity: 0;
+  animation: ft-fade-gray 3s var(--ease-quart) forwards;
+  animation-delay: calc(var(--i, 0) * 400ms + 300ms);
+}
+
+@keyframes ft-fade-gray {
+  0% { opacity: 0; transform: translateY(20px); }
+  15% { opacity: 1; transform: translateY(0); }
+  40% { opacity: 1; }
+  100% { opacity: 0.35; }
+}
+
+.ft-label-fade {
+  opacity: 1;
+  animation: ft-label-dim 800ms var(--ease-quart) forwards;
+  animation-delay: calc(var(--i, 0) * 300ms);
+}
+@keyframes ft-label-dim {
+  to { opacity: 0.3; }
+}
+
+.ft-dim-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  animation: ft-bg-dim 1s 500ms var(--ease-quart) forwards;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes ft-bg-dim {
+  to { background: color-mix(in srgb, var(--text) 8%, transparent); }
+}
+
+.ft-fear-num {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  color: var(--text-faint);
+  letter-spacing: 0.06em;
+}
+
+.ft-fear-text {
+  font-family: var(--font-display-cn);
+  font-size: 88px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.ft-gray-note {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  text-align: center;
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+  line-height: 1.3;
+}
+
+/* ═══ step 1: 分界线 + 大字标语 ═══ */
+.ft-divide-scene {
+  align-items: stretch;
+  gap: 24px;
+}
+
+.ft-divide-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ft-divide-kicker {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.ft-divide-line {
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: center;
+  animation: ft-line-grow 1.2s var(--ease-expo) forwards;
+  animation-delay: 200ms;
+}
+
+@keyframes ft-line-grow {
+  to { transform: scaleX(1); }
+}
+
+.ft-divide-mask {
+  display: block !important;
+  text-align: center;
+}
+
+.ft-divide-headline {
+  font-family: var(--font-display-cn);
+  font-size: 88px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.ft-divide-sub {
+  font-family: var(--font-body);
+  font-size: 26px;
+  color: var(--text-mute);
+  margin: 0;
+  text-align: center;
+  font-style: italic;
+}

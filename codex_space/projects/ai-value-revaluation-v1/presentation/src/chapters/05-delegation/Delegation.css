@@ -1,0 +1,168 @@
+.avd-scene {
+  width: 100%;
+  height: 100%;
+  padding: 82px 104px;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-display-cn);
+}
+
+.avd-split {
+  height: 100%;
+  display: grid;
+  align-content: center;
+  gap: 46px;
+}
+
+.avd-split h1 {
+  margin: 0;
+  font-size: 96px;
+}
+
+.avd-donuts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 42px;
+}
+
+.avd-donuts article {
+  position: relative;
+  min-height: 430px;
+  padding: 44px;
+  border: 2px solid var(--text);
+  background: var(--surface-2);
+}
+
+.avd-donuts b {
+  color: var(--accent);
+  font-family: var(--font-display-en);
+  font-size: 132px;
+}
+
+.avd-donuts span {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 40px;
+}
+
+.avd-donuts i {
+  position: absolute;
+  right: 54px;
+  bottom: 54px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 28px solid var(--accent);
+  border-left-color: color-mix(in srgb, var(--accent) 16%, transparent);
+  animation: avdTurn 1s ease both;
+}
+
+.avd-donuts .exec {
+  border-color: color-mix(in srgb, var(--accent) 22%, transparent);
+  border-top-color: var(--accent);
+}
+
+.avd-split footer {
+  justify-self: start;
+  padding: 22px 36px;
+  background: var(--accent);
+  color: var(--surface);
+  font-size: 48px;
+}
+
+.avd-building {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 26px 50px;
+  align-items: stretch;
+}
+
+.avd-button {
+  grid-row: 1 / -1;
+  place-self: center;
+  padding: 34px 46px;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  font-size: 64px;
+  box-shadow: 16px 16px 0 color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.avd-building article {
+  padding: 46px;
+  border: 1px solid var(--rule);
+  background: var(--surface-2);
+  opacity: 0.28;
+}
+
+.avd-building article.is-on {
+  opacity: 1;
+  border-color: var(--text);
+}
+
+.avd-building span,
+.avd-ruler span {
+  font-family: var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+  font-size: 22px;
+}
+
+.avd-building b {
+  display: block;
+  margin-top: 70px;
+  font-size: 72px;
+  line-height: 1.08;
+}
+
+.avd-ruler {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 42px;
+}
+
+.avd-ruler article {
+  min-height: 520px;
+  padding: 52px;
+  border: 2px solid var(--text);
+  background: var(--surface-2);
+}
+
+.avd-ruler b {
+  display: block;
+  margin-top: 118px;
+  font-size: 82px;
+  line-height: 1.06;
+}
+
+.avd-ruler .old {
+  opacity: 0.5;
+}
+
+.avd-ruler .old::after {
+  content: "";
+  display: block;
+  margin-top: -86px;
+  height: 10px;
+  background: var(--accent);
+  transform: rotate(-7deg);
+}
+
+.avd-ruler .new {
+  box-shadow: 22px 22px 0 color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.avd-ruler .new b {
+  color: var(--accent);
+}
+
+@keyframes avdTurn {
+  from {
+    transform: rotate(-120deg);
+  }
+}
+

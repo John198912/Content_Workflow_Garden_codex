@@ -1,0 +1,849 @@
+/* ═══════════════════════════════════════════
+   StructuralRoots 章节样式 — newsroom-v2
+   前缀: .sr-
+   ═══════════════════════════════════════════ */
+
+.sr-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+}
+
+.sr-accent {
+  color: var(--accent);
+  font-style: normal;
+}
+
+/* ═══ Step 0: 转场 ═══ */
+.sr-transition {
+  width: 100%;
+  max-width: 1200px;
+  text-align: center;
+  animation: sr-fade-in 0.6s var(--ease-quart) both;
+}
+
+/* 五线汇聚 — 五种结构力量的视觉隐喻 */
+.sr-converge-lines {
+  position: relative;
+  width: 100%;
+  height: 56px;
+  margin-bottom: 8px;
+}
+
+.sr-converge-line {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  height: 56px;
+  background: var(--text-faint);
+  transform-origin: bottom center;
+  opacity: 0;
+  animation: sr-converge 0.7s var(--ease-quart) both;
+}
+
+.sr-converge-line:nth-child(1) { --rot: -32deg; animation-delay: 0.45s; }
+.sr-converge-line:nth-child(2) { --rot: -16deg; animation-delay: 0.50s; }
+.sr-converge-line:nth-child(3) { --rot: 0deg;   animation-delay: 0.55s; }
+.sr-converge-line:nth-child(4) { --rot: 16deg;  animation-delay: 0.60s; }
+.sr-converge-line:nth-child(5) { --rot: 32deg;  animation-delay: 0.65s; }
+
+.sr-transition-question {
+  font-family: var(--font-display-cn);
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+  margin: 0 0 20px;
+  letter-spacing: -0.01em;
+  animation: sr-rise-up 0.6s var(--ease-quart) 0.1s both;
+}
+
+.sr-transition-answer {
+  font-family: var(--font-body);
+  font-size: 26px;
+  line-height: 1.6;
+  color: var(--text-mute);
+  margin: 0 0 32px;
+  animation: sr-rise-up 0.5s var(--ease-quart) 0.25s both;
+}
+
+.sr-transition-rule {
+  width: 80px;
+  height: 2px;
+  background: var(--text);
+  margin: 0 auto 28px;
+  animation: sr-rule-grow 0.5s var(--ease-quart) 0.4s both;
+}
+
+.sr-transition-forces {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-2);
+  margin: 0;
+  animation: sr-rise-up 0.5s var(--ease-quart) 0.55s both;
+}
+
+/* ═══ Step 1: 范·赫内普 通过仪式 ═══ */
+.sr-rite {
+  width: 100%;
+  max-width: 1300px;
+}
+
+.sr-rite-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 8px;
+  animation: sr-fade-in 0.4s var(--ease-quart) both;
+}
+
+.sr-rite-num {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sr-rite-title {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sr-rite-name {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 4px;
+  animation: sr-fade-in 0.4s var(--ease-quart) 0.1s both;
+}
+
+.sr-rite-name-cn {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sr-rite-name-en {
+  font-family: var(--font-display-en);
+  font-size: 16px;
+  font-style: italic;
+  color: var(--text-faint);
+}
+
+.sr-rite-sub {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text-mute);
+  margin-bottom: 32px;
+  animation: sr-fade-in 0.4s var(--ease-quart) 0.15s both;
+}
+
+.sr-rite-stages {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.sr-rite-stage {
+  flex: 1;
+  padding: 24px 20px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  text-align: center;
+  opacity: 0;
+  animation: sr-rise-up 0.5s var(--ease-quart) both;
+}
+
+.sr-rite-stage-done {
+  animation-delay: 0.2s;
+  opacity: 0.6;
+}
+
+.sr-rite-stage-liminal {
+  animation-delay: 0.35s;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.sr-rite-stage-future {
+  animation-delay: 0.5s;
+  opacity: 0.4;
+}
+
+.sr-rite-stage-label {
+  display: block;
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.sr-rite-stage-liminal .sr-rite-stage-label { color: var(--accent); }
+
+.sr-rite-stage-desc {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text-mute);
+}
+
+.sr-rite-arrow {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--text-faint);
+}
+
+/* 横线时间轴 + 3 节点 + "你在这里" */
+.sr-rite-timeline {
+  position: relative;
+  width: 80%;
+  max-width: 800px;
+  margin: 0 auto 32px;
+  padding-top: 28px;
+}
+
+.sr-rite-timeline-track {
+  width: 100%;
+  height: 2px;
+  background: var(--rule);
+  transform-origin: left center;
+  animation: sr-timeline-draw 0.7s var(--ease-quart) 0.4s both;
+}
+
+.sr-rite-timeline-nodes {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -7px;
+  padding: 0 calc(100% / 6);
+}
+
+.sr-rite-timeline-node {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--rule);
+  position: relative;
+  opacity: 0;
+  animation: sr-rise-up 0.4s var(--ease-quart) both;
+}
+
+.sr-rite-timeline-node-done {
+  animation-delay: 0.7s;
+  opacity: 0.5;
+}
+
+.sr-rite-timeline-node-liminal {
+  animation-delay: 0.85s;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.sr-rite-timeline-node-future {
+  animation-delay: 1s;
+  opacity: 0.3;
+}
+
+.sr-rite-timeline-here {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  opacity: 0;
+  animation: sr-rise-up 0.4s var(--ease-quart) 1.1s both;
+}
+
+.sr-rite-note {
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--text-2);
+  text-align: center;
+  margin: 0;
+  animation: sr-rise-up 0.5s var(--ease-quart) 0.65s both;
+}
+
+/* ═══ Step 2: 63% 太快 ═══ */
+.sr-fast {
+  width: 100%;
+  max-width: 1100px;
+  text-align: center;
+}
+
+.sr-fast-source {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-faint);
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
+  animation: sr-fade-in 0.4s var(--ease-quart) both;
+}
+
+.sr-fast-hero {
+  margin-bottom: 8px;
+  animation: sr-scale-in 0.5s var(--ease-overshoot) 0.1s both;
+}
+
+.sr-fast-num {
+  font-family: var(--font-display-en);
+  font-size: 140px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text);
+  letter-spacing: -0.04em;
+}
+
+.sr-fast-unit {
+  font-family: var(--font-display-en);
+  font-size: 56px;
+  font-style: normal;
+  color: var(--text-mute);
+}
+
+.sr-fast-label {
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  color: var(--text-2);
+  margin-bottom: 24px;
+}
+
+.sr-fast-rule {
+  width: 60px;
+  height: 2px;
+  background: var(--accent);
+  margin: 0 auto 24px;
+  animation: sr-rule-grow 0.5s var(--ease-quart) 0.3s both;
+}
+
+.sr-fast-punch {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text);
+  margin: 0 0 24px;
+  animation: sr-rise-up 0.5s var(--ease-quart) 0.4s both;
+}
+
+.sr-fast-quote {
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-2);
+  margin: 0;
+  animation: sr-rise-up 0.5s var(--ease-quart) 0.55s both;
+}
+
+/* ═══ Step 3: 技术时钟 vs 人类时钟 ═══ */
+.sr-clock {
+  width: 100%;
+  max-width: 1300px;
+}
+
+.sr-clock-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 8px;
+  animation: sr-fade-in 0.4s var(--ease-quart) both;
+}
+
+.sr-clock-num {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sr-clock-title {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sr-clock-compare {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  justify-content: center;
+  margin: 36px 0;
+}
+
+.sr-clock-side {
+  flex: 1;
+  padding: 32px 24px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  text-align: center;
+  opacity: 0;
+  animation: sr-rise-up 0.5s var(--ease-quart) both;
+}
+
+.sr-clock-side-tech { animation-delay: 0.15s; }
+.sr-clock-side-human { animation-delay: 0.3s; }
+
+.sr-clock-name {
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.sr-clock-cycle {
+  font-family: var(--font-display-en);
+  font-size: 84px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+
+.sr-clock-side-tech .sr-clock-cycle { color: var(--accent); }
+
+.sr-clock-desc {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text-mute);
+}
+
+.sr-clock-vs {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--text-faint);
+  animation: sr-fade-in 0.4s var(--ease-quart) 0.45s both;
+}
+
+.sr-clock-punch {
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-2);
+  text-align: center;
+  margin: 0;
+  animation: sr-rise-up 0.5s var(--ease-quart) 0.6s both;
+}
+
+/* ═══ Step 4: 双重叙事撕裂 ═══ */
+.sr-narrative {
+  width: 100%;
+  max-width: 1300px;
+}
+
+.sr-narrative-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 8px;
+  animation: sr-fade-in 0.4s var(--ease-quart) both;
+}
+
+.sr-narrative-num {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sr-narrative-title {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sr-narrative-voices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 28px 0;
+}
+
+.sr-narrative-voice {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  padding: 14px 20px;
+  background: var(--surface-2);
+  border-left: 3px solid var(--rule);
+  opacity: 0;
+  animation: sr-row-in 0.4s var(--ease-quart) both;
+}
+
+.sr-narrative-voice:nth-child(1) { animation-delay: 0.15s; }
+.sr-narrative-voice:nth-child(2) { animation-delay: 0.3s; }
+.sr-narrative-voice:nth-child(3) { animation-delay: 0.45s; }
+
+.sr-narrative-who {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-faint);
+  letter-spacing: 0.05em;
+  min-width: 130px;
+}
+
+.sr-narrative-what {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.sr-narrative-bourdieu {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--surface-2);
+  border-left: 3px solid var(--accent);
+  animation: sr-rise-up 0.5s var(--ease-quart) 0.65s both;
+}
+
+.sr-narrative-bourdieu-name {
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  min-width: 70px;
+}
+
+.sr-narrative-bourdieu-text {
+  font-family: var(--font-body);
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+/* ═══ Step 5: 韩炳哲 + 48% ═══ */
+.sr-youth {
+  width: 100%;
+  max-width: 1300px;
+}
+
+.sr-youth-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 8px;
+  animation: sr-fade-in 0.4s var(--ease-quart) both;
+}
+
+.sr-youth-num {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sr-youth-title {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sr-youth-data {
+  display: flex;
+  gap: 20px;
+  align-items: baseline;
+  margin: 28px 0;
+  animation: sr-rise-up 0.5s var(--ease-quart) 0.15s both;
+}
+
+.sr-youth-num-big {
+  font-family: var(--font-display-en);
+  font-size: 100px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text);
+  letter-spacing: -0.04em;
+}
+
+.sr-youth-unit {
+  font-family: var(--font-display-en);
+  font-size: 40px;
+  font-style: normal;
+  color: var(--text-mute);
+}
+
+.sr-youth-label {
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  color: var(--text-2);
+}
+
+.sr-youth-han {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--surface-2);
+  border-left: 3px solid var(--rule);
+  margin-bottom: 24px;
+  animation: sr-rise-up 0.5s var(--ease-quart) 0.35s both;
+}
+
+.sr-youth-han-name {
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  min-width: 70px;
+}
+
+.sr-youth-han-text {
+  font-family: var(--font-body);
+  font-size: 26px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.sr-youth-punch {
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-2);
+  margin: 0;
+  animation: sr-rise-up 0.5s var(--ease-quart) 0.55s both;
+}
+
+/* ═══ Step 6: 赵汀阳 token化 ═══ */
+.sr-token {
+  width: 100%;
+  max-width: 1300px;
+}
+
+.sr-token-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 8px;
+  animation: sr-fade-in 0.4s var(--ease-quart) both;
+}
+
+.sr-token-num {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sr-token-title {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sr-token-name {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 20px;
+  animation: sr-fade-in 0.4s var(--ease-quart) 0.1s both;
+}
+
+.sr-token-name-cn {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sr-token-name-sub {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text-mute);
+}
+
+/* token 流转动画 — token 从人手中滑向 AI 系统 */
+.sr-token-flow {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 24px;
+  height: 12px;
+  align-items: center;
+}
+
+.sr-token-flow-particle {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-faint);
+  animation: sr-token-flow 2s var(--ease-quart) infinite;
+}
+
+.sr-token-flow-particle:nth-child(1) { animation-delay: 0s; }
+.sr-token-flow-particle:nth-child(2) { animation-delay: 0.4s; }
+.sr-token-flow-particle:nth-child(3) { animation-delay: 0.8s; }
+
+.sr-token-insight {
+  font-family: var(--font-body);
+  font-size: 26px;
+  line-height: 1.7;
+  color: var(--text-mute);
+  margin-bottom: 28px;
+  padding: 20px 24px;
+  background: var(--surface-2);
+  border-left: 3px solid var(--rule);
+  animation: sr-rise-up 0.5s var(--ease-quart) 0.2s both;
+}
+
+.sr-token-punch {
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-2);
+  margin: 0;
+  animation: sr-rise-up 0.5s var(--ease-quart) 0.45s both;
+}
+
+/* ═══ Step 7: 总结 ═══ */
+.sr-summary {
+  width: 100%;
+  max-width: 1300px;
+  text-align: center;
+  animation: sr-fade-in 0.6s var(--ease-quart) both;
+}
+
+.sr-summary-rule {
+  width: 60px;
+  height: 2px;
+  background: var(--text);
+  margin: 0 auto;
+}
+
+.sr-summary-rule:first-child {
+  margin-bottom: 40px;
+  animation: sr-rule-grow 0.5s var(--ease-quart) 0.15s both;
+}
+
+.sr-summary-rule:last-child {
+  margin-top: 40px;
+  animation: sr-rule-grow 0.5s var(--ease-quart) 0.65s both;
+}
+
+.sr-summary-list {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: baseline;
+  margin-bottom: 28px;
+  animation: sr-rise-up 0.5s var(--ease-quart) 0.3s both;
+}
+
+.sr-summary-item {
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.sr-summary-dot {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--text-faint);
+}
+
+.sr-summary-text {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-2);
+  margin: 0;
+  animation: sr-rise-up 0.5s var(--ease-quart) 0.45s both;
+}
+
+/* ═══ Keyframes ═══ */
+@keyframes sr-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sr-rise-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sr-scale-in {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes sr-rule-grow {
+  from { width: 0; opacity: 0; }
+  to { width: 60px; opacity: 1; }
+}
+
+@keyframes sr-row-in {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ── 独有 keyframe: 五线汇聚 (Step 0) ── */
+@keyframes sr-converge {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) rotate(var(--rot, 0deg)) scaleY(0);
+  }
+  to {
+    opacity: 0.5;
+    transform: translateX(-50%) rotate(var(--rot, 0deg)) scaleY(1);
+  }
+}
+
+/* ── 独有 keyframe: 时间轴绘制 (Step 1) ── */
+@keyframes sr-timeline-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* ── 独有 keyframe: token 流转 (Step 6) ── */
+@keyframes sr-token-flow {
+  0% {
+    opacity: 0.3;
+    transform: translateX(-24px) scale(0.8);
+    background: var(--text-faint);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(0) scale(1.2);
+    background: var(--accent);
+  }
+  100% {
+    opacity: 0.3;
+    transform: translateX(24px) scale(0.8);
+    background: var(--text-faint);
+  }
+}

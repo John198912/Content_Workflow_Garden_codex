@@ -1,0 +1,66 @@
+/* tokens.css — 主题 'newsroom-v2'(由 scaffold 从 all-themes.css 展开)
+ * 切换主题:重新跑 scaffold 的展开,或手动把另一主题的 [data-theme] 块改成 :root。
+ * 不要手改这里的值表达主题性格 —— 回 themes/all-themes.css 改源,再重新展开。 */
+:root {
+  /* ─── palette (inherits newsroom; +accent-2 ink-blue) ─── */
+  --shell:        #c8bca0;
+  --surface:      #f1ebd8;
+  --surface-2:    #f8f3e2;
+  --surface-3:    #ebe3cc;
+  --text:         #14110b;
+  --text-2:       #2a261a;
+  --text-mute:    #5e564a;
+  --text-faint:   #8c8473;
+  --rule:         #968e7a;
+  --accent:       #c8260d;                     /* banner red (lead) */
+  --accent-2:     #1f3a5f;                      /* ink blue (sweep partner) */
+  --accent-soft:  rgba(200, 38, 13, 0.10);
+  --accent-glow:  rgba(200, 38, 13, 0.26);
+
+  /* ─── fonts (polish: add optical body, keep serif identity) ─── */
+  --font-display-cn: "Noto Serif SC", "Source Han Serif SC", serif;
+  --font-display-en: "Playfair Display", "GT Sectra", "Bodoni 72", "Times New Roman", serif;
+  --font-body:       "Source Serif 4", "Source Serif Pro", "Noto Serif SC", "Times New Roman", serif;
+  --font-mono:       "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+  --font-features:   "ss01", "tnum", "lnum", "onum" 0;
+
+  /* ─── motion: print pace, smoothed easing (ease-out cinematic) ─── */
+  --dur-quick:      260ms;
+  --dur-base:       620ms;
+  --dur-slow:       980ms;
+  --dur-cinematic:  1500ms;
+  --ease-quart:     cubic-bezier(0.16, 1, 0.3, 1);    /* soft ease-out */
+  --ease-expo:      cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft:      cubic-bezier(0.33, 0, 0.1, 1);
+  --ease-overshoot: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  /* ─── v2 motion hooks ─── */
+  --cascade-step:   110ms;          /* slower, dignified broadsheet stagger */
+  --cascade-rise:   16px;
+  --glow-strength:  0.18;           /* whisper-soft on cream paper */
+  --orb-opacity:    0.06;           /* barely-there warm bloom */
+  --card-glass-bg:      rgba(248, 243, 226, 0.66);
+  --card-glass-border:  rgba(20, 17, 11, 0.10);
+
+  /* ─── design identity: broadsheet (unchanged signature) ─── */
+  --r-card:        var(--r-flat);
+  --r-stage:       0;
+  --rule-w:        1px;
+  --rule-style:    solid;
+  --hero-num-font:    var(--font-display-en);
+  --hero-num-style:   italic;
+  --hero-num-weight:  400;
+  --hero-num-track:   -0.05em;       /* polish: tighter editorial figure */
+  --stage-pad-x:   60px;
+  --stage-pad-y:   80px;
+  --shadow-stage:
+    0 60px 160px rgba(40, 30, 15, 0.30),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
+
+  /* ─── decoration: paper grain (unchanged) ─── */
+  --surface-pattern:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='8'/><feColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.45 0 0 0 0 0.35 0 0 0 0.10 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  --surface-pattern-size: 320px 320px;
+  --surface-pattern-blend: multiply;
+  --surface-pattern-opacity: 0.6;
+}

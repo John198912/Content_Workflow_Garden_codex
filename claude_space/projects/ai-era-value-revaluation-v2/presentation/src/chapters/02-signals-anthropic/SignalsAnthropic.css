@@ -1,0 +1,318 @@
+/* ─── Chapter 02 · Signals Anthropic ─── */
+.sa-scene {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+  color: var(--text);
+}
+.sa-masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.sa-banner {
+  font-family: var(--font-display-en);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.sa-date {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-mute);
+}
+.sa-kicker {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* hero block */
+.sa-hero-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-4);
+}
+.sa-hero-num {
+  font-size: var(--t-display-1);
+  line-height: 0.9;
+  color: var(--accent);
+}
+.sa-hero-title {
+  font-size: var(--t-h1);
+  margin: 0;
+  line-height: 1.1;
+  font-weight: 700;
+}
+.sa-hero-meta {
+  display: flex;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-mute);
+  flex-wrap: wrap;
+}
+.sa-meta-divider { color: var(--rule); }
+.sa-hero-note {
+  font-size: var(--t-body);
+  color: var(--text-2);
+  line-height: 1.6;
+  max-width: 48ch;
+  margin: 0;
+}
+
+/* layer body */
+.sa-layer-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-5);
+}
+.sa-layer-h {
+  font-size: var(--t-h1);
+  margin: 0;
+  line-height: 1.1;
+  font-weight: 700;
+  max-width: 18ch;
+}
+.sa-accent-text { color: var(--accent); font-weight: 700; }
+
+/* bar chart */
+.sa-bar-chart { width: 100%; max-height: 220px; }
+.sa-chart-label {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  fill: var(--text-mute);
+}
+.sa-bar-novice { fill: var(--text-mute); }
+.sa-bar-expert { fill: var(--accent); }
+.sa-bar-val {
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 700;
+  fill: var(--text);
+}
+.sa-bar-sub {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  fill: var(--text-mute);
+}
+.sa-chart-title {
+  font-family: var(--font-display-cn);
+  font-size: 18px;
+  font-weight: 700;
+  fill: var(--accent);
+}
+.sa-stat-note {
+  font-size: var(--t-body);
+  color: var(--text-2);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 52ch;
+}
+.sa-quote-note {
+  border-left: 3px solid var(--accent);
+  padding-left: var(--space-3);
+  font-style: italic;
+}
+
+/* compare bars */
+.sa-compare-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--space-7);
+  padding: var(--space-5) 0;
+}
+.sa-compare-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+.sa-compare-bar {
+  width: 140px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: var(--space-3);
+}
+.sa-bar-software { background: var(--text); }
+.sa-bar-nontech { background: var(--text-mute); }
+.sa-compare-val {
+  font-family: var(--font-display-en);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--surface);
+}
+.sa-compare-label {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-mute);
+}
+.sa-compare-gap {
+  display: flex;
+  align-items: center;
+  padding-bottom: 60px;
+}
+.sa-gap-text {
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* surprise */
+.sa-surprise { align-items: center; text-align: center; }
+.sa-surprise-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-7);
+  border: 2px solid var(--accent);
+  background: var(--accent-soft);
+}
+.sa-surprise-label {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-mute);
+  letter-spacing: 0.1em;
+}
+.sa-surprise-target {
+  font-size: var(--t-h1);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* pie chart layout */
+.sa-split-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--space-9);
+  align-items: center;
+  justify-content: center;
+}
+.sa-pie { width: 100%; }
+.sa-pie-pct {
+  font-family: var(--font-display-en);
+  font-size: 32px;
+  font-weight: 700;
+  fill: var(--text);
+}
+.sa-pie-label {
+  font-family: var(--font-display-cn);
+  font-size: 14px;
+  fill: var(--text-mute);
+}
+.sa-pie-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: var(--text-faint);
+}
+.sa-split-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.sa-muted { color: var(--text-mute); }
+.sa-quote {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--text-mute);
+  margin: 0;
+  border-left: 2px solid var(--rule);
+  padding-left: var(--space-3);
+}
+
+/* structural changes */
+.sa-changes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.sa-change-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  animation: sa-card-in 600ms ease both;
+}
+@keyframes sa-card-in {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.sa-change-label {
+  font-size: 18px;
+  font-weight: 700;
+  min-width: 110px;
+}
+.sa-change-bar-track {
+  flex: 1;
+  height: 8px;
+  background: var(--surface-3);
+}
+.sa-change-bar-fill {
+  height: 100%;
+  transition: width 1s ease;
+}
+.sa-change-delta {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  min-width: 50px;
+  text-align: right;
+}
+
+/* warning */
+.sa-warn-scene { justify-content: center; }
+.sa-warn-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 40ch;
+}
+.sa-warn-stripe {
+  width: 60px;
+  height: 4px;
+  background: var(--accent);
+}
+.sa-warn-h {
+  font-size: var(--t-h2);
+  margin: 0;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--accent);
+}
+.sa-warn-sub {
+  font-size: var(--t-body);
+  color: var(--text-2);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* next transition */
+.sa-next-scene { justify-content: center; align-items: flex-start; }
+.sa-next-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.sa-next-h {
+  font-size: var(--t-h1);
+  margin: 0;
+  line-height: 1.1;
+  font-weight: 700;
+}

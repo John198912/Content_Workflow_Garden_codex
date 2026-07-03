@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/web-video-presentation-v3/visual-assets.schema.json",
+  "title": "Web Video Presentation Visual Assets",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "defaults", "assets"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["density", "storyKind", "truthPolicy"],
+      "properties": {
+        "density": { "enum": ["light", "balanced", "image-led"] },
+        "storyKind": {
+          "enum": ["narrative-scene", "evidence-object", "abstract-mood", "ui-proof", "background-texture"]
+        },
+        "truthPolicy": {
+          "enum": ["abstract", "anonymous", "source-derived", "real-subject-forbidden"]
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/asset" }
+    }
+  },
+  "$defs": {
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "status",
+        "purpose",
+        "role",
+        "storyKind",
+        "truthPolicy",
+        "emotionIntent",
+        "alt",
+        "placements",
+        "fallback"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "type": { "enum": ["source", "generated", "programmatic", "placeholder"] },
+        "status": { "enum": ["planned", "prompted", "generated", "ready", "placeholder", "blocked"] },
+        "purpose": { "type": "string", "minLength": 1 },
+        "role": { "enum": ["hero", "evidence", "narrative", "texture", "background", "reference"] },
+        "storyKind": {
+          "enum": ["narrative-scene", "evidence-object", "abstract-mood", "ui-proof", "background-texture"]
+        },
+        "truthPolicy": {
+          "enum": ["abstract", "anonymous", "source-derived", "real-subject-forbidden"]
+        },
+        "emotionIntent": { "type": "string" },
+        "alt": { "type": "string" },
+        "placements": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/placement" }
+        },
+        "fallback": { "type": "string" },
+        "variants": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/variant" }
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "license", "attribution"],
+          "properties": {
+            "url": { "type": "string" },
+            "name": { "type": "string" },
+            "license": { "type": "string" },
+            "attribution": { "type": "string" },
+            "retrievedAt": { "type": "string" }
+          }
+        },
+        "generation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["prompt", "negativePrompt", "model", "generatedAt", "textInImage"],
+          "properties": {
+            "prompt": { "type": "string" },
+            "negativePrompt": { "type": "string" },
+            "model": { "type": "string" },
+            "generatedAt": { "type": "string" },
+            "textInImage": { "const": false }
+          }
+        },
+        "implementationPath": { "type": "string" },
+        "componentRef": { "type": "string" },
+        "renderNotes": { "type": "string" }
+      }
+    },
+    "placement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chapter", "step", "format", "role", "insertHint", "durationPolicy"],
+      "properties": {
+        "chapter": { "type": "string" },
+        "step": { "type": "integer", "minimum": 1 },
+        "format": { "enum": ["landscape", "portrait", "both", "shared"] },
+        "role": { "enum": ["hero", "evidence", "narrative", "texture", "background", "reference"] },
+        "insertHint": { "type": "string" },
+        "durationPolicy": { "enum": ["main-3-7s", "brief-ok", "multi-step-hold", "background"] }
+      }
+    },
+    "variant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "file"],
+      "properties": {
+        "format": { "enum": ["landscape", "portrait", "shared"] },
+        "file": { "type": "string", "pattern": "^public/visuals/" },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "ratio": { "type": "string" },
+        "sha256": { "type": "string" },
+        "safeCrop": { "type": "boolean" },
+        "focalPoint": { "$ref": "#/$defs/point" },
+        "cropBox": { "$ref": "#/$defs/cropBox" }
+      }
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number", "minimum": 0, "maximum": 1 },
+        "y": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "cropBox": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": { "type": "number", "minimum": 0, "maximum": 1 },
+        "y": { "type": "number", "minimum": 0, "maximum": 1 },
+        "width": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "height": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}

@@ -1,0 +1,355 @@
+/* Newsroom motion edition for Cognitive Surrender.
+   This layer keeps chapter logic intact and shifts the presentation into a
+   broadsheet / documentary treatment: clipped reports, red editor marks,
+   hairline grids, and slow print-room motion. */
+
+.stage-frame {
+  --card-shadow:
+    0 22px 55px color-mix(in srgb, var(--text) 14%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--rule) 38%, transparent);
+  --card-bg: color-mix(in srgb, var(--surface-2) 88%, var(--surface));
+  --card-border: color-mix(in srgb, var(--rule) 78%, transparent);
+}
+
+.stage-frame::before {
+  background:
+    linear-gradient(90deg, transparent 0 49.8%, color-mix(in srgb, var(--rule) 22%, transparent) 50%, transparent 50.2%),
+    linear-gradient(0deg, transparent 0 49.8%, color-mix(in srgb, var(--rule) 12%, transparent) 50%, transparent 50.2%),
+    var(--surface-vignette, none);
+  background-size: 520px 100%, 100% 270px, auto;
+  opacity: 0.48;
+}
+
+.scene {
+  isolation: isolate;
+}
+
+.scene::before,
+.scene::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.scene::before {
+  left: 84px;
+  right: 84px;
+  top: 62px;
+  height: 1px;
+  background: var(--rule);
+  box-shadow: 0 956px 0 var(--rule);
+  opacity: 0.72;
+}
+
+.scene::after {
+  right: 96px;
+  top: 78px;
+  width: 240px;
+  height: 28px;
+  border-top: 1px solid var(--accent);
+  border-bottom: 1px solid var(--accent);
+  opacity: 0.5;
+  transform: skewX(-8deg);
+}
+
+.co-scene,
+.ft-scene,
+.jl-scene,
+.ga-scene,
+.pr-scene,
+.wr-scene {
+  font-family: var(--font-display-cn);
+}
+
+.co-doc,
+.co-track,
+.ft-report,
+.ft-rough,
+.ft-polished,
+.ft-meter,
+.jl-tool,
+.jl-side,
+.jl-risk-card,
+.ga-machine,
+.ga-chart-card,
+.ga-result-card,
+.pr-card,
+.pr-ai-card,
+.pr-mini-card,
+.pr-question,
+.pr-practice-card,
+.wr-pan,
+.wr-question,
+.wr-worth-card {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 95%, transparent), color-mix(in srgb, var(--surface-3) 74%, transparent));
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+}
+
+.co-doc,
+.ft-report,
+.ga-chart-card,
+.pr-card,
+.wr-worth-card {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--text) 5%, transparent) 0,
+      color-mix(in srgb, var(--text) 5%, transparent) 1px,
+      transparent 1px,
+      transparent 19px
+    );
+  background-color: var(--card-bg);
+}
+
+.label-mono,
+.kicker,
+.co-actions,
+.co-chain,
+.ft-index-card,
+.ft-answer-box,
+.ft-bar b,
+.ft-off,
+.jl-range,
+.ga-arrow,
+.pr-three,
+.wr-final-caption {
+  letter-spacing: 0;
+}
+
+.kicker,
+.label-mono {
+  color: var(--text-mute);
+}
+
+.co-kicker::before,
+.ft-study-copy::before,
+.jl-tools::before,
+.ga-split::before,
+.pr-timer::before,
+.wr-final::before {
+  content: "SPECIAL REPORT";
+  position: absolute;
+  top: 92px;
+  left: 128px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--accent);
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 9px;
+}
+
+.co-kicker::before {
+  content: "FRONT PAGE";
+  top: -30px;
+  left: 0;
+}
+
+.co-doc-title,
+.ft-answer h1,
+.ft-study h2,
+.ft-report h2,
+.ft-bias h2,
+.ft-close h2,
+.jl-side strong,
+.jl-risk-zone,
+.ga-machine strong,
+.ga-result-card strong,
+.pr-card strong,
+.wr-worth-card strong,
+.wr-final h2 {
+  text-wrap: balance;
+}
+
+.hero-num {
+  filter: saturate(0.8);
+}
+
+.co-doc-top span {
+  width: 42px;
+  height: 8px;
+  border-radius: 0;
+  background: var(--rule);
+}
+
+.co-actions b,
+.ft-answer-box span {
+  transform: rotate(-1.5deg);
+  text-transform: uppercase;
+}
+
+.co-actions b:nth-child(2),
+.ft-answer-box span:nth-child(2) {
+  transform: rotate(1deg);
+}
+
+.co-actions b:nth-child(3),
+.ft-answer-box span:nth-child(3) {
+  transform: rotate(-0.8deg);
+}
+
+.co-chain-broken::after,
+.ft-slash,
+.jl-center-line,
+.ga-gap,
+.pr-crack-line {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.co-track-hot,
+.ft-polished,
+.ft-meter-hot,
+.jl-side-hot,
+.ga-trainer,
+.pr-empty {
+  background:
+    linear-gradient(180deg, var(--accent-soft), color-mix(in srgb, var(--surface-2) 82%, transparent));
+}
+
+.ft-bars::before,
+.jl-map::before,
+.ga-zone::before,
+.pr-compare::before,
+.wr-core::before {
+  content: "";
+  position: absolute;
+  inset: 132px 128px;
+  border-left: 1px solid color-mix(in srgb, var(--rule) 42%, transparent);
+  border-right: 1px solid color-mix(in srgb, var(--rule) 42%, transparent);
+  pointer-events: none;
+}
+
+.ft-bar i {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      var(--accent-soft) 0 16px,
+      color-mix(in srgb, var(--accent) 24%, transparent) 16px 18px
+    );
+}
+
+.ft-system {
+  border-radius: 0;
+  transform: rotate(-1deg);
+}
+
+.ft-system:nth-child(2) {
+  transform: translateY(30px) rotate(1deg);
+}
+
+.ft-system:nth-child(3) {
+  transform: rotate(-0.5deg);
+}
+
+.jl-map svg {
+  filter: sepia(0.35) contrast(0.92);
+}
+
+.jl-route-a,
+.jl-route-b {
+  stroke-linecap: square;
+}
+
+.ga-weight,
+.co-wheel,
+.wr-final-wheel {
+  filter: drop-shadow(0 20px 24px color-mix(in srgb, var(--text) 16%, transparent));
+}
+
+.ga-dot,
+.wr-orbit {
+  box-shadow:
+    0 0 0 12px color-mix(in srgb, var(--accent) 9%, transparent),
+    0 0 0 1px var(--accent);
+}
+
+.pr-clock {
+  background:
+    conic-gradient(var(--accent) 0 25%, color-mix(in srgb, var(--accent) 18%, transparent) 25% 100%);
+}
+
+.pr-three span {
+  border-bottom: 1px solid var(--rule);
+}
+
+.wr-question,
+.pr-question {
+  transform: rotate(-0.8deg);
+}
+
+.wr-question:nth-child(2),
+.pr-question:nth-child(2) {
+  transform: rotate(0.7deg);
+}
+
+.wr-question:nth-child(3),
+.pr-question:nth-child(3) {
+  transform: rotate(-0.3deg);
+}
+
+@keyframes newsroom-press-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) rotate(-0.8deg);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+    filter: blur(0);
+  }
+}
+
+.co-doc,
+.co-track,
+.ft-report,
+.ft-meter,
+.ft-rough,
+.ft-polished,
+.jl-tool,
+.jl-side,
+.jl-risk-card,
+.ga-machine,
+.ga-chart-card,
+.ga-result-card,
+.pr-card,
+.pr-ai-card,
+.pr-mini-card,
+.pr-question,
+.pr-practice-card,
+.wr-pan,
+.wr-question,
+.wr-worth-card {
+  animation-name: newsroom-press-in;
+  animation-duration: var(--dur-slow);
+  animation-timing-function: var(--ease-quart);
+  animation-fill-mode: both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .co-doc,
+  .co-track,
+  .ft-report,
+  .ft-meter,
+  .ft-rough,
+  .ft-polished,
+  .jl-tool,
+  .jl-side,
+  .jl-risk-card,
+  .ga-machine,
+  .ga-chart-card,
+  .ga-result-card,
+  .pr-card,
+  .pr-ai-card,
+  .pr-mini-card,
+  .pr-question,
+  .pr-practice-card,
+  .wr-pan,
+  .wr-question,
+  .wr-worth-card {
+    animation: none;
+  }
+}

@@ -1,0 +1,355 @@
+/* ─── SystemChange Chapter — newsroom theme ─── */
+.sc-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+}
+
+.sc-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 24px;
+}
+
+.sc-accent { color: var(--accent); }
+
+/* ─── Step 0: Yale data card with line chart ─── */
+.sc-data-card {
+  padding: 40px 64px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.sc-source {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sc-line-chart {
+  width: 600px;
+  position: relative;
+}
+
+.sc-svg {
+  width: 100%;
+  height: auto;
+}
+
+.sc-grid-line {
+  stroke: var(--rule);
+  stroke-width: var(--rule-w);
+  stroke-dasharray: 6 6;
+}
+
+.sc-grid-mid {
+  stroke: var(--text-mute);
+  stroke-dasharray: none;
+}
+
+.sc-chart-line {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sc-gpt-marker {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 8 4;
+}
+
+.sc-chart-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+  padding: 0 4px;
+}
+
+.sc-chart-start,
+.sc-chart-end {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-faint);
+  letter-spacing: 0.1em;
+}
+
+.sc-chart-mid-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sc-result {
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.sc-note {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+  text-transform: uppercase;
+}
+
+/* ─── Step 1: Strikethrough + correction ─── */
+.sc-strike-wrap {
+  margin-bottom: 8px;
+}
+
+.sc-strike-text {
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 700;
+  color: var(--text-mute);
+  text-decoration-line: line-through;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 4px;
+}
+
+.sc-strike-anim {
+  animation: sc-strike 900ms var(--ease-expo) both;
+}
+
+.sc-correct {
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+/* ─── Step 2: Assembly line + SOP ─── */
+.sc-assembly-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.sc-assembly-row {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.sc-conveyor-box {
+  padding: 32px 48px;
+  border: 2px solid var(--rule);
+  background: var(--surface-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sc-conveyor-big {
+  border-color: var(--accent);
+  background: var(--surface-2);
+  min-width: 320px;
+}
+
+.sc-conveyor-label {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sc-big-arrow {
+  font-family: var(--font-display-en);
+  font-size: 48px;
+  color: var(--text-faint);
+}
+
+.sc-assembly-caption {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.sc-sop-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.sc-sop-flow {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.sc-sop-node {
+  padding: 20px 36px;
+  border: 1px solid var(--rule);
+  background: var(--surface-3);
+}
+
+.sc-sop-box {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.sc-sop-highlight {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--surface-2);
+}
+
+.sc-flow-arrow {
+  font-family: var(--font-display-en);
+  font-size: 32px;
+  color: var(--text-faint);
+}
+
+.sc-sop-caption {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+/* ─── Step 3: Four domain doors ─── */
+.sc-domain-kicker {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  margin-bottom: 8px;
+}
+
+.sc-four-doors {
+  display: flex;
+  gap: 32px;
+}
+
+.sc-door-frame {
+  padding: 44px 56px;
+  border: 2px solid var(--rule);
+  background: var(--surface-2);
+  position: relative;
+  overflow: hidden;
+}
+
+.sc-door-frame::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--surface-3);
+  transform: scaleX(1);
+  transform-origin: left;
+  animation: sc-door-open 800ms var(--ease-expo) both;
+  animation-delay: 400ms;
+}
+
+.sc-door-text {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text);
+  position: relative;
+  z-index: 1;
+}
+
+.sc-domain-caption {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  color: var(--text-2);
+  max-width: 800px;
+  line-height: 1.5;
+}
+
+/* ─── Thesis block (step 2) ─── */
+.sc-closing-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+  padding: 40px 120px;
+}
+
+.sc-closing-line {
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+}
+
+.sc-closing-big {
+  font-family: var(--font-display-cn);
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+
+/* ─── Animations ─── */
+.sc-rise-in { animation: sc-rise 700ms var(--ease-expo) both; }
+.sc-rise-in-delay { animation: sc-rise 700ms var(--ease-expo) both; animation-delay: 350ms; }
+.sc-fade-in { animation: sc-fade 600ms var(--ease-quart) both; }
+.sc-fade-in-delay { animation: sc-fade 600ms var(--ease-quart) both; animation-delay: 400ms; }
+.sc-slide-left { animation: sc-slide-l 700ms var(--ease-expo) both; }
+.sc-slide-right { animation: sc-slide-r 700ms var(--ease-expo) both; animation-delay: 250ms; }
+
+@keyframes sc-rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sc-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sc-slide-l {
+  from { opacity: 0; transform: translateX(-60px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes sc-slide-r {
+  from { opacity: 0; transform: translateX(60px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes sc-strike {
+  0% { opacity: 0; }
+  40% { opacity: 1; text-decoration-color: transparent; }
+  100% { text-decoration-color: var(--accent); }
+}
+
+@keyframes sc-door-open {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}

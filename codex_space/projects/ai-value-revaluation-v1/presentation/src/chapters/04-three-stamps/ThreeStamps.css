@@ -1,0 +1,159 @@
+.avs-scene {
+  width: 100%;
+  height: 100%;
+  padding: 82px 104px;
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-display-cn);
+}
+
+.avs-report,
+.avs-bill,
+.avs-stamps {
+  height: 100%;
+  display: grid;
+  align-content: center;
+}
+
+.avs-report h1 {
+  margin: 0 0 46px;
+  font-size: 84px;
+}
+
+.avs-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.avs-numbers article {
+  min-height: 380px;
+  padding: 40px;
+  border: 1px solid var(--rule);
+  background: var(--surface-2);
+  opacity: 0.22;
+}
+
+.avs-numbers article.is-on {
+  opacity: 1;
+  animation: avsRise 520ms ease both;
+}
+
+.avs-numbers b {
+  display: block;
+  color: var(--accent);
+  font-family: var(--font-display-en);
+  font-size: 116px;
+}
+
+.avs-numbers span {
+  font-family: var(--font-body);
+  font-size: 38px;
+}
+
+.avs-report footer,
+.avs-bill footer {
+  margin-top: 42px;
+  padding: 24px 36px;
+  width: fit-content;
+  background: var(--accent);
+  color: var(--surface);
+  font-size: 54px;
+}
+
+.avs-bill {
+  grid-template-columns: 1fr 1fr;
+  gap: 42px;
+  align-items: center;
+}
+
+.avs-bill article {
+  min-height: 500px;
+  padding: 52px;
+  border: 2px solid var(--text);
+  background: var(--surface-2);
+}
+
+.avs-bill .is-current {
+  box-shadow: 20px 20px 0 color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.avs-bill span {
+  font-family: var(--font-mono);
+  color: var(--text-mute);
+  letter-spacing: 0.16em;
+  font-size: 26px;
+}
+
+.avs-bill b {
+  display: block;
+  margin-top: 100px;
+  color: var(--accent);
+  font-family: var(--font-display-en);
+  font-size: 130px;
+}
+
+.avs-bill p {
+  font-family: var(--font-body);
+  font-size: 34px;
+  color: var(--text-2);
+}
+
+.avs-bill footer {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.avs-stamps {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  align-items: center;
+}
+
+.avs-stamps article {
+  min-height: 420px;
+  padding: 44px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border: 3px double var(--text);
+  background: var(--surface-2);
+  font-size: 58px;
+}
+
+.avs-stamps .is-stamped::after {
+  content: "PASS";
+  display: block;
+  margin-top: 36px;
+  color: var(--accent);
+  font-family: var(--font-display-en);
+  font-size: 58px;
+  transform: rotate(-8deg);
+}
+
+.avs-stamps p,
+.avs-stamps b {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.avs-stamps p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 40px;
+  color: var(--text-2);
+}
+
+.avs-stamps b {
+  font-size: 64px;
+  color: var(--accent);
+}
+
+@keyframes avsRise {
+  from {
+    transform: translateY(60px);
+  }
+}
+

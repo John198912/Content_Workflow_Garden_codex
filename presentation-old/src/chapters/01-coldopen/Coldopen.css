@@ -1,0 +1,361 @@
+/* ─── coldopen chapter ─── prefix: .co- ─── */
+
+.co-scene {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-family: var(--font-body);
+  color: var(--text);
+}
+
+.co-center {
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Step 0: Newspaper front page ─── */
+
+.co-masthead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 24px;
+}
+
+.co-masthead-rule {
+  width: 100%;
+}
+
+.co-masthead-name {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.co-masthead-logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--rule);
+}
+
+.co-masthead-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.co-masthead-the {
+  font-family: var(--font-display-en);
+  font-size: 18px;
+  letter-spacing: 0.15em;
+  color: var(--text-mute);
+  text-transform: uppercase;
+}
+
+.co-masthead-title {
+  font-family: var(--font-display-en);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  line-height: 1;
+  font-style: italic;
+}
+
+.co-masthead-vol {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-faint);
+  letter-spacing: 0.08em;
+}
+
+.co-hero-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 32px;
+}
+
+.co-kicker {
+  margin-bottom: 8px;
+}
+
+.co-kicker-text {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  padding: 4px 12px;
+  background: var(--accent-soft);
+  display: inline-block;
+}
+
+.co-headline {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.co-hl-line1 {
+  font-family: var(--font-display-cn);
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.co-hl-line2 {
+  font-family: var(--font-display-cn);
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.co-accent {
+  color: var(--accent);
+}
+
+.co-byline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.co-byline-name {
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.co-byline-sep {
+  color: var(--text-faint);
+  font-size: 22px;
+}
+
+.co-byline-role {
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--text-mute);
+  font-style: italic;
+}
+
+.co-footer-bar {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-faint);
+  letter-spacing: 0.05em;
+}
+
+.co-footer-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: co-pulse 2s ease-in-out infinite;
+}
+
+@keyframes co-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* ─── Step 1: Mystery setup ─── */
+
+.co-mystery-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  max-width: 1200px;
+  text-align: center;
+}
+
+.co-mystery-label {
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.co-mystery-sub {
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 400;
+  color: var(--text-2);
+  line-height: 1.2;
+}
+
+.co-mystery-divider {
+  width: 120px;
+  margin: 8px auto;
+}
+
+.co-mystery-cta {
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.co-accent-word {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.co-mystery-end {
+  font-family: var(--font-body);
+  font-size: 28px;
+  color: var(--text-mute);
+  font-style: italic;
+}
+
+/* ─── Step 2: Thesis ─── */
+
+.co-thesis-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  max-width: 1300px;
+  text-align: center;
+}
+
+.co-thesis-pre {
+  font-family: var(--font-body);
+  font-size: 32px;
+  color: var(--text-mute);
+  letter-spacing: 0.02em;
+}
+
+.co-thesis-main {
+  font-family: var(--font-display-cn);
+  font-size: 120px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin: 0;
+}
+
+.co-thesis-divider {
+  width: 200px;
+  margin: 12px auto;
+}
+
+.co-thesis-contrast {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.co-thesis-struck {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  color: var(--text-faint);
+  text-decoration: line-through;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
+}
+
+.co-thesis-real {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+/* ─── Step 3: Timeline tease ─── */
+
+.co-timeline-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  max-width: 1400px;
+  text-align: center;
+}
+
+.co-tl-pre {
+  font-family: var(--font-body);
+  font-size: 28px;
+  color: var(--text-mute);
+}
+
+.co-tl-dates {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.co-tl-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 20px 36px;
+  border: 1px solid var(--rule);
+  background: var(--surface-2);
+}
+
+.co-tl-day {
+  font-size: 96px;
+  line-height: 1;
+}
+
+.co-tl-month {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.25em;
+  color: var(--text-mute);
+  text-transform: uppercase;
+}
+
+.co-tl-date-2 {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.co-tl-date-2 .co-tl-day {
+  color: var(--accent);
+}
+
+.co-tl-date-2 .co-tl-month {
+  color: var(--accent);
+}
+
+.co-tl-connector {
+  font-family: var(--font-mono);
+  font-size: 36px;
+  color: var(--text-faint);
+}
+
+.co-tl-verdict {
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+}

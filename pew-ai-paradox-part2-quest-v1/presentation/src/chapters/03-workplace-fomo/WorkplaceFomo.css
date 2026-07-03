@@ -1,0 +1,687 @@
+/* ═══════════════════════════════════════════
+   WorkplaceFomo 章节样式 — newsroom-v2 优化版
+   前缀: .wf-
+   原则: 严格accent预算(1-2/步) / 非对称布局 / 极端字号对比 / 上下分割哲学家步
+   ═══════════════════════════════════════════ */
+
+.wf-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+}
+
+.wf-accent {
+  color: var(--accent);
+  font-style: normal;
+}
+
+/* ═══ Step 0: SHRM 数据 — 40/60 不等宽 ═══ */
+.wf-shrm {
+  width: 100%;
+  max-width: 1400px;
+}
+
+.wf-shrm-source {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-faint);
+  letter-spacing: 0.05em;
+  text-align: right;
+  margin-bottom: 16px;
+  animation: wf-fade-in 0.4s var(--ease-quart) both;
+}
+
+.wf-shrm-grid {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 36px;
+}
+
+.wf-shrm-card {
+  padding: 40px 32px;
+  background: var(--surface-2);
+  border-top: 3px solid var(--rule);
+  opacity: 0;
+  animation: wf-rise-up 0.6s var(--ease-quart) both;
+}
+
+.wf-shrm-card-small {
+  flex: 0 0 40%;
+  animation-delay: 0.1s;
+}
+
+/* accent 唯一出现点: 第二张卡片 */
+.wf-shrm-card-hero {
+  flex: 1;
+  border-top-color: var(--accent);
+  animation-delay: 0.25s;
+}
+
+.wf-shrm-num {
+  font-family: var(--font-display-en);
+  font-size: 108px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text);
+  letter-spacing: -0.04em;
+  margin-bottom: 16px;
+}
+
+.wf-shrm-unit {
+  font-family: var(--font-display-en);
+  font-size: 48px;
+  font-style: normal;
+  color: var(--text-mute);
+}
+
+.wf-shrm-label {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text-mute);
+  line-height: 1.4;
+}
+
+.wf-shrm-label-bold {
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.wf-shrm-note {
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text-2);
+  line-height: 1.5;
+  animation: wf-rise-up 0.5s var(--ease-quart) 0.5s both;
+}
+
+/* ═══ Step 1: 中国岗位 — 对比柱状图 ═══ */
+.wf-china {
+  width: 100%;
+  max-width: 1200px;
+}
+
+.wf-china-source {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-faint);
+  letter-spacing: 0.05em;
+  text-align: right;
+  margin-bottom: 24px;
+  animation: wf-fade-in 0.4s var(--ease-quart) both;
+}
+
+.wf-china-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-bottom: 36px;
+}
+
+.wf-china-bar-group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  animation: wf-rise-up 0.5s var(--ease-quart) both;
+}
+
+.wf-china-bar-group:first-child { animation-delay: 0.15s; }
+.wf-china-bar-group-new { animation-delay: 0.35s; }
+
+.wf-china-year {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--text-mute);
+  min-width: 56px;
+  text-align: right;
+}
+
+.wf-china-bar-track {
+  flex: 1;
+  height: 40px;
+  background: var(--surface-3);
+  position: relative;
+  overflow: hidden;
+}
+
+.wf-china-bar-fill {
+  height: 100%;
+  animation: wf-bar-grow 1s var(--ease-expo) 0.4s both;
+}
+
+.wf-china-bar-old {
+  width: 8.7%;
+  background: var(--rule);
+}
+
+/* accent 唯一出现点 */
+.wf-china-bar-new {
+  width: 100%;
+  background: var(--accent);
+}
+
+.wf-china-val {
+  font-family: var(--font-display-en);
+  font-size: 56px;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--text-mute);
+  min-width: 180px;
+  letter-spacing: -0.02em;
+}
+
+.wf-china-val-accent {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.wf-china-context {
+  font-family: var(--font-body);
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--text-mute);
+  animation: wf-rise-up 0.5s var(--ease-quart) 0.7s both;
+}
+
+/* ═══ Step 2: 马克思 — 上下分割 ═══ */
+.wf-marx {
+  width: 100%;
+  max-width: 1200px;
+  text-align: center;
+  animation: wf-fade-in 0.5s var(--ease-quart) both;
+}
+
+.wf-marx-top {
+  margin-bottom: 28px;
+  animation: wf-drop-in 0.5s var(--ease-quart) both;
+}
+
+.wf-marx-name {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.wf-marx-name-cn {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.wf-marx-name-en {
+  font-family: var(--font-display-en);
+  font-size: 16px;
+  font-style: italic;
+  color: var(--text-faint);
+}
+
+.wf-marx-sub {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-mute);
+  margin-bottom: 20px;
+}
+
+.wf-marx-concept {
+  font-family: var(--font-display-cn);
+  font-size: 80px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.wf-marx-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--rule);
+  margin: 28px 0;
+}
+
+.wf-marx-bottom {
+  animation: wf-rise-up 0.5s var(--ease-quart) 0.2s both;
+}
+
+.wf-marx-desc {
+  font-family: var(--font-body);
+  font-size: 22px;
+  line-height: 1.7;
+  color: var(--text-mute);
+  margin: 0 0 28px;
+}
+
+.wf-marx-choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.wf-marx-option {
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text-2);
+  padding: 12px 28px;
+  border: 1px solid var(--rule);
+  background: var(--surface-2);
+}
+
+.wf-marx-option-accent {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.wf-marx-vs {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  color: var(--text-faint);
+}
+
+.wf-marx-punch {
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text);
+  margin: 0;
+}
+
+/* ═══ Step 3: FoMO 转场 ═══ */
+.wf-fomo-trans {
+  width: 100%;
+  max-width: 1100px;
+  text-align: center;
+  animation: wf-fade-in 0.6s var(--ease-quart) both;
+}
+
+.wf-fomo-trans-data {
+  font-family: var(--font-display-en);
+  font-size: 120px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text);
+  letter-spacing: -0.04em;
+  margin-bottom: 12px;
+  animation: wf-scale-in 0.5s var(--ease-overshoot) 0.1s both;
+}
+
+.wf-fomo-trans-label {
+  font-family: var(--font-body);
+  font-size: 22px;
+  color: var(--text-mute);
+  margin-bottom: 32px;
+}
+
+.wf-fomo-trans-rule {
+  width: 80px;
+  height: 2px;
+  background: var(--accent);
+  margin: 0 auto 32px;
+  animation: wf-rule-grow 0.5s var(--ease-quart) 0.3s both;
+}
+
+.wf-fomo-trans-text {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text);
+  margin: 0 0 24px;
+}
+
+.wf-fomo-trans-source {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-faint);
+  letter-spacing: 0.08em;
+}
+
+/* ═══ Step 4: AI FoMO 三条路径 ═══ */
+.wf-paths {
+  width: 100%;
+  max-width: 1300px;
+}
+
+.wf-paths-header {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  margin-bottom: 8px;
+  animation: wf-fade-in 0.4s var(--ease-quart) both;
+}
+
+.wf-paths-title {
+  font-family: var(--font-display-en);
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.wf-paths-sub {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text-faint);
+}
+
+.wf-paths-source {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-faint);
+  letter-spacing: 0.05em;
+  margin-bottom: 32px;
+  animation: wf-fade-in 0.4s var(--ease-quart) 0.1s both;
+}
+
+.wf-paths-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wf-paths-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  background: var(--surface-2);
+  border-left: 3px solid var(--rule);
+  opacity: 0;
+  animation: wf-row-slide 0.5s var(--ease-quart) both;
+}
+
+.wf-paths-row-final {
+  border-left-color: var(--accent);
+}
+
+.wf-paths-idx {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-faint);
+  min-width: 36px;
+}
+
+.wf-paths-trigger {
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text);
+  flex: 1;
+}
+
+.wf-paths-arrow {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--text-faint);
+}
+
+/* accent 仅在最后 1 行 FoMO 结果 */
+.wf-paths-result {
+  font-family: var(--font-display-en);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-mute);
+  letter-spacing: 0.05em;
+}
+
+.wf-paths-result-accent {
+  color: var(--accent);
+}
+
+/* ═══ Step 5: 韩炳哲 — 上下分割（与马克思步区分）═══ */
+.wf-han {
+  width: 100%;
+  max-width: 1200px;
+  text-align: center;
+  animation: wf-fade-in 0.5s var(--ease-quart) both;
+}
+
+.wf-han-top {
+  margin-bottom: 28px;
+  animation: wf-drop-in 0.5s var(--ease-quart) both;
+}
+
+.wf-han-name {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.wf-han-name-cn {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.wf-han-name-en {
+  font-family: var(--font-display-en);
+  font-size: 16px;
+  font-style: italic;
+  color: var(--text-faint);
+}
+
+.wf-han-sub {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-mute);
+  margin-bottom: 20px;
+}
+
+.wf-han-concept {
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.wf-han-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--rule);
+  margin: 28px 0;
+}
+
+.wf-han-bottom {
+  animation: wf-rise-up 0.5s var(--ease-quart) 0.2s both;
+}
+
+.wf-han-desc {
+  font-family: var(--font-body);
+  font-size: 22px;
+  line-height: 1.7;
+  color: var(--text-mute);
+  margin: 0 0 28px;
+}
+
+.wf-han-insight {
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-2);
+  padding: 20px 28px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ═══ Step 6: 中国FoMO — 95.8% ═══ */
+.wf-cn-fomo {
+  width: 100%;
+  max-width: 1300px;
+  display: flex;
+  gap: 64px;
+  align-items: center;
+}
+
+.wf-cn-fomo-hero {
+  flex: 0 0 40%;
+  text-align: center;
+  animation: wf-scale-in 0.5s var(--ease-overshoot) 0.1s both;
+}
+
+.wf-cn-fomo-num {
+  font-family: var(--font-display-en);
+  font-size: 140px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text);
+  letter-spacing: -0.04em;
+  margin-bottom: 12px;
+}
+
+.wf-cn-fomo-unit {
+  font-family: var(--font-display-en);
+  font-size: 52px;
+  font-style: normal;
+  color: var(--text-mute);
+}
+
+.wf-cn-fomo-label {
+  font-family: var(--font-display-cn);
+  font-size: 18px;
+  color: var(--text-2);
+  margin-bottom: 8px;
+}
+
+.wf-cn-fomo-source {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-faint);
+  letter-spacing: 0.05em;
+}
+
+.wf-cn-fomo-context {
+  flex: 1;
+  animation: wf-slide-in-right 0.6s var(--ease-quart) 0.15s both;
+}
+
+.wf-cn-fomo-text {
+  font-family: var(--font-body);
+  font-size: 24px;
+  line-height: 1.6;
+  color: var(--text-mute);
+  margin: 0 0 24px;
+}
+
+.wf-cn-fomo-punch {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text);
+  margin: 0;
+}
+
+/* ═══ Step 7: 金句 — 左对齐 + 水印 ═══ */
+.wf-ghost {
+  width: 100%;
+  max-width: 1300px;
+  position: relative;
+  animation: wf-fade-in 0.6s var(--ease-quart) both;
+}
+
+.wf-ghost-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+  opacity: 0.04;
+  background: radial-gradient(circle, var(--text) 20%, transparent 70%);
+  pointer-events: none;
+  animation: wf-ghost-pulse 4s var(--ease-soft) both;
+}
+
+.wf-ghost-text {
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.01em;
+  position: relative;
+  animation: wf-rise-up 0.7s var(--ease-quart) 0.3s both;
+}
+
+.wf-ghost-attr {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-faint);
+  letter-spacing: 0.1em;
+  margin-top: 40px;
+  animation: wf-fade-in 0.4s var(--ease-quart) 0.7s both;
+}
+
+/* ═══ Keyframes ═══ */
+@keyframes wf-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes wf-rise-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes wf-slide-in-left {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes wf-slide-in-right {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes wf-scale-in {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes wf-drop-in {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes wf-rule-grow {
+  from { width: 0; opacity: 0; }
+  to { width: 80px; opacity: 1; }
+}
+
+@keyframes wf-bar-grow {
+  from { width: 0; }
+}
+
+@keyframes wf-row-slide {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes wf-ghost-pulse {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  50% { opacity: 0.04; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0.04; transform: translate(-50%, -50%) scale(1.05); }
+}

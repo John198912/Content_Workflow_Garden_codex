@@ -1,0 +1,50 @@
+/* Chapter 3 · acceleration — CSS prefix: .ac- */
+.ac-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-family: var(--font-body); color: var(--text); }
+.ac-center { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px; max-width: 1100px; }
+.ac-sub-label { font-family: var(--font-mono); font-size: 16px; text-transform: uppercase; letter-spacing: .12em; color: var(--text-mute); margin: 0; }
+/* timeline */
+.ac-timeline { display: flex; flex-direction: column; gap: 24px; align-items: center; }
+.ac-tl-label { font-family: var(--font-display-cn); font-size: 28px; color: var(--text-mute); margin: 0 0 16px; }
+.ac-tl-row { display: flex; align-items: baseline; gap: 40px; }
+.ac-tl-year { font-family: var(--font-mono); font-size: 24px; color: var(--text-mute); width: 100px; text-align: right; }
+.ac-tl-val { font-size: 120px; line-height: .85; }
+/* doubling */
+.ac-dbl { display: flex; align-items: baseline; gap: 32px; }
+.ac-dbl-old, .ac-dbl-new { font-size: 120px; line-height: .85; }
+.ac-dbl-old { color: var(--text-mute); }
+.ac-dbl-new { color: var(--accent); }
+.ac-dbl-arrow { font-family: var(--font-display-en); font-size: 48px; color: var(--text-faint); }
+/* where */
+.ac-where { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 32px; }
+.ac-where-q { font-family: var(--font-display-cn); font-size: 56px; font-weight: 700; margin: 0; }
+.ac-where-cards { display: flex; gap: 60px; }
+.ac-where-card { border: 1px solid var(--rule); padding: 32px 48px; text-align: center; }
+.ac-where-role { font-family: var(--font-display-cn); font-size: 28px; color: var(--text-mute); margin: 0 0 8px; }
+.ac-where-fifth { font-family: var(--font-display-cn); font-size: 36px; font-weight: 700; color: var(--accent); margin: 0; }
+/* caveat */
+.ac-caveat { font-family: var(--font-display-cn); font-size: 48px; font-weight: 400; line-height: 1.4; color: var(--text-2); margin: 0; text-align: center; }
+.ac-caveat-src { font-family: var(--font-mono); font-size: 18px; color: var(--text-faint); margin: 0; }
+/* marlin */
+.ac-marlin { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.ac-marlin-stats { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.ac-marlin-num { font-size: 160px; line-height: .85; }
+.ac-marlin-label { font-family: var(--font-display-cn); font-size: 28px; color: var(--text-mute); margin: 0; }
+/* verdict */
+.ac-verdict { font-family: var(--font-display-cn); font-size: 56px; font-weight: 700; line-height: 1.4; color: var(--text); margin: 0; text-align: center; }
+.ac-verdict-line { display: block; width: 200px; height: 1px; margin: 8px auto; }
+.ac-bridge { font-family: var(--font-display-cn); font-size: 36px; color: var(--text-mute); margin: 0; }
+/* animations */
+@keyframes ac-rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ac-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ac-grow { from { width: 0; } to { width: 200px; } }
+.ac-anim-fade { animation: ac-fade 600ms ease-out both; }
+.ac-anim-fade-d { animation: ac-fade 600ms 400ms ease-out both; }
+.ac-anim-rise { animation: ac-rise 700ms 200ms ease-out both; }
+.ac-anim-r1 { animation: ac-rise 600ms ease-out both; }
+.ac-anim-r2 { animation: ac-rise 600ms 250ms ease-out both; }
+.ac-anim-r3 { animation: ac-rise 600ms 500ms ease-out both; }
+.ac-anim-dbl { animation: ac-rise 700ms 200ms ease-out both; }
+.ac-anim-cards { animation: ac-rise 700ms 300ms ease-out both; }
+.ac-anim-stats { animation: ac-rise 700ms 200ms ease-out both; }
+.ac-anim-stats-d { animation: ac-rise 700ms 450ms ease-out both; }
+.ac-anim-line { animation: ac-grow 600ms 300ms ease-out both; }

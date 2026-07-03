@@ -1,0 +1,59 @@
+# OS / editor
+.DS_Store
+*.swp
+*.swo
+*~
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Node
+node_modules/
+**/node_modules/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Build output
+dist/web/dist/
+dist/web/dist-ssr/
+dist/
+dist-ssr/
+*.local
+
+# Generated media workflow output
+**/public/audio/
+**/rendered/
+**/renders/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.m4v
+
+# Release artifacts (built by scripts/release/pack-skill.mjs in CI)
+dist/release/
+
+# Skill runtime artifacts
+garden-gpt-image-2/
+
+/.agents/
+**/.secrets/
+
+# Vite cache
+.vite/
+.vite-cache-old/
+
+# Qoder / IDE
+.qoder/
+.users-junk/
+tab_user/
+
+# gstack
+.gstack/
+
+# Obsolete nested export copy (see MIGRATION_REPORT.md)
+/Users/

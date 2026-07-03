@@ -1,0 +1,503 @@
+/* ─────────────────────────────────────────────────────────────────────
+ * v2-animations.css — Vizplainer-inspired dynamic effect vocabulary.
+ *
+ * DESIGN PHILOSOPHY
+ *   Vizplainer renders abstract mechanisms as *editable design objects* with
+ *   motion that makes the invisible visible. This file ports that philosophy
+ *   into the presentation skill's token-driven architecture.
+ *
+ *   Every effect here is OPT-IN: a chapter adds a class to enable it, and
+ *   the active v2 theme supplies the calibrated tokens. v1 themes don't
+ *   define the new tokens, so the effects degrade to no-ops — full backward
+ *   compatibility with zero code changes.
+ *
+ * TOKEN FALLBACK STRATEGY
+ *   Each animation reads tokens with `var(--token, fallback)` so that:
+ *     • v1 themes  → fallback values, effect still works (subtler)
+ *     • v2 themes  → calibrated values, effect shines at full potential
+ *
+ * USAGE
+ *   Import after animations.css:
+ *     @import "./v2-animations.css";
+ *   Then in a chapter:
+ *     <div className="v2-glow-border in">…</div>
+ *     <span className="v2-counter" data-from="0" data-to="102">102</span>
+ * ───────────────────────────────────────────────────────────────────── */
+
+/* ═══════════════════════════════════════════════════════════════════════
+ * 1. GLOW BORDER — Vizplainer's signature neon-border gradient glow.
+ *    A dual-color animated box-shadow that shifts hue over time, like the
+ *    "AI Effect" blue→purple border on Vizplainer's search bar.
+ * ═══════════════════════════════════════════════════════════════════════ */
+.v2-glow-border {
+  position: relative;
+  border-radius: var(--r-card, var(--r-md, 16px));
+  box-shadow:
+    0 0 var(--glow-blur, 20px) var(--glow-spread, 0) var(--accent-glow, transparent),
+    inset 0 0 var(--glow-blur, 20px) calc(var(--glow-spread, 0) * -1) var(--accent-glow, transparent);
+  transition: box-shadow var(--dur-slow, 900ms) var(--ease-soft, ease);
+}
+.v2-glow-border.in {
+  animation: v2-glow-shift var(--glow-dur, 4000ms) var(--ease-soft, ease) infinite alternate;
+}
+@keyframes v2-glow-shift {
+  0% {
+    box-shadow:
+      0 0 var(--glow-blur, 20px) var(--glow-spread, 0) var(--accent-glow, transparent),
+      inset 0 0 calc(var(--glow-blur, 20px) * 0.5) calc(var(--glow-spread, 0) * -1) var(--accent-glow, transparent);
+  }
+  100% {
+    box-shadow:
+      0 0 calc(var(--glow-blur, 20px) * 1.6) var(--glow-spread, 0) var(--glow-2, var(--accent-glow, transparent)),
+      inset 0 0 calc(var(--glow-blur, 20px) * 0.8) calc(var(--glow-spread, 0) * -1) var(--glow-2, var(--accent-glow, transparent));
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+ * 2. SHIMMER SWEEP — a diagonal light band that sweeps across a surface,
+ *    evoking Vizplainer's "AI Auto Build" generating visual style.
+ *    Layer as a ::before on any element with .v2-shimmer.
+ * ═══════════════════════════════════════════════════════════════════════ */
+.v2-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.v2-shimmer.in::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    transparent 35%,
+    var(--shimmer-color, rgba(255, 255, 255, 0.12)) 50%,
+    transparent 65%,
+    transparent 100%
+  );
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  animation: v2-shimmer-sweep var(--shimmer-dur, 2500ms) var(--ease-quart, ease) forwards;
+  pointer-events: none;
+  z-index: 3;
+}
+@keyframes v2-shimmer-sweep {
+  0%   { background-position: 200% 0; opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { background-position: -100% 0; opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+ * 3. BLOCK STAGGER — sequential reveal of child blocks, creating the
+ *    "visual narrative sequence" from Vizplainer's scene timeline.
+ *    Set --i: 0..n on each child. Children with .v2-stagger-item rise
+ *    + fade in sequence.
+ * ═══════════════════════════════════════════════════════════════════════ */
+.v2-stagger-item {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity var(--dur-slow, 900ms) var(--ease-expo, ease),
+    transform var(--dur-slow, 900ms) var(--ease-expo, ease);
+  transition-delay: calc(var(--i, 0) * var(--stagger-gap, 120ms));
+}
+.v2-stagger.in .v2-stagger-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Horizontal variant — items slide in from the right (ticker / feed) */
+.v2-stagger-h .v2-stagger-item {
+  transform: translateX(50px);
+}
+.v2-stagger-h.in .v2-stagger-item {
+  transform: translateX(0);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+ * 4. COUNTER TICK — animated number count-up, like Vizplainer's
+ *    "$102 billion" financial figures ticking into place.
+ *    Pure CSS via CSS custom property + @property (progressive enhancement).
+ *    Fallback: if @property unsupported, the number just shows instantly.
+ * ═══════════════════════════════════════════════════════════════════════ */
+@property --v2-counter {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+.v2-counter {
+  counter-reset: tick var(--v2-counter, 0);
+  font-variant-numeric: tabular-nums;
+}
+.v2-counter.in {
+  animation: v2-count var(--counter-dur, 1500ms) var(--ease-expo, ease) forwards;
+}
+.v2-counter.in::after {
+  content: counter(tick) var(--counter-suffix, "");
+}
+@keyframes v2-count {
+  from { --v2-counter: var(--counter-from, 0); }
+  to   { --v2-counter: var(--counter-to, 100); }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+ * 5. BORDER TRACE — animated border drawing, like a design object being
+ *    "rendered" element by element. Uses clip-path to reveal each edge
+ *    in sequence (top → right → bottom → left).
+ * ═══════════════════════════════════════════════════════════════════════ */
+.v2-trace {
+  --v2-trace-dur: var(--trace-dur, 1200ms);
+  clip-path: polygon(
+    0 0, 0 0, 0 0, 0 0,   /* top edge — grows left→right */
+    0 0, 0 0, 0 0, 0 0,   /* right edge — grows top→bottom */
+    0 0, 0 0, 0 0, 0 0,   /* bottom edge — grows right→left */
+    0 0, 0 0, 0 0, 0 0    /* left edge — grows bottom→top */
+  );
+  transition: clip-path var(--v2-trace-dur) var(--ease-expo, ease);
+}
+.v2-trace.in {
+  clip-path: polygon(
+    0 0, 100% 0, 100% 0, 0 0,          /* top */
+    100% 0, 100% 100%, 100% 100%, 100% 0,
+    100% 100%, 0 100%, 0 100%, 100% 100%,
+    0 100%, 0 0, 0 0, 0 100%
+  );
+}
+
+/* Simpler outline-trace variant using outline + border animation */
+.v2-trace-outline {
+  position: relative;
+}
+.v2-trace-outline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--bw-2, 2px) solid var(--accent, currentColor);
+  border-radius: inherit;
+  clip-path: inset(0 100% 100% 0);  /* start: only top-left corner visible */
+  transition: clip-path var(--trace-dur, 1200ms) var(--ease-expo, ease);
+  pointer-events: none;
+  z-index: 4;
+}
+.v2-trace-outline.in::after {
+  clip-path: inset(0 0 0 0);  /* fully revealed border */
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+ * 6. SPOTLIGHT FOCUS — a radial spotlight overlay that highlights a
+ *    key content area, dimming the periphery. Vizplainer uses this to
+ *    draw the eye to the "mechanism" being explained.
+ *    Apply .v2-spotlight to a container; the spotlight appears on .in.
+ * ═══════════════════════════════════════════════════════════════════════ */
+.v2-spotlight {
+  position: relative;
+}
+.v2-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle var(--spotlight-size, 500px) at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+    transparent 0%,
+    transparent 40%,
+    var(--spotlight-color, rgba(0, 0, 0, 0.55)) 100%
+  );
+  opacity: 0;
+  transition: opacity var(--dur-slow, 900ms) var(--ease-quart, ease);
+  pointer-events: none;
+  z-index: 3;
+}
+.v2-spotlight.in::before {
+  opacity: 1;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+ * 7. BREATHE PULSE — a subtle, living scale + opacity pulse for focal
+ *    elements (dots, icons, badges). Like Vizplainer's "money printer"
+ *    concept pulsing with life. Bounded — not infinite-jittery.
+ * ═══════════════════════════════════════════════════════════════════════ */
+.v2-breathe.in {
+  animation: v2-breathe var(--pulse-dur, 3000ms) var(--ease-soft, ease) infinite alternate;
+}
+@keyframes v2-breathe {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  100% {
+    transform: scale(var(--pulse-scale, 1.04));
+    filter: brightness(var(--pulse-bright, 1.15));
+  }
+}
+
+/* Glow-breathe variant — pulses the box-shadow glow, not the scale */
+.v2-glow-breathe.in {
+  animation: v2-glow-breathe var(--pulse-dur, 3000ms) var(--ease-soft, ease) infinite alternate;
+}
+@keyframes v2-glow-breathe {
+  0% {
+    box-shadow: 0 0 var(--glow-blur, 20px) var(--glow-spread, 0) var(--accent-glow, transparent);
+  }
+  100% {
+    box-shadow:
+      0 0 calc(var(--glow-blur, 20px) * 2) var(--glow-spread, 0) var(--accent-glow, transparent),
+      0 0 calc(var(--glow-blur, 20px) * 3.5) calc(var(--glow-spread, 0) * 0.5) var(--glow-2, var(--accent-glow, transparent));
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+ * 8. MESH DRIFT — a slowly drifting multi-blob gradient mesh behind
+ *    content, giving depth and atmosphere. Vizplainer's background
+ *    subtly shifts during "Generating visual style...".
+ *    Applied via ::before on .v2-mesh containers.
+ * ═══════════════════════════════════════════════════════════════════════ */
+.v2-mesh {
+  position: relative;
+}
+.v2-mesh.in::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 20% 30%, var(--mesh-c1, var(--accent-soft, transparent)) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, var(--mesh-c2, var(--accent-soft, transparent)) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, var(--mesh-c3, var(--accent-soft, transparent)) 0%, transparent 35%);
+  filter: blur(var(--mesh-blur, 80px));
+  opacity: 0;
+  animation: v2-mesh-drift var(--mesh-dur, 12000ms) var(--ease-soft, ease) infinite alternate forwards;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes v2-mesh-drift {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1);
+  }
+  20% {
+    opacity: var(--mesh-opacity, 0.6);
+  }
+  100% {
+    opacity: var(--mesh-opacity, 0.6);
+    transform: translate(3%, -2%) scale(1.08);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+ * 9. DATA BAR GROW — horizontal/vertical bar that grows from 0 to its
+ *    target width/height. For data visualization sequences (like
+ *    Vizplainer's animated revenue charts). Pair with --v2-bar-target.
+ * ═══════════════════════════════════════════════════════════════════════ */
+.v2-bar {
+  width: 0;
+  transition: width var(--bar-dur, var(--dur-slow, 900ms)) var(--ease-expo, ease);
+  transition-delay: var(--bar-delay, 0ms);
+}
+.v2-bar.in {
+  width: var(--v2-bar-target, 100%);
+}
+
+/* Vertical variant */
+.v2-bar-v {
+  height: 0;
+  transition: height var(--bar-dur, var(--dur-slow, 900ms)) var(--ease-expo, ease);
+  transition-delay: var(--bar-delay, 0ms);
+}
+.v2-bar-v.in {
+  height: var(--v2-bar-target, 100%);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+ * 10. SLIDE-PANEL — content panel that slides in from an edge with a
+ *     slight rotation, like Vizplainer's "Scene 1 → Scene 2 → Scene 3"
+ *     window transitions.
+ * ═══════════════════════════════════════════════════════════════════════ */
+.v2-slide-in {
+  opacity: 0;
+  transform: translateX(var(--slide-x, 80px)) translateY(var(--slide-y, 0)) rotate(var(--slide-rot, 1.5deg));
+  transition:
+    opacity var(--dur-slow, 900ms) var(--ease-expo, ease),
+    transform var(--dur-slow, 900ms) var(--ease-expo, ease);
+}
+.v2-slide-in.in {
+  opacity: 1;
+  transform: translateX(0) translateY(0) rotate(0);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+ * 11. TEXT TYPEWRITER — monospace text that types out character by
+ *     character, evoking a terminal / newsroom wire feed. Uses
+ *     steps() timing with a blinking caret.
+ * ═══════════════════════════════════════════════════════════════════════ */
+.v2-typewriter {
+  font-family: var(--font-mono, monospace);
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: var(--bw-2, 2px) solid var(--accent, currentColor);
+  width: 0;
+  animation:
+    v2-type var(--type-dur, 2000ms) steps(var(--type-steps, 30), end) forwards,
+    v2-caret-blink 800ms steps(1) infinite;
+}
+@keyframes v2-type {
+  to { width: var(--type-width, 100%); }
+}
+@keyframes v2-caret-blink {
+  50% { border-color: transparent; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+ * 12. RIPPLE REVEAL — content appears with an expanding circular clip,
+ *     like a ripple from a tap point. Vizplainer's content "blooms" into
+ *     view from a focal point.
+ * ═══════════════════════════════════════════════════════════════════════ */
+.v2-ripple {
+  clip-path: circle(0% at var(--ripple-x, 50%) var(--ripple-y, 50%));
+  transition: clip-path var(--dur-cinematic, 1400ms) var(--ease-expo, ease);
+}
+.v2-ripple.in {
+  clip-path: circle(150% at var(--ripple-x, 50%) var(--ripple-y, 50%));
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+ * 13. SCENE TRANSITION — cross-fade + scale between full scenes.
+ *     Outgoing scene scales up & fades; incoming scene scales in from 0.96.
+ *     Apply .v2-scene-out / .v2-scene-in to the respective scene roots.
+ * ═══════════════════════════════════════════════════════════════════════ */
+.v2-scene-out {
+  animation: v2-scene-out var(--dur-base, 600ms) var(--ease-quart, ease) forwards;
+}
+@keyframes v2-scene-out {
+  to {
+    opacity: 0;
+    transform: scale(1.03);
+    filter: blur(4px);
+  }
+}
+.v2-scene-in {
+  animation: v2-scene-in var(--dur-slow, 900ms) var(--ease-expo, ease) forwards;
+}
+@keyframes v2-scene-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+ * 14. FLOAT PARTICLES — ambient floating particles (embers, dust, ink
+ *     motes) that drift upward with slight horizontal sway. Uses
+ *     multiple ::before/::after pseudo-elements with different delays.
+ *     For atmospheric depth — Vizplainer's scenes have ambient motion.
+ * ═══════════════════════════════════════════════════════════════════════ */
+.v2-particles {
+  position: relative;
+}
+.v2-particles.in::before,
+.v2-particles.in::after {
+  content: "";
+  position: absolute;
+  width: var(--particle-size, 4px);
+  height: var(--particle-size, 4px);
+  border-radius: 50%;
+  background: var(--particle-color, var(--accent-glow, transparent));
+  box-shadow:
+    var(--particle-shadow-1, 20vw 40vh 0 0 var(--particle-color, var(--accent-glow, transparent))),
+    var(--particle-shadow-2, 60vw 20vh 0 0 var(--particle-color, var(--accent-glow, transparent))),
+    var(--particle-shadow-3, 85vw 60vh 0 0 var(--particle-color, var(--accent-glow, transparent))),
+    var(--particle-shadow-4, 40vw 75vh 0 0 var(--particle-color, var(--accent-glow, transparent))),
+    var(--particle-shadow-5, 75vw 85vh 0 0 var(--particle-color, var(--accent-glow, transparent)));
+  opacity: 0;
+  animation: v2-float var(--particle-dur, 8000ms) var(--ease-soft, ease) infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+.v2-particles.in::after {
+  animation-delay: calc(var(--particle-dur, 8000ms) * -0.5);
+  animation-duration: calc(var(--particle-dur, 8000ms) * 1.3);
+}
+@keyframes v2-float {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) translateX(0);
+  }
+  10% {
+    opacity: var(--particle-opacity, 0.5);
+  }
+  90% {
+    opacity: var(--particle-opacity, 0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60px) translateX(var(--particle-sway, 15px));
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+ * 15. GRADIENT TEXT — animated gradient fill on text, shifting hue
+ *     positions over time. For hero headlines that feel "alive".
+ * ═══════════════════════════════════════════════════════════════════════ */
+.v2-gradient-text {
+  background: linear-gradient(
+    100deg,
+    var(--grad-c1, var(--text, currentColor)) 0%,
+    var(--grad-c2, var(--accent, currentColor)) 50%,
+    var(--grad-c1, var(--text, currentColor)) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.v2-gradient-text.in {
+  animation: v2-grad-shift var(--grad-dur, 5000ms) var(--ease-soft, ease) infinite alternate;
+}
+@keyframes v2-grad-shift {
+  0%   { background-position: 0% center; }
+  100% { background-position: 100% center; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+ * 16. ORBIT INDICATOR — a small dot that orbits around a focal point,
+ *     suggesting activity / processing. Like Vizplainer's "AI assistant"
+ *     thinking indicator.
+ * ═══════════════════════════════════════════════════════════════════════ */
+.v2-orbit {
+  position: relative;
+  width: var(--orbit-size, 48px);
+  height: var(--orbit-size, 48px);
+}
+.v2-orbit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--bw-1, 1px) solid var(--rule, currentColor);
+  border-radius: 50%;
+  opacity: 0.3;
+}
+.v2-orbit::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--orbit-dot, 8px);
+  height: var(--orbit-dot, 8px);
+  margin-left: calc(var(--orbit-dot, 8px) * -0.5);
+  margin-top: calc(var(--orbit-dot, 8px) * -0.5);
+  border-radius: 50%;
+  background: var(--accent, currentColor);
+  box-shadow: 0 0 var(--glow-blur, 20px) var(--accent-glow, transparent);
+  transform-origin: 50% calc(var(--orbit-size, 48px) * 0.5);
+}
+.v2-orbit.in::after {
+  animation: v2-orbit-spin var(--orbit-dur, 2000ms) linear infinite;
+}
+@keyframes v2-orbit-spin {
+  to { transform: rotate(360deg); }
+}

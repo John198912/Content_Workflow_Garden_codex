@@ -1,0 +1,197 @@
+.jl-scene {
+  color: var(--text);
+}
+
+.jl-tools {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 38px;
+  align-items: center;
+}
+
+.jl-tool {
+  height: 430px;
+  border: 1px solid var(--rule);
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 30px;
+  padding: 50px;
+  box-shadow: var(--card-shadow);
+}
+
+.jl-tool strong {
+  font-size: 72px;
+}
+
+.jl-tools h2 {
+  position: absolute;
+  bottom: 95px;
+  left: 130px;
+  margin: 0;
+  font-size: 72px;
+}
+
+.jl-line {
+  display: grid;
+  grid-template-columns: 1fr 2px 1fr;
+  gap: 78px;
+  align-items: center;
+}
+
+.jl-side {
+  height: 620px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 34px;
+}
+
+.jl-side strong {
+  font-size: 150px;
+  font-family: var(--font-display-cn);
+}
+
+.jl-side-hot {
+  color: var(--accent);
+}
+
+.jl-center-line {
+  height: 760px;
+  background: var(--rule);
+  animation: jl-draw-y 1000ms var(--ease-expo) both;
+}
+
+.jl-calc {
+  display: grid;
+  place-items: center;
+}
+
+.jl-formula,
+.jl-result {
+  font-family: var(--font-display-en);
+  font-size: 142px;
+}
+
+.jl-equals {
+  font-family: var(--font-mono);
+  font-size: 54px;
+  color: var(--accent);
+  margin: 22px 0;
+}
+
+.jl-range {
+  position: absolute;
+  bottom: 150px;
+  font-family: var(--font-body);
+  font-size: 34px;
+  color: var(--text-mute);
+  border-top: 1px solid var(--rule);
+  padding-top: 22px;
+}
+
+.jl-risk {
+  display: grid;
+  place-items: center;
+}
+
+.jl-risk-card {
+  position: absolute;
+  left: calc(240px + var(--i) * 410px);
+  top: calc(250px + var(--i) * 72px);
+  width: 360px;
+  height: 170px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  display: grid;
+  place-items: center;
+  font-size: 48px;
+  box-shadow: var(--card-shadow);
+  animation: jl-slide 800ms var(--ease-quart) both;
+  animation-delay: calc(var(--i) * 160ms);
+}
+
+.jl-risk-zone {
+  position: absolute;
+  bottom: 130px;
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+}
+
+.jl-map {
+  display: grid;
+  place-items: center;
+}
+
+.jl-map svg {
+  width: 1120px;
+  height: 640px;
+  overflow: visible;
+}
+
+.jl-map-grid {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.jl-route-a,
+.jl-route-b {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 8;
+}
+
+.jl-route-a {
+  stroke: var(--accent);
+  stroke-dasharray: 1200;
+  animation: jl-route 1300ms var(--ease-expo) both;
+}
+
+.jl-route-b {
+  stroke: var(--text-faint);
+  stroke-dasharray: 10 18;
+}
+
+.jl-map circle {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 6;
+}
+
+.jl-map h2 {
+  position: absolute;
+  bottom: 90px;
+  font-size: 72px;
+  margin: 0;
+}
+
+@keyframes jl-draw-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes jl-slide {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes jl-route {
+  from {
+    stroke-dashoffset: 1200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

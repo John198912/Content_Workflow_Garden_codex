@@ -1,0 +1,32 @@
+/* ─── amodei chapter ─── prefix: .am- ─── */
+.am-scene { display: flex; flex-direction: column; height: 100%; font-family: var(--font-body); color: var(--text); }
+.am-center { align-items: center; justify-content: center; }
+.am-accent { color: var(--accent); }
+.am-pre { font-family: var(--font-body); font-size: 26px; color: var(--text-mute); text-align: center; }
+.am-headline { font-family: var(--font-display-cn); font-size: 44px; font-weight: 600; text-align: center; }
+.am-fortune-quote { font-family: var(--font-display-en); font-size: 40px; font-style: italic; font-weight: 700; text-align: center; max-width: 1000px; line-height: 1.3; }
+.am-trans { font-family: var(--font-display-cn); font-size: 36px; color: var(--text-2); text-align: center; }
+.am-history-wrap { display: flex; flex-direction: column; align-items: center; gap: 20px; max-width: 1000px; text-align: center; }
+.am-history-label { font-family: var(--font-mono); font-size: 16px; letter-spacing: 0.15em; color: var(--accent); }
+.am-history-predict { font-family: var(--font-display-cn); font-size: 38px; font-weight: 500; line-height: 1.4; }
+.am-big { font-size: 80px; color: var(--accent); vertical-align: baseline; }
+.am-history-rate { font-family: var(--font-display-cn); font-size: 32px; color: var(--text-2); }
+.am-history-rule { width: 120px; }
+.am-history-huang { font-family: var(--font-display-cn); font-size: 34px; line-height: 1.6; }
+.am-now-wrap { display: flex; flex-direction: column; align-items: center; gap: 24px; max-width: 1000px; text-align: center; }
+.am-now-label { font-family: var(--font-body); font-size: 28px; color: var(--text-mute); }
+.am-now-quote { font-family: var(--font-display-cn); font-size: 44px; font-weight: 600; line-height: 1.3; }
+.am-now-quote2 { font-family: var(--font-display-cn); font-size: 36px; line-height: 1.6; color: var(--text-2); }
+.am-num-highlight { font-size: 64px; color: var(--accent); }
+.am-jevons-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.am-jevons-pre { font-family: var(--font-body); font-size: 26px; color: var(--text-mute); }
+.am-jevons-word { font-family: var(--font-display-cn); font-size: 100px; font-weight: 700; line-height: 1; margin: 0; }
+.am-jevons-en { font-family: var(--font-display-en); font-size: 28px; font-style: italic; color: var(--text-mute); }
+.am-jevons-rule { width: 200px; }
+.am-jevons-def { font-family: var(--font-display-cn); font-size: 40px; font-weight: 500; line-height: 1.5; }
+.am-close-wrap { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+.am-close-from { font-family: var(--font-display-cn); font-size: 44px; font-weight: 600; color: var(--text-faint); text-decoration: line-through; text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+.am-close-arrow { font-size: 48px; color: var(--accent); }
+.am-close-to { font-family: var(--font-display-cn); font-size: 48px; font-weight: 700; }
+.am-close-rule { width: 200px; }
+.am-close-verdict { font-family: var(--font-display-cn); font-size: 40px; font-weight: 500; line-height: 1.5; }

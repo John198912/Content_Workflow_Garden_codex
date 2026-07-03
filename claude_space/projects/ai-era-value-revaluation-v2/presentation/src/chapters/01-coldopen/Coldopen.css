@@ -1,0 +1,245 @@
+/* ─── Chapter 01 · Coldopen ─── */
+.co-scene {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+  color: var(--text);
+}
+.co-masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.co-banner {
+  font-family: var(--font-display-en);
+  font-size: var(--t-body);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.co-date {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-mute);
+  letter-spacing: 0.08em;
+}
+
+/* ─── cover body ─── */
+.co-cover-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-5);
+}
+.co-cover-h {
+  font-size: var(--t-display-2);
+  line-height: 1.1;
+  margin: 0;
+  text-align: center;
+  max-width: 18ch;
+  font-weight: 700;
+}
+.co-cover-sub {
+  font-size: var(--t-h2);
+  line-height: 1.3;
+  color: var(--text-2);
+  margin: 0;
+  text-align: center;
+  max-width: 28ch;
+}
+.co-fold-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+.co-dot-accent {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.co-click-cue {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  color: var(--text-mute);
+  letter-spacing: 0.08em;
+}
+
+/* ─── cards grid ─── */
+.co-cards-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: var(--space-5);
+  padding: var(--space-7) 0;
+}
+.co-card {
+  border: 1px solid var(--rule);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-2);
+  background: var(--surface-2);
+  transition: opacity 600ms ease, border-color 600ms ease;
+}
+.co-card-icon { font-size: 28px; }
+.co-card-label {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-display-cn);
+}
+.co-card-data {
+  font-size: 14px;
+  color: var(--text-mute);
+  font-family: var(--font-mono);
+}
+.co-card-headline {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-display-cn);
+  line-height: 1.3;
+}
+.co-card-foot {
+  font-size: 14px;
+  color: var(--text-mute);
+  font-family: var(--font-mono);
+}
+.co-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.co-dim { opacity: 0.45; }
+.co-lead-line {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-mute);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+/* ─── merge title ─── */
+.co-merge-title {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-7);
+}
+.co-four-stripes {
+  display: flex;
+  gap: var(--space-2);
+}
+.co-stripe {
+  width: 80px;
+  height: 4px;
+  background: var(--accent);
+  animation: co-stripe-in 800ms ease both;
+}
+.co-st-1 { animation-delay: 0ms; }
+.co-st-2 { animation-delay: 150ms; background: var(--text-2); }
+.co-st-3 { animation-delay: 300ms; background: var(--text-mute); }
+.co-st-4 { animation-delay: 450ms; }
+@keyframes co-stripe-in {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+.co-merge-h {
+  font-size: var(--t-h1);
+  margin: 0;
+  text-align: center;
+  max-width: 16ch;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+/* ─── claim scene ─── */
+.co-claim-scene { justify-content: center; align-items: flex-start; }
+.co-claim-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.co-kicker {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+}
+.co-claim-h {
+  font-size: var(--t-display-1);
+  line-height: 1.08;
+  margin: 0;
+  max-width: 14ch;
+  font-weight: 700;
+}
+.co-accent { color: var(--accent); }
+.co-source-line {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-mute);
+  margin: 0;
+  border-left: 3px solid var(--accent);
+  padding-left: var(--space-3);
+}
+
+/* ─── transition ─── */
+.co-trans-scene { justify-content: center; align-items: flex-start; }
+.co-trans-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 34ch;
+}
+.co-trans-h {
+  font-size: var(--t-h1);
+  margin: 0;
+  line-height: 1.1;
+  font-weight: 700;
+}
+.co-trans-sub {
+  font-size: var(--t-body);
+  color: var(--text-2);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ─── title card ─── */
+.co-title-scene { justify-content: center; align-items: flex-start; }
+.co-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.co-chapter-num {
+  font-size: var(--t-display-1);
+  line-height: 0.9;
+}
+.co-title-h {
+  font-size: var(--t-h1);
+  margin: 0;
+  line-height: 1.1;
+  font-weight: 700;
+}
+.co-title-sub {
+  font-size: var(--t-body);
+  color: var(--text-2);
+  margin: 0;
+  line-height: 1.6;
+}

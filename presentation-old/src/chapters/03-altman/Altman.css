@@ -1,0 +1,42 @@
+/* ─── altman chapter ─── prefix: .al- ─── */
+.al-scene { display: flex; flex-direction: column; height: 100%; font-family: var(--font-body); color: var(--text); }
+.al-center { align-items: center; justify-content: center; }
+.al-accent { color: var(--accent); }
+.al-pre { font-family: var(--font-body); font-size: 28px; color: var(--text-mute); text-align: center; margin-bottom: 16px; }
+.al-quote { font-family: var(--font-display-en); font-size: 64px; font-weight: 700; font-style: italic; line-height: 1.15; text-align: center; margin: 0; max-width: 1100px; }
+.al-trans { font-family: var(--font-display-cn); font-size: 40px; font-weight: 600; text-align: center; margin-top: 20px; }
+.al-attr { font-family: var(--font-mono); font-size: 16px; color: var(--text-faint); letter-spacing: 0.1em; margin-top: 16px; }
+.al-admit-wrap { display: flex; flex-direction: column; gap: 24px; max-width: 1000px; text-align: center; }
+.al-admit-label { font-family: var(--font-mono); font-size: 16px; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; }
+.al-admit-text { font-family: var(--font-display-cn); font-size: 38px; font-weight: 500; line-height: 1.5; }
+.al-admit-rule { width: 120px; margin: 0 auto; }
+.al-analysis-wrap { display: flex; flex-direction: column; align-items: center; gap: 32px; }
+.al-analysis-pre { font-family: var(--font-body); font-size: 28px; color: var(--text-mute); }
+.al-compare { display: flex; align-items: center; gap: 40px; }
+.al-compare-item { font-family: var(--font-display-cn); font-size: 48px; font-weight: 600; padding: 16px 32px; }
+.al-compare-no { color: var(--text-faint); text-decoration: line-through; text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+.al-compare-yes { color: var(--text); }
+.al-compare-vs { font-family: var(--font-display-en); font-size: 56px; color: var(--accent); font-weight: 700; }
+.al-verdict { font-family: var(--font-display-cn); font-size: 40px; font-weight: 700; color: var(--text); }
+.al-contrast-wrap { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+.al-contrast-pre { font-family: var(--font-body); font-size: 26px; color: var(--text-mute); }
+.al-contrast-card { padding: 24px 40px; border: 1px solid var(--rule); background: var(--surface-2); max-width: 800px; }
+.al-contrast-date { font-family: var(--font-mono); font-size: 16px; letter-spacing: 0.2em; color: var(--text-faint); margin-bottom: 8px; }
+.al-contrast-text { font-family: var(--font-display-cn); font-size: 36px; font-weight: 600; line-height: 1.4; }
+.al-contrast-sub { font-family: var(--font-body); font-size: 22px; color: var(--text-mute); margin-top: 8px; }
+.al-contrast-same { font-family: var(--font-body); font-size: 22px; color: var(--text-faint); font-style: italic; }
+.al-contrast-now { font-family: var(--font-display-cn); font-size: 32px; font-weight: 600; }
+.al-slack-wrap { display: flex; flex-direction: column; align-items: center; gap: 20px; max-width: 900px; text-align: center; }
+.al-slack-label { font-family: var(--font-body); font-size: 26px; color: var(--text-mute); }
+.al-slack-story { font-family: var(--font-display-cn); font-size: 38px; font-weight: 600; line-height: 1.4; }
+.al-slack-result { font-family: var(--font-display-cn); font-size: 34px; color: var(--text-2); line-height: 1.4; }
+.al-slack-rule { width: 120px; }
+.al-slack-trick { font-family: var(--font-display-cn); font-size: 36px; font-weight: 500; line-height: 1.5; }
+.al-nm-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.al-nm-pre { font-family: var(--font-body); font-size: 26px; color: var(--text-mute); }
+.al-nm-word { font-family: var(--font-display-cn); font-size: 120px; font-weight: 700; line-height: 1; color: var(--accent); margin: 0; }
+.al-nm-en { font-family: var(--font-display-en); font-size: 28px; font-style: italic; color: var(--text-mute); letter-spacing: 0.05em; }
+.al-nm-rule { width: 200px; }
+.al-nm-explain { font-family: var(--font-body); font-size: 30px; line-height: 1.6; color: var(--text-2); }
+.al-nm-num { font-size: 56px; color: var(--accent); }
+.al-nm-final { font-family: var(--font-display-cn); font-size: 32px; font-weight: 500; max-width: 800px; line-height: 1.5; }

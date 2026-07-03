@@ -1,0 +1,44 @@
+/* Chapter 8 · operations — CSS prefix: .op- */
+.op-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-family: var(--font-body); color: var(--text); }
+.op-center { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px; max-width: 1100px; }
+.op-op-label { font-family: var(--font-mono); font-size: 16px; text-transform: uppercase; letter-spacing: .12em; color: var(--text-mute); margin: 0; }
+.op-matrix { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.op-matrix-title { font-family: var(--font-mono); font-size: 16px; text-transform: uppercase; letter-spacing: .12em; color: var(--text-mute); margin: 0; }
+.op-matrix-grid { display: grid; grid-template-columns: 180px 280px 280px; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.op-matrix-cell { background: var(--surface); padding: 24px; text-align: center; font-family: var(--font-display-cn); font-size: 28px; display: flex; align-items: center; justify-content: center; }
+.op-matrix-head { color: var(--text-mute); font-size: 22px; }
+.op-matrix-star { color: var(--accent); font-weight: 700; font-size: 32px; }
+.op-matrix-muted { color: var(--text-faint); }
+.op-q { font-family: var(--font-display-cn); font-size: 48px; line-height: 1.4; color: var(--text); margin: 0; }
+.op-q-line, .op-gate-line, .op-cta-line { display: block; width: 160px; height: 1px; }
+.op-coach { font-family: var(--font-display-cn); font-size: 36px; line-height: 1.5; color: var(--text-2); margin: 0; }
+.op-coach strong { color: var(--accent); }
+.op-coach em { font-style: normal; color: var(--text-mute); }
+.op-gate { font-family: var(--font-display-cn); font-size: 48px; line-height: 1.4; color: var(--text); margin: 0; }
+.op-gate strong { color: var(--accent); }
+.op-gate-sub { font-family: var(--font-display-cn); font-size: 32px; line-height: 1.4; color: var(--text-mute); margin: 0; }
+.op-finale { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.op-finale-intro { font-family: var(--font-mono); font-size: 16px; text-transform: uppercase; letter-spacing: .12em; color: var(--text-mute); margin: 0; }
+.op-finale-nums { display: flex; gap: 48px; }
+.op-finale-num { font-size: 120px; line-height: .85; }
+.op-finale-verdict { font-family: var(--font-display-cn); font-size: 40px; line-height: 1.4; color: var(--text); margin: 0; }
+.op-finale-verdict strong { color: var(--accent); }
+.op-finale-you { font-family: var(--font-display-cn); font-size: 44px; font-weight: 700; line-height: 1.4; color: var(--text); margin: 0; }
+.op-finale-you strong { color: var(--accent); }
+.op-cta { font-family: var(--font-display-cn); font-size: 40px; color: var(--text-2); margin: 0; }
+.op-cta-em { font-family: var(--font-display-cn); font-size: 56px; line-height: 1.35; color: var(--text); margin: 0; }
+.op-cta-em strong { color: var(--accent); }
+.op-cta-end { font-family: var(--font-display-cn); font-size: 36px; color: var(--text-mute); margin: 0; }
+@keyframes op-rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes op-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes op-grow { from { width: 0; } to { width: 160px; } }
+@keyframes op-grid-in { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
+.op-anim-fade { animation: op-fade 600ms ease-out both; }
+.op-anim-fade-d { animation: op-fade 600ms 400ms ease-out both; }
+.op-anim-rise { animation: op-rise 700ms 200ms ease-out both; }
+.op-anim-line { animation: op-grow 600ms 300ms ease-out both; }
+.op-anim-grid { animation: op-grid-in 800ms 200ms cubic-bezier(.22,1,.36,1) both; }
+.op-anim-nums { animation: op-rise 700ms 200ms ease-out both; }
+.op-anim-verdict { animation: op-rise 700ms 500ms ease-out both; }
+.op-anim-you { animation: op-rise 700ms 800ms ease-out both; }
+.op-anim-cta { animation: op-rise 700ms 300ms ease-out both; }

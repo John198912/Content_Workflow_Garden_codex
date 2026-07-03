@@ -1,0 +1,25 @@
+/* FiveEventsA · Timeline events · indigo-porcelain */
+.fea { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.fea-in { animation:fea-in 0.8s cubic-bezier(0.22,0.61,0.36,1) both; }
+@keyframes fea-in { from{opacity:0;transform:translateY(24px);filter:blur(4px);} to{opacity:1;transform:translateY(0);filter:blur(0);} }
+.fea-col { display:flex; flex-direction:column; align-items:center; gap:28px; padding:0 100px; }
+.fea-date { font-family:var(--font-body); font-size:20px; color:var(--text-mute); letter-spacing:0.06em; }
+.fea-org { font-family:var(--font-display-cn); font-size:52px; font-weight:600; color:var(--text); }
+.fea-big { font-family:var(--hero-num-font); font-style:var(--hero-num-style); font-weight:var(--hero-num-weight); font-size:200px; color:var(--accent); line-height:1; letter-spacing:var(--hero-num-track); }
+.fea-big-sub { font-family:var(--font-body); font-size:22px; color:var(--text-mute); margin-top:-12px; }
+.fea-row { display:flex; gap:48px; align-items:baseline; }
+.fea-data { text-align:center; }
+.fea-data-num { font-family:var(--hero-num-font); font-style:var(--hero-num-style); font-weight:var(--hero-num-weight); font-size:120px; color:var(--text); line-height:1; }
+.fea-data-num-hi { color:var(--accent); font-size:150px; }
+.fea-data-lbl { font-family:var(--font-body); font-size:18px; color:var(--text-mute); margin-top:6px; }
+.fea-data-sep { font-size:36px; color:var(--text-faint); align-self:center; }
+.fea-note { font-family:var(--font-mono); font-size:17px; color:var(--text-mute); margin-top:12px; }
+.fea-split { display:flex; gap:64px; align-items:center; }
+.fea-split-item { text-align:center; }
+.fea-split-icon { font-size:64px; }
+.fea-split-label { font-family:var(--font-display-cn); font-size:28px; font-weight:600; color:var(--text); margin-top:8px; }
+.fea-red-tag { display:inline-block; padding:6px 22px; background:rgba(200,40,40,0.1); color:#c0392b; border-radius:4px; font-size:36px; font-weight:600; font-family:var(--font-display-cn); margin-top:12px; }
+.fea-quote { font-family:var(--font-display-cn); font-size:34px; font-weight:400; font-style:italic; color:var(--text-2); text-align:center; max-width:720px; line-height:1.5; }
+.fea-chain { display:flex; align-items:center; gap:20px; font-family:var(--font-display-cn); font-size:32px; color:var(--text); }
+.fea-chain-arrow { color:var(--accent); font-size:36px; }
+.fea-chain-end { color:var(--accent); font-weight:600; }

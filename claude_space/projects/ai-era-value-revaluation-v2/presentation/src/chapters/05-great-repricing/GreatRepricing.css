@@ -1,0 +1,51 @@
+/* ─── Chapter 05 · Great Repricing ─── */
+.gr-scene { flex:1; display:flex; flex-direction:column; padding:var(--stage-pad-y) var(--stage-pad-x); color:var(--text); }
+.gr-center { justify-content:center; align-items:center; }
+.gr-masthead { display:flex; justify-content:space-between; align-items:baseline; }
+.gr-kicker { font-family:var(--font-mono); font-size:var(--t-micro); letter-spacing:0.22em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+.gr-accent { color:var(--accent); }
+.gr-note { font-size:var(--t-body); color:var(--text-2); line-height:1.6; margin:0; max-width:48ch; }
+.gr-main-h { font-size:var(--t-h1); margin:0; line-height:1.15; font-weight:700; }
+
+/* merge */
+.gr-merge { display:flex; flex-direction:column; align-items:center; gap:var(--space-4); }
+.gr-four-bars { display:flex; gap:var(--space-2); margin-bottom:var(--space-3); }
+.gr-bar { width:60px; height:4px; animation:gr-bar-in 600ms ease both; }
+.gr-b1 { background:var(--accent); }
+.gr-b2 { background:var(--text-2); animation-delay:120ms; }
+.gr-b3 { background:var(--text-mute); animation-delay:240ms; }
+.gr-b4 { background:var(--text-faint); animation-delay:360ms; }
+@keyframes gr-bar-in { from { transform:scaleX(0); opacity:0; } to { transform:scaleX(1); opacity:1; } }
+
+/* columns */
+.gr-column { flex:1; display:flex; flex-direction:column; justify-content:center; gap:var(--space-4); }
+.gr-col-h { font-size:var(--t-h1); margin:0; line-height:1.1; font-weight:700; }
+.gr-col-down .gr-col-h { color:var(--accent); }
+.gr-col-up .gr-col-h { color:#2a6e3f; }
+.gr-item-list { display:flex; flex-direction:column; gap:var(--space-3); }
+.gr-item { font-size:22px; padding:var(--space-3); border:1px solid var(--rule); opacity:0; animation:gr-item-in 500ms ease forwards; }
+.gr-item-1 { animation-delay:200ms; } .gr-item-2 { animation-delay:400ms; } .gr-item-3 { animation-delay:600ms; }
+.gr-col-down .gr-item { border-color:var(--accent); background:var(--accent-soft); }
+.gr-col-up .gr-item { border-color:#2a6e3f; }
+@keyframes gr-item-in { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+.gr-down-arrow, .gr-up-arrow { display:flex; align-items:center; gap:var(--space-3); }
+.gr-arrow-svg { width:40px; height:60px; }
+.gr-arrow-label { font-family:var(--font-mono); font-size:13px; color:var(--accent); }
+
+/* lever */
+.gr-lever-block { display:flex; flex-direction:column; align-items:center; gap:var(--space-5); }
+.gr-lever-visual { width:100%; max-width:400px; }
+.gr-lever-svg { width:100%; }
+.gr-lever-label { font-family:var(--font-display-cn); font-size:16px; font-weight:700; fill:var(--text); }
+.gr-lever-h { font-size:var(--t-h1); margin:0; font-weight:700; }
+.gr-lever-sub { font-size:var(--t-body); color:var(--text-2); margin:0; }
+
+/* truth */
+.gr-truth-block { display:flex; flex-direction:column; align-items:center; gap:var(--space-3); max-width:24ch; text-align:center; }
+.gr-truth-h { font-size:var(--t-h1); margin:0; line-height:1.2; font-weight:700; }
+.gr-muted { color:var(--text-mute); }
+
+/* next */
+.gr-next-block { display:flex; flex-direction:column; gap:var(--space-4); max-width:22ch; }
+.gr-next-h { font-size:var(--t-h1); margin:0; line-height:1.15; font-weight:700; }
+.gr-next-sub { font-size:var(--t-body); color:var(--text-2); margin:0; line-height:1.6; }

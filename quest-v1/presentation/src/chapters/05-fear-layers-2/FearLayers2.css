@@ -1,0 +1,480 @@
+/* Chapter 5 · fear-layers-2 — CSS prefix: .fl2- */
+
+.fl2-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+  box-sizing: border-box;
+  gap: 24px;
+  position: relative;
+}
+
+.fl2-fade-up {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: fl2-up var(--dur-base) var(--ease-quart) forwards;
+  animation-delay: calc(var(--i, 0) * 160ms);
+}
+@keyframes fl2-up { to { opacity: 1; transform: translateY(0); } }
+
+.fl2-card-rise {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fl2-up var(--dur-slow) var(--ease-expo) forwards;
+  animation-delay: calc(var(--i, 0) * 200ms);
+}
+
+/* step 1: slide from right */
+.fl2-slide-right {
+  opacity: 0;
+  transform: translateX(60px);
+  animation: fl2-from-right var(--dur-slow) var(--ease-expo) forwards;
+  animation-delay: calc(var(--i, 0) * 180ms);
+}
+@keyframes fl2-from-right { to { opacity: 1; transform: translateX(0); } }
+
+/* step 2: scale pop */
+.fl2-scale-pop {
+  opacity: 0;
+  transform: scale(0.85);
+  animation: fl2-pop 600ms var(--ease-overshoot) forwards;
+  animation-delay: calc(var(--i, 0) * 150ms);
+}
+@keyframes fl2-pop {
+  60% { opacity: 1; transform: scale(1.03); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* step 3: slide from left */
+.fl2-slide-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  animation: fl2-from-left var(--dur-slow) var(--ease-expo) forwards;
+  animation-delay: calc(var(--i, 0) * 180ms);
+}
+@keyframes fl2-from-left { to { opacity: 1; transform: translateX(0); } }
+
+/* step 4: rise stagger (distinct from fade-up: bigger offset + expo easing) */
+.fl2-rise-stagger {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fl2-up var(--dur-slow) var(--ease-expo) forwards;
+  animation-delay: calc(var(--i, 0) * 250ms + 100ms);
+}
+
+/* step 5: stamp in (scale bounce) */
+.fl2-stamp-in {
+  opacity: 0;
+  transform: scale(0.8);
+  animation: fl2-stamp 600ms var(--ease-overshoot) forwards;
+  animation-delay: calc(var(--i, 0) * 200ms + 200ms);
+}
+@keyframes fl2-stamp {
+  60% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* step 7: vertical clip wipe */
+.fl2-clip-wipe {
+  clip-path: inset(0 0 100% 0);
+  animation: fl2-clip-open var(--dur-cinematic) var(--ease-expo) forwards;
+  animation-delay: calc(var(--i, 0) * 200ms + 100ms);
+}
+@keyframes fl2-clip-open { to { clip-path: inset(0 0 0 0); } }
+
+/* title-level animation differentiation */
+.fl2-title-stamp {
+  opacity: 0;
+  transform: scale(0.85);
+  animation: fl2-title-stamp 600ms var(--ease-overshoot) forwards;
+  animation-delay: 200ms;
+}
+@keyframes fl2-title-stamp {
+  60% { opacity: 1; transform: scale(1.03); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.fl2-title-slide {
+  opacity: 0;
+  transform: translateX(-40px);
+  animation: fl2-title-slide 700ms var(--ease-expo) forwards;
+  animation-delay: 200ms;
+}
+@keyframes fl2-title-slide { to { opacity: 1; transform: translateX(0); } }
+
+.fl2-accent { color: var(--accent); }
+.fl2-layer-tag {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.fl2-layer-title {
+  font-family: var(--font-display-cn);
+  font-size: 80px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.fl2-layer-sub {
+  font-family: var(--font-body);
+  font-size: 26px;
+  color: var(--text-mute);
+  margin: 0;
+  font-style: italic;
+}
+.fl2-concept {
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-2);
+  margin: 0;
+  text-align: center;
+  max-width: 900px;
+  line-height: 1.5;
+}
+
+/* step 0: tech curves */
+.fl2-tech-scene { gap: 16px; }
+.fl2-curves { width: 100%; max-width: 800px; }
+.fl2-curve-svg { width: 100%; height: auto; }
+.fl2-draw-linear {
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  animation: fl2-draw 1.5s var(--ease-expo) forwards;
+  animation-delay: 400ms;
+}
+.fl2-draw-expo {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: fl2-draw 1.5s var(--ease-expo) forwards;
+  animation-delay: 600ms;
+}
+@keyframes fl2-draw { to { stroke-dashoffset: 0; } }
+
+/* step 1: china speed */
+.fl2-china-speed { gap: 20px; }
+.fl2-speed-header { width: 100%; }
+.fl2-speed-kicker {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--text-faint);
+  letter-spacing: 0.06em;
+}
+.fl2-speed-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  width: 100%;
+}
+.fl2-speed-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 28px 20px;
+  border: 1px solid var(--rule);
+  background: var(--surface-2);
+  text-align: center;
+}
+.fl2-speed-num {
+  font-size: 80px;
+  line-height: 1;
+  color: var(--accent);
+}
+.fl2-suffix { font-size: 32px; }
+.fl2-speed-label {
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--text-2);
+  margin: 0;
+  line-height: 1.4;
+}
+.fl2-speed-source {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-faint);
+  letter-spacing: 0.04em;
+}
+.fl2-speed-tag {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.fl2-speed-note {
+  font-family: var(--font-body);
+  font-size: 22px;
+  color: var(--text-mute);
+  font-style: italic;
+  margin: 0;
+  text-align: center;
+}
+
+/* step 2: autonomy */
+.fl2-autonomy-scene { gap: 20px; }
+.fl2-concept-box {
+  border: 1px solid var(--rule);
+  padding: 28px 36px;
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+.fl2-concept-author {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--text-faint);
+}
+.fl2-concept-en {
+  font-family: var(--font-display-en);
+  font-style: italic;
+  font-size: 32px;
+  color: var(--text);
+  margin: 0;
+}
+.fl2-vs {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  color: var(--text-faint);
+  font-style: normal;
+}
+.fl2-concept-zh {
+  font-family: var(--font-body);
+  font-size: 22px;
+  color: var(--text-2);
+  margin: 0;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* step 3: han */
+.fl2-han-scene { gap: 24px; }
+.fl2-han-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.fl2-han-author {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text);
+}
+.fl2-han-book {
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-mute);
+  font-style: italic;
+}
+.fl2-han-compare {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+  justify-content: center;
+}
+.fl2-han-left, .fl2-han-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.fl2-han-label {
+  font-family: var(--font-body);
+  font-size: 22px;
+  color: var(--text-mute);
+}
+.fl2-han-mode {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text);
+}
+.fl2-han-right .fl2-han-mode {
+  font-size: 56px;
+}
+.fl2-han-arrow {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  color: var(--text-faint);
+}
+.fl2-han-quote {
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--text-2);
+  font-style: italic;
+  text-align: center;
+  max-width: 800px;
+  margin: 0;
+  line-height: 1.5;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+}
+
+/* step 4: identity */
+.fl2-identity-scene { gap: 20px; }
+.fl2-identity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  width: 100%;
+}
+.fl2-id-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 28px 24px;
+  border: 1px solid var(--rule);
+  background: var(--surface-2);
+  text-align: center;
+}
+.fl2-id-author {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--text-faint);
+}
+.fl2-id-concept {
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.fl2-id-desc {
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-2);
+  margin: 0;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+/* step 5: emotion */
+.fl2-emotion-scene { gap: 20px; }
+.fl2-emotion-data {
+  display: flex;
+  gap: 48px;
+  justify-content: center;
+}
+.fl2-em-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.fl2-em-num {
+  font-size: 88px;
+  line-height: 1;
+  color: var(--accent);
+}
+.fl2-em-label {
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-2);
+  margin: 0;
+  text-align: center;
+  line-height: 1.4;
+}
+.fl2-turkle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+}
+.fl2-turkle-author {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--text-faint);
+}
+.fl2-turkle-book {
+  font-family: var(--font-body);
+  font-size: 22px;
+  color: var(--text);
+  font-style: italic;
+}
+.fl2-turkle-desc {
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-mute);
+  margin: 4px 0 0;
+  text-align: center;
+}
+
+/* step 6: not there */
+.fl2-not-there-scene { gap: 16px; }
+.fl2-hero-quote {
+  font-family: var(--font-display-cn);
+  font-size: 88px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.fl2-not-there-sub {
+  font-family: var(--font-body);
+  font-size: 26px;
+  color: var(--text-mute);
+  font-style: italic;
+  margin: 16px 0 0;
+}
+
+/* step 7: existential */
+.fl2-exist-scene { gap: 20px; }
+.fl2-exist-concepts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  width: 100%;
+}
+.fl2-exist-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 20px;
+  border: 1px solid var(--rule);
+  background: var(--surface-2);
+  text-align: center;
+}
+.fl2-exist-author {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--text-faint);
+}
+.fl2-exist-concept {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.fl2-exist-desc {
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-2);
+  margin: 0;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+.fl2-exist-quote {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 12px 0 0;
+  text-align: center;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}

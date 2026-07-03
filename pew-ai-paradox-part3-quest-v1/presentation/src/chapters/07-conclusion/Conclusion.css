@@ -1,0 +1,44 @@
+/* ── Conclusion ── */
+.cn-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.cn-accent { font-style: normal; color: var(--accent); }
+
+.cn-summary { width: 100%; max-width: 1100px; padding: 0 var(--stage-pad-x); display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; animation: cn-fade var(--dur-cinematic) ease-out both; }
+.cn-summary-rule { width: 100%; height: 2px; background: var(--text); }
+.cn-summary-hero { font-family: var(--font-display-cn); font-size: 48px; font-weight: 700; color: var(--text); margin: 0; line-height: 1.35; animation: cn-hero-in var(--dur-slow) ease-out 200ms both; }
+.cn-summary-data { display: flex; align-items: baseline; gap: 12px; }
+.cn-summary-num { font-family: var(--hero-num-font); font-style: var(--hero-num-style); font-size: 80px; line-height: 1; color: var(--accent); }
+.cn-summary-label { font-family: var(--font-body); font-size: 22px; color: var(--text-2); }
+.cn-summary-note { font-family: var(--font-body); font-size: 18px; color: var(--text-mute); margin: 0; font-style: italic; }
+
+.cn-finitude { width: 100%; max-width: 1000px; padding: 0 var(--stage-pad-x); display: flex; flex-direction: column; align-items: center; gap: 36px; animation: cn-fade var(--dur-base) ease-out both; }
+.cn-finitude-hero { font-family: var(--font-display-cn); font-size: 56px; font-weight: 700; color: var(--text); margin: 0; text-align: center; animation: cn-hero-in var(--dur-slow) ease-out 200ms both; }
+.cn-finitude-chain { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.cn-finitude-row { display: flex; align-items: center; justify-content: center; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--rule); animation: cn-row-in var(--dur-slow) ease-out both; }
+.cn-finitude-cause { font-family: var(--font-display-cn); font-size: 28px; font-weight: 700; color: var(--text); min-width: 120px; text-align: right; }
+.cn-finitude-arrow { font-family: var(--font-display-en); font-size: 24px; color: var(--accent); }
+.cn-finitude-effect { font-family: var(--font-display-cn); font-size: 28px; color: var(--accent); min-width: 140px; font-weight: 700; }
+
+.cn-ultimate { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; animation: cn-fade var(--dur-cinematic) ease-out both; }
+.cn-ultimate-lead { font-family: var(--font-body); font-size: 22px; color: var(--text-mute); margin: 0; }
+.cn-ultimate-hero { font-family: var(--font-display-cn); font-size: 160px; font-weight: 900; color: var(--text); margin: 0; line-height: 1.1; animation: cn-hero-pop var(--dur-slow) ease-out 300ms both; }
+
+.cn-end { width: 100%; max-width: 900px; padding: 0 var(--stage-pad-x); display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center; animation: cn-fade var(--dur-cinematic) ease-out both; }
+.cn-end-stack { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.cn-end-row { display: flex; align-items: baseline; justify-content: center; gap: 16px; padding: 14px 24px; border-bottom: 1px solid var(--rule); }
+.cn-end-key { font-family: var(--font-display-cn); font-size: 28px; font-weight: 700; color: var(--text); min-width: 60px; text-align: right; }
+.cn-end-val { font-family: var(--font-body); font-size: 22px; color: var(--text-2); }
+.cn-end-row-accent .cn-end-key { color: var(--accent); }
+.cn-end-row-accent .cn-end-val { color: var(--accent); font-weight: 700; }
+.cn-end-rule { width: 120px; height: 2px; background: var(--text); }
+.cn-end-final { font-family: var(--font-display-cn); font-size: 28px; font-weight: 700; color: var(--text); margin: 0; line-height: 1.5; animation: cn-fade var(--dur-slow) ease-out 400ms both; }
+.cn-end-series { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.15em; color: var(--text-faint); text-transform: uppercase; }
+
+@keyframes cn-fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes cn-hero-in { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+@keyframes cn-hero-pop { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+@keyframes cn-row-in { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }
+
+/* ── Shared animation keyframes ── */
+@keyframes ink-spread { 0% { opacity:0; filter:blur(12px); transform:scale(0.94); } 50% { opacity:0.7; filter:blur(4px); } 100% { opacity:1; filter:blur(0); transform:scale(1); } }
+@keyframes curtain-in { from { opacity:0; clip-path:inset(0 100% 0 0); } to { opacity:1; clip-path:inset(0 0 0 0); } }
+@keyframes count-flicker { 0% { opacity:0; } 20% { opacity:0.4; } 25% { opacity:0.1; } 30% { opacity:0.5; } 100% { opacity:1; } }

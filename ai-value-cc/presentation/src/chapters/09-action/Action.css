@@ -1,0 +1,751 @@
+/* ═══════════════════════════════════════════════════════════
+ * Chapter 9 · action
+ * CSS prefix: .ac-
+ * Theme: newsroom — editorial serif, cream paper, banner red
+ * ═══════════════════════════════════════════════════════════ */
+
+.ac-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  color: var(--text);
+}
+
+/* ═══════════════════════════════════════════════════════════
+ * STEP 0 — Marcus / Lily dual archetypes + paper cue
+ * ═══════════════════════════════════════════════════════════ */
+.ac-intro-scene {
+  flex-direction: column;
+  gap: 56px;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+}
+
+.ac-intro-head {
+  text-align: center;
+}
+
+.ac-intro-head .kicker {
+  font-size: 14px;
+}
+
+.ac-personas {
+  display: flex;
+  gap: 64px;
+  width: 100%;
+  max-width: 1200px;
+  justify-content: center;
+}
+
+.ac-persona {
+  flex: 1;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 44px 48px;
+  background: var(--surface-2);
+  border: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+.ac-persona-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.ac-persona-name {
+  font-family: var(--font-display-en);
+  font-style: italic;
+  font-size: 56px;
+  line-height: 1;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.ac-persona-years {
+  font-size: 72px;
+  line-height: 0.9;
+  color: var(--accent);
+}
+
+.ac-persona-rule {
+  margin: 0;
+}
+
+.ac-persona-skill {
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--text-mute);
+  margin: 0;
+}
+
+.ac-persona-q {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ac-persona-q-label {
+  font-size: 12px;
+}
+
+.ac-persona-q-text {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.ac-paper-cue {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 40px;
+  background: var(--surface-3);
+  border: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+.ac-paper-icon {
+  width: 72px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.ac-paper-rect {
+  fill: var(--surface);
+  stroke: var(--text-2);
+  stroke-width: 1.5;
+}
+
+.ac-paper-line {
+  stroke: var(--text-faint);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.ac-paper-cue-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ac-paper-cue-action {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.ac-paper-cue-sub {
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--text-mute);
+}
+
+/* step 0 animations — slide-in from sides + paper rise */
+@keyframes ac-slide-l {
+  from { opacity: 0; transform: translateX(-60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes ac-slide-r {
+  from { opacity: 0; transform: translateX(60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes ac-paper-rise {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes ac-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.ac-anim-fade     { animation: ac-fade 600ms ease-out both; }
+.ac-anim-slide-l  { animation: ac-slide-l 800ms 200ms cubic-bezier(.22,1,.36,1) both; }
+.ac-anim-slide-r  { animation: ac-slide-r 800ms 400ms cubic-bezier(.22,1,.36,1) both; }
+.ac-anim-paper-in { animation: ac-paper-rise 700ms 800ms ease-out both; }
+
+/* ═══════════════════════════════════════════════════════════
+ * STEP 1 — line 1: specific scene vs resume language
+ * ═══════════════════════════════════════════════════════════ */
+.ac-line1-scene {
+  flex-direction: column;
+  gap: 48px;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+}
+
+.ac-line1-head {
+  display: flex;
+  align-items: baseline;
+  gap: 32px;
+}
+
+.ac-line-num {
+  font-size: 96px;
+  line-height: 0.85;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.ac-line-prompt {
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text);
+  margin: 0;
+}
+
+.ac-line1-compare {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  max-width: 1400px;
+}
+
+.ac-cmp {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 40px 48px;
+}
+
+.ac-cmp-bad {
+  background: var(--surface-3);
+}
+
+.ac-cmp-good {
+  background: var(--accent-soft);
+}
+
+.ac-cmp-label {
+  font-size: 13px;
+}
+
+.ac-cmp-label-accent {
+  color: var(--accent);
+}
+
+.ac-cmp-text {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text);
+  margin: 0;
+}
+
+.ac-cmp-strike {
+  text-decoration: line-through;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  color: var(--text-mute);
+}
+
+.ac-cmp-quote {
+  font-family: var(--font-display-en);
+  font-style: italic;
+  font-size: 36px;
+  color: var(--accent);
+  margin-right: 4px;
+}
+
+.ac-cmp-examples {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ac-cmp-note {
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--text-mute);
+  margin-top: auto;
+}
+
+.ac-cmp-note-accent {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.ac-cmp-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+}
+
+.ac-cmp-vs {
+  font-family: var(--font-display-en);
+  font-style: italic;
+  font-size: 36px;
+  color: var(--text-faint);
+}
+
+.ac-line1-tail {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--text-mute);
+  margin: 0;
+  text-align: center;
+}
+
+/* step 1 animations — bad slides in, divider drops, good slides in, tail fades */
+@keyframes ac-bad-in {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes ac-good-in {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes ac-divider-drop {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ac-anim-bad-in      { animation: ac-bad-in 700ms 300ms ease-out both; }
+.ac-anim-divider-in  { animation: ac-divider-drop 500ms 600ms ease-out both; }
+.ac-anim-good-in     { animation: ac-good-in 700ms 800ms ease-out both; }
+.ac-anim-tail-in     { animation: ac-fade 600ms 1400ms ease-out both; }
+
+/* ═══════════════════════════════════════════════════════════
+ * STEP 2 — line 2: delegation bar 10% → 40%
+ * ═══════════════════════════════════════════════════════════ */
+.ac-line2-scene {
+  flex-direction: column;
+  gap: 56px;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+}
+
+.ac-line2-head {
+  display: flex;
+  align-items: baseline;
+  gap: 32px;
+}
+
+.ac-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  width: 100%;
+  max-width: 1300px;
+}
+
+.ac-bar-row {
+  display: grid;
+  grid-template-columns: 180px 1fr 200px;
+  align-items: center;
+  gap: 24px;
+}
+
+.ac-bar-label {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  text-align: right;
+}
+
+.ac-bar-label-goal {
+  color: var(--accent);
+}
+
+.ac-bar-track {
+  position: relative;
+  height: 64px;
+  background: var(--surface-3);
+  border: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+.ac-bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.ac-bar-current {
+  width: 10%;
+  background: var(--text-mute);
+  animation: ac-bar-grow 1000ms 400ms cubic-bezier(.4,0,.2,1) both;
+}
+
+.ac-bar-goal {
+  width: 40%;
+  background: var(--accent);
+  animation: ac-bar-grow 1200ms 700ms cubic-bezier(.4,0,.2,1) both;
+}
+
+.ac-bar-val {
+  font-size: 48px;
+  line-height: 1;
+}
+
+.ac-bar-val-now {
+  color: var(--text-mute);
+}
+
+.ac-bar-val-goal {
+  color: var(--accent);
+}
+
+.ac-bar-sub {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ac-bar-sub-accent {
+  color: var(--accent);
+  font-weight: 700;
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+}
+
+.ac-line2-tail {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--text-mute);
+}
+
+.ac-tail-key {
+  color: var(--text-mute);
+}
+
+.ac-tail-accent {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* step 2 animations — bars grow horizontally */
+@keyframes ac-bar-grow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.ac-anim-bar-rise { animation: ac-paper-rise 600ms ease-out both; }
+
+/* ═══════════════════════════════════════════════════════════
+ * STEP 3 — line 3: two loops (info linear vs judge circular)
+ * ═══════════════════════════════════════════════════════════ */
+.ac-line3-scene {
+  flex-direction: column;
+  gap: 40px;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+}
+
+.ac-line3-head {
+  display: flex;
+  align-items: baseline;
+  gap: 32px;
+}
+
+.ac-loops {
+  display: flex;
+  gap: 80px;
+  width: 100%;
+  max-width: 1300px;
+  justify-content: center;
+  align-items: center;
+}
+
+.ac-loop {
+  flex: 1;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.ac-loop-label {
+  font-size: 13px;
+}
+
+.ac-loop-label-accent {
+  color: var(--accent);
+}
+
+.ac-loop-svg {
+  width: 100%;
+  height: auto;
+}
+
+/* info loop — linear, muted */
+.ac-loop-line-info {
+  stroke: var(--text-mute);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 340;
+  stroke-dashoffset: 340;
+  animation: ac-line-draw 1200ms 300ms ease-out both;
+}
+
+.ac-loop-arrow-info {
+  stroke: var(--text-mute);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  animation: ac-fade 400ms 1400ms ease-out both;
+}
+
+.ac-loop-node-info {
+  fill: var(--surface);
+  stroke: var(--text-mute);
+  stroke-width: 2.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ac-node-pop 400ms ease-out both;
+}
+
+.ac-loop-svg .ac-loop-node-info:nth-of-type(1) { animation-delay: 400ms; }
+.ac-loop-svg .ac-loop-node-info:nth-of-type(2) { animation-delay: 700ms; }
+.ac-loop-svg .ac-loop-node-info:nth-of-type(3) { animation-delay: 1000ms; }
+
+.ac-loop-node-label {
+  font-family: var(--font-display-cn);
+  font-size: 17px;
+  font-weight: 700;
+  fill: var(--text-2);
+}
+
+.ac-loop-note {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-style: italic;
+  fill: var(--text-faint);
+}
+
+/* judge loop — circular, accent */
+.ac-loop-circle {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 503;
+  stroke-dashoffset: 503;
+  animation: ac-line-draw 1400ms 400ms cubic-bezier(.4,0,.2,1) both;
+}
+
+.ac-loop-arrow {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  animation: ac-fade 400ms 1500ms ease-out both;
+}
+
+.ac-loop-node {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ac-node-pop 400ms ease-out both;
+}
+
+.ac-loop-node-accent {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.ac-loop-node-label-j {
+  font-family: var(--font-display-cn);
+  font-size: 17px;
+  font-weight: 700;
+  fill: var(--text);
+}
+
+.ac-loop-node-label-j-accent {
+  fill: var(--accent);
+}
+
+.ac-line3-tail {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--text-mute);
+  text-align: center;
+}
+
+/* step 3 animations — SVG draw + node pop */
+@keyframes ac-line-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes ac-node-pop {
+  0%   { opacity: 0; transform: scale(0); }
+  60%  { opacity: 1; transform: scale(1.4); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.ac-anim-loop-l { animation: ac-fade 600ms ease-out both; }
+.ac-anim-loop-r { animation: ac-fade 600ms 200ms ease-out both; }
+
+/* ═══════════════════════════════════════════════════════════
+ * STEP 4 — cautious ending: "如果" + 体感 vs 模式 + pull-quote
+ * ═══════════════════════════════════════════════════════════ */
+.ac-end-scene {
+  flex-direction: column;
+  gap: 48px;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+  justify-content: center;
+}
+
+/* "如果" warning */
+.ac-if-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 24px 36px;
+  background: var(--surface-3);
+  border-left: 4px solid var(--accent);
+  max-width: 1100px;
+}
+
+.ac-if-mark {
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.ac-if-text {
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-2);
+  margin: 0;
+  padding-top: 8px;
+}
+
+/* 体感 vs 模式 contrast */
+.ac-contrast {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  max-width: 1100px;
+}
+
+.ac-contrast-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px 40px;
+  flex: 1;
+}
+
+.ac-contrast-ai {
+  background: var(--surface-3);
+}
+
+.ac-contrast-human {
+  background: var(--accent-soft);
+  border: var(--rule-w) var(--rule-style) var(--accent);
+}
+
+.ac-contrast-label {
+  font-size: 13px;
+}
+
+.ac-contrast-label-accent {
+  color: var(--accent);
+}
+
+.ac-contrast-val {
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--text-mute);
+  margin: 0;
+  line-height: 1;
+}
+
+.ac-contrast-val-accent {
+  color: var(--accent);
+}
+
+.ac-contrast-sub {
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--text-mute);
+}
+
+.ac-contrast-sep {
+  font-family: var(--font-display-en);
+  font-style: italic;
+  font-size: 56px;
+  color: var(--text-faint);
+  flex-shrink: 0;
+}
+
+/* final pull-quote */
+.ac-final-quote {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 1200px;
+}
+
+.ac-final-line1,
+.ac-final-line2 {
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--text-2);
+  margin: 0;
+}
+
+.ac-final-line3 {
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+  margin: 0;
+}
+
+.ac-final-em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+/* step 4 animations — if-warn slide, contrast fade, quote rise */
+@keyframes ac-if-slide {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes ac-quote-rise {
+  from { opacity: 0; transform: translateY(40px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ac-anim-if-in        { animation: ac-if-slide 700ms ease-out both; }
+.ac-anim-contrast-in  { animation: ac-fade 700ms 500ms ease-out both; }
+.ac-anim-quote-in     { animation: ac-quote-rise 1000ms 900ms cubic-bezier(.22,1,.36,1) both; }

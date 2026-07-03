@@ -1,0 +1,46 @@
+/* ─── rhetoric-vs-reality chapter ─── prefix: .rv- ─── */
+.rv-scene { display: flex; flex-direction: column; height: 100%; font-family: var(--font-body); color: var(--text); }
+.rv-center { align-items: center; justify-content: center; }
+.rv-accent { color: var(--accent); }
+.rv-split-label { font-family: var(--font-display-cn); font-size: 56px; font-weight: 700; text-align: center; }
+.rv-accent-label { color: var(--accent); }
+.rv-split-vs { font-family: var(--font-display-en); font-size: 40px; font-weight: 700; color: var(--text-faint); text-align: center; margin: 8px 0; }
+.rv-thesis { font-family: var(--font-body); font-size: 28px; color: var(--text-mute); text-align: center; max-width: 900px; margin-top: 24px; }
+.rv-card { display: flex; flex-direction: column; gap: 16px; max-width: 800px; width: 100%; padding: 36px 44px; border: 1px solid var(--rule); background: var(--surface-2); }
+.rv-card-name { font-family: var(--font-display-en); font-size: 56px; font-weight: 700; }
+.rv-card-rule { width: 100%; }
+.rv-card-nums { display: flex; align-items: baseline; gap: 8px; }
+.rv-big { font-size: 96px; }
+.rv-unit { font-family: var(--font-display-cn); font-size: 32px; color: var(--text-mute); }
+.rv-card-pct { font-family: var(--font-body); font-size: 28px; color: var(--text-2); }
+.rv-card-reason { font-family: var(--font-display-cn); font-size: 28px; line-height: 1.5; }
+.rv-card-tag { font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.15em; color: var(--text-faint); }
+.rv-industry-wrap { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+.rv-industry-label { font-family: var(--font-mono); font-size: 16px; letter-spacing: 0.1em; color: var(--text-mute); }
+.rv-industry-num { font-family: var(--font-display-cn); font-size: 40px; font-weight: 500; }
+.rv-industry-big { font-size: 80px; color: var(--accent); }
+.rv-industry-compare { font-family: var(--font-body); font-size: 30px; color: var(--text-2); }
+.rv-industry-rule { width: 120px; }
+.rv-industry-firms { font-family: var(--font-body); font-size: 24px; color: var(--text-mute); }
+.rv-correction-wrap { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+.rv-correction-label { font-family: var(--font-mono); font-size: 16px; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; }
+.rv-correction-card { padding: 20px 36px; border: 1px solid var(--rule); background: var(--surface-2); }
+.rv-correction-name { font-family: var(--font-display-en); font-size: 40px; font-weight: 700; }
+.rv-correction-pct { font-family: var(--font-body); font-size: 28px; }
+.rv-correction-reason { font-family: var(--font-body); font-size: 26px; color: var(--text-2); }
+.rv-correction-not { font-family: var(--font-display-cn); font-size: 32px; font-weight: 600; color: var(--text-faint); text-decoration: line-through; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+.rv-correction-motto { font-family: var(--font-body); font-size: 24px; color: var(--text-mute); font-style: italic; }
+.rv-mercer-wrap { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
+.rv-mercer-label { font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.1em; color: var(--text-mute); }
+.rv-mercer-stats { display: flex; gap: 60px; }
+.rv-mercer-stat { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.rv-mercer-num { font-size: 80px; }
+.rv-mercer-desc { font-family: var(--font-body); font-size: 20px; color: var(--text-2); max-width: 200px; }
+.rv-mercer-low .rv-mercer-num { color: var(--accent); }
+.rv-close-wrap { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+.rv-wellbeing { font-family: var(--font-display-cn); font-size: 36px; line-height: 1.5; text-align: center; }
+.rv-wb-from { font-size: 72px; color: var(--text-mute); }
+.rv-wb-arrow { font-size: 48px; color: var(--text-faint); margin: 0 16px; }
+.rv-wb-to { font-size: 72px; color: var(--accent); }
+.rv-close-rule { width: 200px; }
+.rv-close-verdict { font-family: var(--font-display-cn); font-size: 42px; font-weight: 600; line-height: 1.5; }

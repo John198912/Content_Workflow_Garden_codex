@@ -1,0 +1,701 @@
+/* ═══════════════════════════════════════════
+   LockinConvenience 章节样式 — newsroom-v2 优化版
+   前缀: .lc-
+   原则: 严格accent预算 / 非对称布局 / CSS图标替代emoji / CBT环形可视化
+   ═══════════════════════════════════════════ */
+
+.lc-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+}
+
+.lc-accent {
+  color: var(--accent);
+  font-style: normal;
+}
+
+/* ═══ Step 0: 系统锁定 — 70/30 大数字+侧栏 ═══ */
+.lc-lockin {
+  width: 100%;
+  max-width: 1400px;
+  display: flex;
+  gap: 48px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.lc-lockin-main {
+  flex: 1;
+  padding: 40px 32px;
+  background: var(--surface-2);
+  border-top: 3px solid var(--accent);
+  opacity: 0;
+  animation: lc-rise-up 0.6s var(--ease-quart) 0.1s both;
+}
+
+.lc-lockin-num {
+  font-family: var(--font-display-en);
+  font-size: 120px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text);
+  letter-spacing: -0.04em;
+  margin-bottom: 16px;
+}
+
+.lc-lockin-unit {
+  font-family: var(--font-display-en);
+  font-size: 52px;
+  font-style: normal;
+  color: var(--text-mute);
+}
+
+.lc-lockin-label-bold {
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.lc-lockin-label {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text-mute);
+  line-height: 1.4;
+}
+
+.lc-lockin-side {
+  flex: 0 0 280px;
+  padding: 28px 24px;
+  background: var(--surface-2);
+  border-top: 3px solid var(--rule);
+  opacity: 0;
+  animation: lc-rise-up 0.6s var(--ease-quart) 0.25s both;
+}
+
+.lc-lockin-side-num {
+  font-family: var(--font-display-en);
+  font-size: 64px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text-mute);
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
+}
+
+.lc-lockin-side-unit {
+  font-family: var(--font-display-en);
+  font-size: 28px;
+  font-style: normal;
+  color: var(--text-faint);
+}
+
+.lc-lockin-side-label {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text-mute);
+}
+
+.lc-lockin-note {
+  flex-basis: 100%;
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text-2);
+  animation: lc-rise-up 0.5s var(--ease-quart) 0.5s both;
+}
+
+/* ═══ Step 1: 温纳 — 上下分割 ═══ */
+.lc-winner {
+  width: 100%;
+  max-width: 1200px;
+  text-align: center;
+  animation: lc-fade-in 0.5s var(--ease-quart) both;
+}
+
+.lc-winner-top {
+  margin-bottom: 28px;
+  animation: lc-drop-in 0.5s var(--ease-quart) both;
+}
+
+.lc-winner-name {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.lc-winner-name-cn {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.lc-winner-name-en {
+  font-family: var(--font-display-en);
+  font-size: 16px;
+  font-style: italic;
+  color: var(--text-faint);
+}
+
+.lc-winner-sub {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-mute);
+  margin-bottom: 20px;
+}
+
+.lc-winner-concept {
+  font-family: var(--font-display-cn);
+  font-size: 76px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.lc-winner-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--rule);
+  margin: 28px 0;
+}
+
+.lc-winner-bottom {
+  animation: lc-rise-up 0.5s var(--ease-quart) 0.2s both;
+}
+
+.lc-winner-desc {
+  font-family: var(--font-body);
+  font-size: 22px;
+  line-height: 1.7;
+  color: var(--text-mute);
+  margin: 0 0 28px;
+}
+
+.lc-winner-analogy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.lc-winner-old {
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-mute);
+  padding: 10px 20px;
+  border: 1px solid var(--rule);
+  background: var(--surface-2);
+}
+
+.lc-winner-arrow {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  color: var(--text-faint);
+}
+
+.lc-winner-cost {
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 10px 20px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ═══ Step 2: AI在每个界面 — CSS图标 ═══ */
+.lc-iface {
+  width: 100%;
+  max-width: 1100px;
+  text-align: center;
+}
+
+.lc-iface-title {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 500;
+  color: var(--text-mute);
+  margin-bottom: 48px;
+  animation: lc-fade-in 0.5s var(--ease-quart) both;
+}
+
+.lc-iface-grid {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.lc-iface-card {
+  width: 220px;
+  padding: 32px 24px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  opacity: 0;
+  animation: lc-rise-up 0.5s var(--ease-quart) both;
+}
+
+/* accent 仅在第一张卡片 */
+.lc-iface-card-accent {
+  border-color: var(--accent);
+  border-width: 1px;
+  border-top: 3px solid var(--accent);
+}
+
+.lc-iface-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 16px;
+  position: relative;
+}
+
+/* CSS 银行图标 — 柱子轮廓 */
+.lc-iface-icon-bank::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 18px solid transparent;
+  border-right: 18px solid transparent;
+  border-bottom: 12px solid var(--text-2);
+}
+
+.lc-iface-icon-bank::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 8px;
+  right: 8px;
+  height: 20px;
+  border: 2px solid var(--text-2);
+  border-top: none;
+}
+
+.lc-iface-card-accent .lc-iface-icon-bank::before { border-bottom-color: var(--accent); }
+.lc-iface-card-accent .lc-iface-icon-bank::after { border-color: var(--accent); }
+
+/* CSS 文档图标 */
+.lc-iface-icon-doc::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 12px;
+  width: 24px;
+  height: 32px;
+  border: 2px solid var(--text-2);
+}
+
+.lc-iface-icon-doc::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  height: 2px;
+  background: var(--text-2);
+  box-shadow: 0 6px 0 var(--text-2), 0 12px 0 var(--text-2);
+}
+
+/* CSS 信号图标 */
+.lc-iface-icon-signal::before {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-bottom: 28px solid var(--text-2);
+  clip-path: polygon(30% 100%, 70% 100%, 85% 60%, 50% 0%, 15% 60%);
+  background: var(--text-2);
+  border: none;
+}
+
+.lc-iface-icon-signal::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  z-index: 1;
+}
+
+.lc-iface-label {
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.lc-iface-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 4px 12px;
+  border: 1px solid var(--rule);
+  color: var(--text-faint);
+}
+
+.lc-iface-card-accent .lc-iface-badge {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.lc-iface-note {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--text);
+  animation: lc-rise-up 0.5s var(--ease-quart) 0.6s both;
+}
+
+/* ═══ Step 3: 信通院预测 ═══ */
+.lc-predict {
+  width: 100%;
+  max-width: 1100px;
+  text-align: center;
+}
+
+.lc-predict-source {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-faint);
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
+  animation: lc-fade-in 0.4s var(--ease-quart) both;
+}
+
+.lc-predict-hero {
+  margin-bottom: 8px;
+  animation: lc-scale-in 0.5s var(--ease-overshoot) 0.1s both;
+}
+
+.lc-predict-num {
+  font-family: var(--font-display-en);
+  font-size: 140px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text);
+  letter-spacing: -0.04em;
+}
+
+.lc-predict-unit {
+  font-family: var(--font-display-en);
+  font-size: 56px;
+  font-style: normal;
+  color: var(--text-mute);
+}
+
+.lc-predict-label {
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  color: var(--text-2);
+  margin-bottom: 24px;
+}
+
+.lc-predict-rule {
+  width: 60px;
+  height: 2px;
+  background: var(--accent);
+  margin: 0 auto 24px;
+  animation: lc-rule-grow 0.5s var(--ease-quart) 0.3s both;
+}
+
+.lc-predict-punch {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text);
+  margin: 0;
+}
+
+/* ═══ Step 4: Pew 30% vs 5% ═══ */
+.lc-pew {
+  width: 100%;
+  max-width: 1200px;
+}
+
+.lc-pew-source {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-faint);
+  letter-spacing: 0.05em;
+  text-align: right;
+  margin-bottom: 16px;
+  animation: lc-fade-in 0.4s var(--ease-quart) both;
+}
+
+.lc-pew-compare {
+  display: flex;
+  gap: 48px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 36px;
+}
+
+.lc-pew-item {
+  flex: 1;
+  text-align: center;
+  padding: 36px 24px;
+  background: var(--surface-2);
+  border-top: 3px solid var(--rule);
+  opacity: 0;
+  animation: lc-rise-up 0.6s var(--ease-quart) both;
+}
+
+.lc-pew-item-high {
+  border-top-color: var(--accent);
+  animation-delay: 0.1s;
+}
+
+.lc-pew-item-low {
+  animation-delay: 0.25s;
+}
+
+.lc-pew-num {
+  font-family: var(--font-display-en);
+  font-size: 96px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text);
+  letter-spacing: -0.04em;
+  margin-bottom: 12px;
+}
+
+.lc-pew-unit {
+  font-family: var(--font-display-en);
+  font-size: 40px;
+  font-style: normal;
+  color: var(--text-mute);
+}
+
+.lc-pew-label {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text-mute);
+  line-height: 1.4;
+}
+
+.lc-pew-label-bold {
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.lc-pew-vs {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  color: var(--text-faint);
+  animation: lc-fade-in 0.4s var(--ease-quart) 0.4s both;
+}
+
+.lc-pew-note {
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text-2);
+  text-align: center;
+  animation: lc-rise-up 0.5s var(--ease-quart) 0.5s both;
+}
+
+/* ═══ Step 5: CBT 循环 — 环形可视化 ═══ */
+.lc-cycle {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.lc-cycle-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  animation: lc-fade-in 0.4s var(--ease-quart) both;
+}
+
+.lc-cycle-title {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.lc-cycle-source {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-faint);
+  letter-spacing: 0.05em;
+}
+
+.lc-cycle-ring {
+  position: relative;
+  width: 500px;
+  height: 500px;
+  margin: 24px auto 0;
+}
+
+.lc-cycle-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lc-cycle-arc {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: lc-arc-draw 0.8s var(--ease-quart) 0.5s both;
+}
+
+.lc-cycle-arc-2 {
+  animation-delay: 1s;
+}
+
+.lc-cycle-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  opacity: 0;
+  animation: lc-node-pop 0.4s var(--ease-overshoot) both;
+  white-space: nowrap;
+}
+
+.lc-cycle-node-final {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.lc-cycle-idx {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.lc-cycle-node-final .lc-cycle-idx { color: var(--accent); }
+
+.lc-cycle-text {
+  font-family: var(--font-display-cn);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.lc-cycle-node-final .lc-cycle-text {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.lc-cycle-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-faint);
+  animation: lc-fade-in 0.4s var(--ease-quart) 1.5s both;
+}
+
+/* ═══ Step 6: 金句 — 左对齐 ═══ */
+.lc-habit {
+  width: 100%;
+  max-width: 1300px;
+  padding-left: 60px;
+  animation: lc-fade-in 0.6s var(--ease-quart) both;
+}
+
+.lc-habit-text {
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.01em;
+  animation: lc-rise-up 0.7s var(--ease-quart) 0.2s both;
+}
+
+.lc-habit-attr {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-faint);
+  letter-spacing: 0.1em;
+  margin-top: 40px;
+  animation: lc-fade-in 0.4s var(--ease-quart) 0.6s both;
+}
+
+/* ═══ Keyframes ═══ */
+@keyframes lc-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lc-rise-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lc-scale-in {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes lc-drop-in {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lc-rule-grow {
+  from { width: 0; opacity: 0; }
+  to { width: 60px; opacity: 1; }
+}
+
+@keyframes lc-node-pop {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes lc-arc-draw {
+  from { stroke-dashoffset: 200; }
+  to { stroke-dashoffset: 0; }
+}

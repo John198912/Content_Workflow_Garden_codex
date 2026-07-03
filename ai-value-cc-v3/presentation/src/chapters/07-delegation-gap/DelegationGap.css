@@ -1,0 +1,60 @@
+.dg-stage { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 80px 104px; overflow: hidden; }
+.dg-head { font-size: 14px; color: var(--text-mute); letter-spacing: 0.15em; }
+.dg-gauge { display: flex; flex-direction: column; gap: 24px; max-width: 700px; width: 100%; }
+.dg-gauge-row { display: flex; align-items: center; gap: 24px; }
+.dg-gauge-label { font-family: var(--font-display-cn); font-size: 20px; color: var(--text-2); min-width: 160px; }
+.dg-gauge-bar { flex: 1; height: 40px; background: var(--surface-2); border: 1px solid var(--rule); border-radius: 8px; position: relative; display: flex; align-items: center; padding: 0 16px; }
+.dg-gauge-fill { position: absolute; left: 0; top: 0; height: 100%; border-radius: 8px; }
+.dg-fill-used { background: var(--accent-soft); width: 60%; }
+.dg-fill-delegate { background: var(--accent); width: 15%; box-shadow: 0 0 12px var(--accent-glow); }
+.dg-gauge-pct { font-size: 24px; color: var(--text); position: relative; z-index: 1; }
+.dg-pct-gap { color: var(--accent); }
+.dg-reason { padding: 20px 40px; }
+.dg-reason-text { font-family: var(--font-display-cn); font-size: 24px; color: var(--accent); font-weight: 600; }
+.dg-layer { display: flex; gap: 32px; align-items: flex-start; max-width: 700px; }
+.dg-layer-num { font-family: var(--font-display-en); font-size: 72px; font-weight: 600; color: var(--text-faint); line-height: 1; }
+.dg-layer-content { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.dg-layer-title { font-family: var(--font-display-cn); font-size: 36px; font-weight: 600; color: var(--text); margin: 0; }
+.dg-layer-items { display: flex; gap: 12px; flex-wrap: wrap; }
+.dg-item { font-family: var(--font-display-cn); font-size: 18px; color: var(--text-2); padding: 8px 20px; background: var(--surface-2); border: 1px solid var(--rule); border-radius: 8px; }
+.dg-layer-note { font-family: var(--font-display-cn); font-size: 18px; color: var(--text-mute); margin: 0; }
+.dg-layer-warn { color: var(--accent-2); }
+.dg-fears { display: flex; gap: 12px; }
+.dg-fear { font-family: var(--font-display-cn); font-size: 18px; color: var(--accent-2); padding: 8px 20px; border: 1px solid var(--accent-2); border-radius: 8px; }
+.dg-spirals { display: flex; flex-direction: column; gap: 24px; max-width: 900px; }
+.dg-spiral { display: flex; flex-direction: column; gap: 12px; padding: 24px 32px; background: var(--surface-2); border: 1px solid var(--rule); border-radius: var(--r-card, 16px); }
+.dg-spiral-up { border-color: var(--accent); }
+.dg-spiral-title { font-family: var(--font-display-cn); font-size: 20px; font-weight: 600; color: var(--text); }
+.dg-spiral-chain { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dg-spiral-chain span { font-family: var(--font-mono); font-size: 16px; color: var(--text-mute); }
+.dg-spiral-win { color: var(--accent) !important; font-weight: 600; }
+.dg-spiral-lose { color: var(--accent-2) !important; font-weight: 600; }
+.dg-trap-note { font-family: var(--font-display-cn); font-size: 20px; color: var(--text-mute); text-align: center; }
+.dg-ceiling { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 40px 64px; }
+.dg-ceiling-text { font-family: var(--font-display-cn); font-size: 32px; color: var(--text-2); margin: 0; }
+.dg-ceiling-sub { font-family: var(--font-display-cn); font-size: 24px; color: var(--text-mute); margin: 0; }
+.dg-ceiling-final { font-family: var(--font-display-cn); font-size: 40px; font-weight: 600; color: var(--accent); margin: 8px 0 0; text-shadow: var(--text-shadow); }
+
+/* ═══ Dynamic effects ═══ */
+.dg-stage > * { animation: dg-fade-in var(--dur-base,460ms) var(--ease-quart,cubic-bezier(0.16,1,0.3,1)) both; }
+.dg-stage > *:nth-child(2) { animation-delay: 0.15s; }
+.dg-stage > *:nth-child(3) { animation-delay: 0.3s; }
+@keyframes dg-fade-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.dg-fill-used { animation: dg-bar-grow var(--dur-slow,720ms) var(--ease-quart,cubic-bezier(0.16,1,0.3,1)) 0.2s both; }
+.dg-fill-delegate { animation: dg-bar-grow var(--dur-slow,720ms) var(--ease-quart,cubic-bezier(0.16,1,0.3,1)) 0.6s both; }
+@keyframes dg-bar-grow { from { width: 0; } }
+.dg-layer { animation: dg-layer-in var(--dur-cinematic,1100ms) var(--ease-quart,cubic-bezier(0.16,1,0.3,1)) both; }
+@keyframes dg-layer-in { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: translateX(0); } }
+.dg-spiral { animation: dg-spiral-in var(--dur-slow,720ms) var(--ease-quart,cubic-bezier(0.16,1,0.3,1)) both; }
+.dg-spiral-up { animation-delay: 0.2s; }
+.dg-spiral-down { animation-delay: 0.5s; }
+@keyframes dg-spiral-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.dg-spiral-chain span { animation: dg-chain-in var(--dur-base,460ms) var(--ease-quart,cubic-bezier(0.16,1,0.3,1)) both; }
+.dg-spiral-chain span:nth-child(1) { animation-delay: 0.4s; }
+.dg-spiral-chain span:nth-child(3) { animation-delay: 0.55s; }
+.dg-spiral-chain span:nth-child(5) { animation-delay: 0.7s; }
+.dg-spiral-chain span:nth-child(7) { animation-delay: 0.85s; }
+.dg-spiral-chain span:nth-child(9) { animation-delay: 1.0s; }
+@keyframes dg-chain-in { from { opacity: 0; } to { opacity: 1; } }
+.dg-ceiling.glow-card.in { animation: dg-ceiling-glow 3s var(--ease-soft,ease) infinite alternate; }
+@keyframes dg-ceiling-glow { 0% { box-shadow: 0 0 20px var(--accent-glow,transparent); } 100% { box-shadow: 0 0 40px var(--accent-glow,transparent); } }

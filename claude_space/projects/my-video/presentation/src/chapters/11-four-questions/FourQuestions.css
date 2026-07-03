@@ -1,0 +1,74 @@
+/* ─── FourQuestions Chapter — newsroom theme ─── */
+.fq-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+}
+.fq-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+}
+.fq-accent { color: var(--accent); }
+
+/* ─── Transition (step 0) ─── */
+.fq-transition {
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  color: var(--text);
+}
+.fq-transition-sub {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: var(--track-tight);
+}
+.fq-transition-note {
+  font-family: var(--font-body);
+  font-size: 28px;
+  color: var(--text-mute);
+  margin-top: 12px;
+  max-width: 800px;
+  line-height: 1.5;
+}
+
+/* ─── Questions (steps 1-4) ─── */
+.fq-question {
+  display: flex;
+  align-items: baseline;
+  gap: 32px;
+  max-width: 1100px;
+  text-align: left;
+}
+.fq-q-num {
+  font-family: var(--hero-num-font);
+  font-style: var(--hero-num-style);
+  font-weight: var(--hero-num-weight);
+  font-size: 48px;
+  color: var(--text-faint);
+  letter-spacing: var(--hero-num-track);
+  flex-shrink: 0;
+}
+.fq-q-text {
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+  letter-spacing: var(--track-tight);
+}
+
+/* ─── Animations ─── */
+.fq-rise-in { animation: fq-rise 700ms var(--ease-expo) both; }
+.fq-fade-in-delay { animation: fq-fade 600ms var(--ease-quart) both; animation-delay: 300ms; }
+.fq-fade-in-slow { animation: fq-fade 1000ms var(--ease-quart) both; animation-delay: 500ms; }
+
+@keyframes fq-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fq-fade { from { opacity: 0; } to { opacity: 1; } }

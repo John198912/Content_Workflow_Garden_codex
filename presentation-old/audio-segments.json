@@ -1,0 +1,302 @@
+[
+  {
+    "chapter": "coldopen",
+    "step": 1,
+    "text": "AI能说一切，但不知道说什么。你知道。我叫江小马。一个在迷雾里点过灯的旅人。",
+    "audio": "coldopen/1.mp3"
+  },
+  {
+    "chapter": "coldopen",
+    "step": 2,
+    "text": "今天不跟你讲鸡汤，也不给你塞标准答案。我们一起看一组巧合——然后你自己判断，发生了什么。",
+    "audio": "coldopen/2.mp3"
+  },
+  {
+    "chapter": "coldopen",
+    "step": 3,
+    "text": "我想跟你聊一件事：当AI创始人开始集体改口，他们改的不是观点——是该改口的那一页。",
+    "audio": "coldopen/3.mp3"
+  },
+  {
+    "chapter": "coldopen",
+    "step": 4,
+    "text": "不急着下结论。我把时间线摆出来，你感受一下这个巧合有多巧。",
+    "audio": "coldopen/4.mp3"
+  },
+  {
+    "chapter": "timeline",
+    "step": 1,
+    "text": "把日期并排放在一起，整件事的味道就变了。",
+    "audio": "timeline/1.mp3"
+  },
+  {
+    "chapter": "timeline",
+    "step": 2,
+    "text": "5月22日：OpenAI向SEC秘密提交S-1——也就是IPO招股书草稿，目标9到11月上市，高盛和摩根士丹利承销。",
+    "audio": "timeline/2.mp3"
+  },
+  {
+    "chapter": "timeline",
+    "step": 3,
+    "text": "5月26日：Sam Altman在悉尼当众认错。",
+    "audio": "timeline/3.mp3"
+  },
+  {
+    "chapter": "timeline",
+    "step": 4,
+    "text": "5月28日：Anthropic宣布完成650亿美元H轮融资，投后估值9650亿美元，逼近万亿。首次反超OpenAI，成为全球估值最高的AI公司。",
+    "audio": "timeline/4.mp3"
+  },
+  {
+    "chapter": "timeline",
+    "step": 5,
+    "text": "看清楚了吗？Altman的改口，卡在S-1提交后第四天。这不是阴谋论。这是商业的基本物理：当你要把公司卖给公开市场，故事的角度必须变。",
+    "audio": "timeline/5.mp3"
+  },
+  {
+    "chapter": "altman",
+    "step": 1,
+    "text": "我先把原话给你，再一起拆。Altman在台上说：I'm delighted to be wrong about this. 翻译过来是——我很高兴自己错了。",
+    "audio": "altman/1.mp3"
+  },
+  {
+    "chapter": "altman",
+    "step": 2,
+    "text": "他承认：我以为到现在，初级白领岗位被淘汰的情况，会比实际发生的严重得多。在更广泛的社会和经济影响上，我的判断相当错误。",
+    "audio": "altman/2.mp3"
+  },
+  {
+    "chapter": "altman",
+    "step": 3,
+    "text": "你品品这个措辞。我很高兴自己错了。不是我分析错了，是我高兴。这是叙事技巧。不是认错。",
+    "audio": "altman/3.mp3"
+  },
+  {
+    "chapter": "altman",
+    "step": 4,
+    "text": "要知道，就在2025年6月，同一个人还在警告初级岗位面临即时淘汰风险，断言大量客服岗位将消失。",
+    "audio": "altman/4.mp3"
+  },
+  {
+    "chapter": "altman",
+    "step": 5,
+    "text": "更有意思的是，他这次给了一个非常人性的理由——他说他试过用AI替自己回Slack和邮件，结果对方一发现是AI，反应立刻变差。这个细节很巧妙。因为它让改口看起来像是个人感悟——而不是财报需要。",
+    "audio": "altman/5.mp3"
+  },
+  {
+    "chapter": "altman",
+    "step": 6,
+    "text": "但我给你一个词汇，你把它放口袋里：这叫叙事管理。一个9650亿和一个万亿估值的公司，CEO在IPO前的每一句公开发言，都经过定价。Altman不是突然想通了。他是需要在公开市场面前，换一个更安全的故事。",
+    "audio": "altman/6.mp3"
+  },
+  {
+    "chapter": "amodei",
+    "step": 1,
+    "text": "另一边的Dario Amodei，Fortune的标题更不客气——直接说他收回AI失业末日预言。",
+    "audio": "amodei/1.mp3"
+  },
+  {
+    "chapter": "amodei",
+    "step": 2,
+    "text": "回顾一下他的黑历史：2025年他预言AI将在五年内消灭多达50%的初级白领工作，全球失业率可能冲到10%到20%。狠到黄仁勋当面评价：他说的话我几乎全部不同意。",
+    "audio": "amodei/2.mp3"
+  },
+  {
+    "chapter": "amodei",
+    "step": 3,
+    "text": "现在他换了什么说法？如果你自动化了一份工作的90%，那每个人就去做剩下的10%，而这10%会膨胀成100%，并把生产力放大十倍。",
+    "audio": "amodei/3.mp3"
+  },
+  {
+    "chapter": "amodei",
+    "step": 4,
+    "text": "这个转身，有没有一种熟悉的味道？经济学里有一个概念叫杰文斯悖论：当一件事的成本下降，需求反而会膨胀，而不是萎缩。",
+    "audio": "amodei/4.mp3"
+  },
+  {
+    "chapter": "amodei",
+    "step": 5,
+    "text": "从AI要灭掉一半白领，平滑地变成了AI让每个人生产力翻十倍。故事的骨架没变。换了一身更适合上市的衣服。",
+    "audio": "amodei/5.mp3"
+  },
+  {
+    "chapter": "rhetoric-vs-reality",
+    "step": 1,
+    "text": "这才是最关键的分裂。AI公司对外的语言在变温和。但企业客户的算盘一点没变软。",
+    "audio": "rhetoric-vs-reality/1.mp3"
+  },
+  {
+    "chapter": "rhetoric-vs-reality",
+    "step": 2,
+    "text": "Groupon：计划裁掉最多400人，约占全球员工的23%。明确理由——重建为AI-native公司，项目代号Project Foundry。",
+    "audio": "rhetoric-vs-reality/2.mp3"
+  },
+  {
+    "chapter": "rhetoric-vs-reality",
+    "step": 3,
+    "text": "Wix：裁员约1000人，史上最大规模，约占员工20%。注意——CEO给的理由是双重的：AI能力快速演进，加上以色列谢克尔升值。",
+    "audio": "rhetoric-vs-reality/3.mp3"
+  },
+  {
+    "chapter": "rhetoric-vs-reality",
+    "step": 4,
+    "text": "科技行业整体：截至2026年5月，全年技术裁员已超11.5万人，逼近2025年全年的12.4万。Meta、亚马逊、Snap都把AI列为驱动因素之一。",
+    "audio": "rhetoric-vs-reality/4.mp3"
+  },
+  {
+    "chapter": "rhetoric-vs-reality",
+    "step": 5,
+    "text": "这里做一个诚实校正：之前有人把SentinelOne也列入AI替代人力的案例。但它裁员约8%的主因其实是增长放缓和竞争压力——Palo Alto、CrowdStrike的挤压——不是AI增效替代人。给你看真相，就不能挑着看。",
+    "audio": "rhetoric-vs-reality/5.mp3"
+  },
+  {
+    "chapter": "rhetoric-vs-reality",
+    "step": 6,
+    "text": "然后是Mercer做的一份2026年全球人才趋势调查：调查了825位C级高管——听好这三个数字：99%预期AI会在未来两年带来至少某种程度的裁员。98%正在规划以AI为中心的组织重构。但只有32%相信自己的团队真能玩转人机协作。",
+    "audio": "rhetoric-vs-reality/6.mp3"
+  },
+  {
+    "chapter": "rhetoric-vs-reality",
+    "step": 7,
+    "text": "同期，员工状态良好的比例从2024年的66%跌到了44%。翻译成人话：老板们嘴上谈增强。预算表上写的是缩编。员工们心里明白。状态在崩盘。",
+    "audio": "rhetoric-vs-reality/7.mp3"
+  },
+  {
+    "chapter": "measurement-fallacy",
+    "step": 1,
+    "text": "5月24日，前a16z合伙人Benedict Evans发了篇文章。原话太狠，直接念。",
+    "audio": "measurement-fallacy/1.mp3"
+  },
+  {
+    "chapter": "measurement-fallacy",
+    "step": 2,
+    "text": "I think that efforts to score job exposure to AI are almost entirely bullshit. 翻译：我认为那些给AI就业冲击打分的努力，几乎全是扯淡。",
+    "audio": "measurement-fallacy/2.mp3"
+  },
+  {
+    "chapter": "measurement-fallacy",
+    "step": 3,
+    "text": "他用三个测试打脸所有预测模型：一、报纸测试：你的模型能预测出互联网会摧毁新闻业的商业模式吗？二、Uber测试：1995年的互联网暴露度分析，能预测出租车行业被颠覆吗？三、注册会计师测试：一个世纪的财务自动化，为什么CPA的数量反而越来越多？",
+    "audio": "measurement-fallacy/3.mp3"
+  },
+  {
+    "chapter": "measurement-fallacy",
+    "step": 4,
+    "text": "他的核心论点和Amodei撞了车——都指向杰文斯悖论。这也呼应了耶鲁预算实验室的发现：自ChatGPT 2022年底上线以来，AI高暴露岗位的职业构成和失业时长，没有出现统计上的显著变化。",
+    "audio": "measurement-fallacy/4.mp3"
+  },
+  {
+    "chapter": "measurement-fallacy",
+    "step": 5,
+    "text": "这里我想请你停下来想一想——AI会不会替代工作这个问题，本身可能就问错了。它改变的不是一个岗位，而是岗位所在的整个系统。",
+    "audio": "measurement-fallacy/5.mp3"
+  },
+  {
+    "chapter": "measurement-fallacy",
+    "step": 6,
+    "text": "流水线没有只替代一个工人，它重构了整个工业。大语言模型也一样——只是它第一次伸进了写作、代码、分析、设计——这些白领自以为安全的房间。",
+    "audio": "measurement-fallacy/6.mp3"
+  },
+  {
+    "chapter": "ai-costs",
+    "step": 1,
+    "text": "而有一条线，几乎没人讲。但它正在悄悄改写上述所有叙事——AI的成本在失控。",
+    "audio": "ai-costs/1.mp3"
+  },
+  {
+    "chapter": "ai-costs",
+    "step": 2,
+    "text": "微软：2026年5月中旬开始取消大部分内部Claude Code许可。原因：token计费模式让大规模部署成本不可持续。",
+    "audio": "ai-costs/2.mp3"
+  },
+  {
+    "chapter": "ai-costs",
+    "step": 3,
+    "text": "Uber：向约5000名工程师推出Claude Code仅四个月，就烧光了2026年全年AI预算。每名工程师月费500到2000美元。",
+    "audio": "ai-costs/3.mp3"
+  },
+  {
+    "chapter": "ai-costs",
+    "step": 4,
+    "text": "行业调查：85%的企业AI成本超预算10%以上。84%表示AI支出让毛利率掉了6个百分点以上。更荒诞的是一个叫tokenmaxxing的现象。Financial Times记录在案：亚马逊设了80%以上开发者每周用AI的指标，内部搞排行榜追踪token消耗。于是员工开始跑无意义的AI任务来刷数字。有人直接承认：用MeshClaw分析我的项目经理来烧token。",
+    "audio": "ai-costs/4.mp3"
+  },
+  {
+    "chapter": "ai-costs",
+    "step": 5,
+    "text": "黄仁勋甚至公开说：如果一个年薪50万的工程师不烧掉至少25万的token，我会非常担忧。看懂了吗？当用了多少AI变成KPI，组织优化的就是这个指标——而不是真实产出。",
+    "audio": "ai-costs/5.mp3"
+  },
+  {
+    "chapter": "ai-costs",
+    "step": 6,
+    "text": "这解释了增强叙事为什么对AI公司更安全：一旦你把故事讲成AI替代人，客户立刻会追问——替代之后，算力成本、治理成本、错误成本，真的比人便宜吗？而AI增强人这个故事，让企业可以慢慢嵌入，不必立刻为全面替代去算那笔可能根本算不平的经济账。两张嘴。一张对外讲故事。一张对内做预算。",
+    "audio": "ai-costs/6.mp3"
+  },
+  {
+    "chapter": "repricing",
+    "step": 1,
+    "text": "把所有线索收拢，你会发现一个朴素的真相。",
+    "audio": "repricing/1.mp3"
+  },
+  {
+    "chapter": "repricing",
+    "step": 2,
+    "text": "AI真正干的事，不是让岗位消失——是给人力重新定价。",
+    "audio": "repricing/2.mp3"
+  },
+  {
+    "chapter": "repricing",
+    "step": 3,
+    "text": "流程执行型工作，被压价。可标准化的知识工作，被工具化。",
+    "audio": "repricing/3.mp3"
+  },
+  {
+    "chapter": "repricing",
+    "step": 4,
+    "text": "中间层协调工作，被agent部分接管。而定义问题、整合系统、承担责任的能力，变得空前稀缺。",
+    "audio": "repricing/4.mp3"
+  },
+  {
+    "chapter": "repricing",
+    "step": 5,
+    "text": "岗位名字可能还在，但岗位内部的价值结构已经悄悄换了。这比失业更隐蔽。也更致命。",
+    "audio": "repricing/5.mp3"
+  },
+  {
+    "chapter": "repricing",
+    "step": 6,
+    "text": "所以我不会给你标准答案。我想换四个问题给你。一、我的价值，是不是还停在可被流程化的环节上？二、我能定义问题，还是只会完成任务？",
+    "audio": "repricing/6.mp3"
+  },
+  {
+    "chapter": "repricing",
+    "step": 7,
+    "text": "三、我能整合工具，还是只把AI当个聊天框？四、我能承担判断和后果，还是只会等指令？",
+    "audio": "repricing/7.mp3"
+  },
+  {
+    "chapter": "repricing",
+    "step": 8,
+    "text": "记住这件事的本质：AI公司的公共叙事会变。资本市场喜欢的故事，更会变。唯一不会因为别人改口而贬值的——是一个真实、稳定、能持续重构自己价值位置的你。Altman改口了。Amodei软化了。但你的人生不该押注在任何人的预言上。",
+    "audio": "repricing/8.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 1,
+    "text": "我不是你的导师。我是走在前面半步、回头跟你说这儿有个坑的同路人。",
+    "audio": "closing/1.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 2,
+    "text": "AI能说一切，但不知道说什么。你知道。",
+    "audio": "closing/2.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 3,
+    "text": "这一关。我们一起过。评论区留下你的答案——那四个问题，你答哪一个最难？",
+    "audio": "closing/3.mp3"
+  }
+]

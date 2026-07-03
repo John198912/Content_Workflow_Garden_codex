@@ -1,0 +1,627 @@
+/* ═══════════════════════════════════════════════════════════
+ * Chapter 8 · inflection — 三个层面的拐点
+ * CSS prefix: .in-
+ * Theme: newsroom — editorial serif, cream paper, banner red
+ *
+ * 三步主导动作各不相同：
+ *   step 0 — 横条横向生长（scaleX）+ 自由落体下沉
+ *   step 1 — 路径自绘（stroke-dashoffset）+ 叙事转向
+ *   step 2 — 折线自绘（stroke-dashoffset）+ 凸点脉冲
+ * ═══════════════════════════════════════════════════════════ */
+
+.in-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  color: var(--text);
+}
+
+/* ═══════════════════════════════════════════════════════════
+ * step 0 — 能力层面：拐点已到
+ * ═══════════════════════════════════════════════════════════ */
+.in-cap-scene {
+  flex-direction: column;
+  gap: 44px;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+}
+
+.in-cap-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-self: flex-start;
+}
+
+.in-cap-kicker {
+  font-size: 13px;
+}
+
+.in-cap-title {
+  font-family: var(--font-display-cn);
+  font-size: 88px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.in-cap-em {
+  color: var(--accent);
+  margin-left: 18px;
+}
+
+/* 仪表盘面板 */
+.in-cap-panel {
+  width: 100%;
+  max-width: 1320px;
+  display: flex;
+  flex-direction: column;
+}
+
+.in-cap-row {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 30px 0;
+}
+
+.in-row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.in-row-name {
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* 横条轨道 */
+.in-bar-track {
+  position: relative;
+  width: 100%;
+  height: 46px;
+  background: var(--surface-3);
+  border: var(--rule-w) var(--rule-style) var(--rule);
+  overflow: visible;
+}
+
+.in-bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* 编程能力：填充到 95%，留 5% 缺口 */
+.in-fill-code {
+  width: 95%;
+  background: var(--text-2);
+  animation: in-grow-code 1100ms 350ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+/* 判断力：只填充约 32%，AI 补不动 */
+.in-fill-judge {
+  width: 32%;
+  background: var(--accent);
+  animation: in-grow-judge 1200ms 600ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.in-bar-gap {
+  position: absolute;
+  right: 0;
+  top: -2px;
+  height: calc(100% + 4px);
+  width: 5%;
+  background: var(--accent-soft);
+  border-left: 2px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  opacity: 0;
+  animation: in-fade-gap 600ms 1100ms ease-out both;
+}
+
+.in-row-src {
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-mute);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.in-cap-divide {
+  margin: 0;
+}
+
+/* 判断力倍数徽标 */
+.in-mult-badge {
+  position: absolute;
+  left: 32%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-left: 20px;
+  opacity: 0;
+  animation: in-mult-in 800ms 1300ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.in-mult-num {
+  font-size: 92px;
+  line-height: 0.85;
+  color: var(--accent);
+}
+
+.in-mult-x {
+  font-family: var(--font-display-en);
+  font-style: italic;
+  font-size: 56px;
+  color: var(--accent);
+}
+
+/* 自助书自由落体 */
+.in-cap-fall {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  align-self: flex-start;
+  padding-left: 8px;
+}
+
+.in-fall-tag {
+  font-size: 12px;
+}
+
+.in-fall-text {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.in-fall-arrow {
+  font-family: var(--font-display-en);
+  font-style: italic;
+  font-size: 34px;
+  color: var(--accent);
+  display: inline-block;
+  animation: in-drop-arrow 1500ms 900ms ease-in both;
+}
+
+.in-fall-note {
+  font-family: var(--font-body);
+  font-size: 21px;
+  color: var(--text-mute);
+  font-style: italic;
+}
+
+/* 自问句 */
+.in-cap-ask {
+  max-width: 1180px;
+  font-size: 42px;
+  align-self: flex-start;
+}
+
+.in-cap-ask p {
+  margin: 0;
+}
+
+.in-ask-em {
+  color: var(--accent);
+}
+
+/* step 0 keyframes */
+@keyframes in-grow-code {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes in-grow-judge {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes in-fade-gap {
+  from { opacity: 0; transform: translateX(10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes in-mult-in {
+  0%   { opacity: 0; transform: translateY(-50%) translateX(-20px); }
+  100% { opacity: 1; transform: translateY(-50%) translateX(0); }
+}
+@keyframes in-drop-arrow {
+  0%   { opacity: 0; transform: translateY(-28px); }
+  60%  { opacity: 1; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes in-rise {
+  from { opacity: 0; transform: translateY(34px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes in-panel-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes in-fall-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes in-ask-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.in-anim-rise   { animation: in-rise 700ms cubic-bezier(.22, 1, .36, 1) both; }
+.in-anim-panel  { animation: in-panel-in 700ms 200ms ease-out both; }
+.in-anim-fall   { animation: in-fall-in 600ms 1000ms ease-out both; }
+.in-anim-ask    { animation: in-ask-in 700ms 1400ms ease-out both; }
+
+
+/* ═══════════════════════════════════════════════════════════
+ * step 1 — 叙事层面：拐点正在转折
+ * ═══════════════════════════════════════════════════════════ */
+.in-nar-scene {
+  flex-direction: column;
+  gap: 48px;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+}
+
+.in-nar-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-self: flex-start;
+}
+
+.in-nar-kicker {
+  font-size: 13px;
+}
+
+.in-nar-title {
+  font-family: var(--font-display-cn);
+  font-size: 88px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.in-nar-em {
+  color: var(--accent);
+  margin-left: 18px;
+}
+
+/* 叙事转向 */
+.in-nar-pivot {
+  width: 100%;
+  max-width: 1500px;
+  display: grid;
+  grid-template-columns: 1fr 420px 1fr;
+  align-items: center;
+  gap: 0;
+}
+
+.in-pivot-old,
+.in-pivot-new {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.in-pivot-old {
+  align-items: flex-end;
+  text-align: right;
+  padding-right: 8px;
+}
+
+.in-pivot-new {
+  align-items: flex-start;
+  text-align: left;
+  padding-left: 8px;
+}
+
+.in-pivot-q {
+  font-family: var(--font-display-cn);
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-faint);
+  text-decoration: line-through;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 2px;
+}
+
+.in-pivot-new-q {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.in-pivot-tag {
+  font-size: 12px;
+}
+
+.in-pivot-tag-new {
+  color: var(--accent);
+}
+
+.in-pivot-arrow {
+  width: 100%;
+  height: 120px;
+  overflow: visible;
+}
+
+.in-arrow-path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 560;
+  stroke-dashoffset: 560;
+  animation: in-draw-path 1300ms 500ms cubic-bezier(.65, 0, .35, 1) forwards;
+}
+
+.in-arrow-head {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  animation: in-fade-quick 400ms 1500ms ease-out both;
+}
+
+/* Adobe 三词标注 */
+.in-nar-words {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.in-words-src {
+  font-size: 12px;
+}
+
+.in-words-row {
+  display: flex;
+  align-items: baseline;
+  gap: 26px;
+}
+
+.in-word {
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--text);
+  opacity: 0;
+  animation: in-word-stamp 600ms ease-out both;
+}
+
+.in-word:nth-child(1) { animation-delay: 1000ms; }
+.in-word:nth-child(3) { animation-delay: 1250ms; }
+.in-word:nth-child(5) { animation-delay: 1500ms; }
+
+.in-word-dot {
+  font-family: var(--font-display-en);
+  font-size: 48px;
+  color: var(--text-faint);
+  opacity: 0;
+  animation: in-fade-quick 400ms ease-out both;
+}
+
+.in-word-dot:nth-child(2) { animation-delay: 1200ms; }
+.in-word-dot:nth-child(4) { animation-delay: 1450ms; }
+
+.in-words-note {
+  font-family: var(--font-body);
+  font-size: 21px;
+  color: var(--text-mute);
+  font-style: italic;
+}
+
+/* 自问句 */
+.in-nar-ask {
+  max-width: 1100px;
+  font-size: 42px;
+  align-self: center;
+  text-align: left;
+}
+
+.in-nar-ask p {
+  margin: 0;
+}
+
+/* step 1 keyframes */
+@keyframes in-draw-path {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes in-fade-quick {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes in-word-stamp {
+  0%   { opacity: 0; transform: translateY(16px) scale(0.96); }
+  60%  { opacity: 1; transform: translateY(0) scale(1.03); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.in-anim-pivot { animation: in-panel-in 700ms 200ms ease-out both; }
+.in-anim-words { animation: in-rise 700ms 700ms ease-out both; }
+
+
+/* ═══════════════════════════════════════════════════════════
+ * step 2 — 经济层面：接近拐点但有反向张力
+ * ═══════════════════════════════════════════════════════════ */
+.in-eco-scene {
+  flex-direction: column;
+  gap: 40px;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+}
+
+.in-eco-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-self: flex-start;
+}
+
+.in-eco-kicker {
+  font-size: 13px;
+}
+
+.in-eco-title {
+  font-family: var(--font-display-cn);
+  font-size: 80px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.in-eco-em {
+  color: var(--accent);
+  margin-left: 18px;
+}
+
+/* 趋势线图表 */
+.in-eco-chart {
+  width: 100%;
+  max-width: 1400px;
+}
+
+.in-chart-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.in-chart-axis {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.in-chart-axislabel {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  fill: var(--text-mute);
+  letter-spacing: 0.08em;
+}
+
+/* 主趋势线 —— 自绘 */
+.in-chart-line {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1300;
+  stroke-dashoffset: 1300;
+  animation: in-draw-chart 1500ms 400ms cubic-bezier(.65, 0, .35, 1) forwards;
+}
+
+/* 反向张力凸起点 */
+.in-chart-bump {
+  fill: var(--accent);
+  opacity: 0;
+  transform-origin: 492px 188px;
+  animation: in-bump-pop 600ms 1500ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.in-chart-leader {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  opacity: 0;
+  animation: in-fade-quick 500ms 1700ms ease-out both;
+}
+
+.in-chart-anno-title {
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 700;
+  fill: var(--accent);
+  opacity: 0;
+  animation: in-fade-quick 500ms 1850ms ease-out both;
+}
+
+.in-chart-anno-sub {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  fill: var(--text-mute);
+  letter-spacing: 0.04em;
+  opacity: 0;
+  animation: in-fade-quick 500ms 2000ms ease-out both;
+}
+
+.in-chart-trend {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  fill: var(--text-2);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  opacity: 0;
+  animation: in-fade-quick 500ms 1200ms ease-out both;
+}
+
+/* 两个数据点 */
+.in-eco-points {
+  display: flex;
+  gap: 80px;
+  align-self: flex-start;
+  padding-left: 8px;
+}
+
+.in-point {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.in-point-num {
+  font-size: 76px;
+  line-height: 0.9;
+  color: var(--text);
+}
+
+.in-point-win {
+  color: var(--accent);
+}
+
+/* 金句 */
+.in-eco-quote {
+  max-width: 1100px;
+  font-size: 44px;
+  align-self: flex-start;
+}
+
+.in-eco-quote p {
+  margin: 0;
+}
+
+/* step 2 keyframes */
+@keyframes in-draw-chart {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes in-bump-pop {
+  0%   { opacity: 0; transform: scale(0); }
+  60%  { opacity: 1; transform: scale(1.4); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.in-anim-chart  { animation: in-rise 700ms 200ms ease-out both; }
+.in-anim-points { animation: in-rise 700ms 1100ms ease-out both; }

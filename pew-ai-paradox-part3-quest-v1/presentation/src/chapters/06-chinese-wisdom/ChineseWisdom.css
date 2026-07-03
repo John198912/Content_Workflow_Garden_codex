@@ -1,0 +1,58 @@
+/* ── Chinese Wisdom ── */
+.cw-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.cw-accent { font-style: normal; color: var(--accent); }
+.cw-story-tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--text-mute); padding: 4px 12px; border: 1px solid var(--rule); display: inline-block; }
+
+.cw-trans { display: flex; flex-direction: column; align-items: center; gap: 20px; animation: cw-fade var(--dur-base) ease-out both; }
+.cw-trans-text { font-family: var(--font-body); font-size: 24px; color: var(--text-mute); margin: 0; }
+.cw-trans-rule { width: 200px; height: 1px; background: var(--rule); }
+
+.cw-story { width: 100%; max-width: 1000px; padding: 0 var(--stage-pad-x); display: flex; flex-direction: column; gap: 28px; animation: cw-fade var(--dur-base) ease-out both; }
+.cw-story-source { display: flex; align-items: center; gap: 16px; }
+.cw-story-time { font-family: var(--font-mono); font-size: 11px; color: var(--text-faint); }
+.cw-story-body { display: flex; flex-direction: column; gap: 16px; }
+.cw-story-narr { font-family: var(--font-body); font-size: 22px; color: var(--text-2); margin: 0; line-height: 1.6; }
+.cw-story-quote { padding: 24px 32px; border-left: 4px solid var(--accent); background: var(--surface-2); animation: cw-quote-in var(--dur-slow) ease-out 300ms both; }
+.cw-quote-text { font-family: var(--font-display-cn); font-size: 40px; font-weight: 700; color: var(--text); margin: 0; }
+
+.cw-jixin { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; animation: cw-fade var(--dur-cinematic) ease-out both; }
+.cw-jixin-hero { font-family: var(--font-display-cn); font-size: 52px; font-weight: 700; color: var(--text); margin: 0; line-height: 1.35; animation: cw-hero-in var(--dur-slow) ease-out 200ms both; }
+.cw-jixin-sub { font-family: var(--font-mono); font-size: 12px; color: var(--text-faint); margin: 0; }
+
+.cw-solution { width: 100%; max-width: 1000px; padding: 0 var(--stage-pad-x); display: flex; flex-direction: column; gap: 28px; animation: cw-fade var(--dur-base) ease-out both; }
+.cw-solution-lead { font-family: var(--font-body); font-size: 22px; color: var(--text-mute); margin: 0; }
+.cw-solution-list { display: flex; flex-direction: column; gap: 12px; }
+.cw-solution-item { display: flex; align-items: baseline; gap: 16px; padding: 16px 24px; border: 1px solid var(--rule); background: var(--surface-2); animation: cw-slide var(--dur-slow) ease-out both; }
+.cw-solution-num { font-family: var(--font-mono); font-size: 12px; color: var(--text-faint); }
+.cw-solution-text { font-family: var(--font-display-cn); font-size: 22px; color: var(--text); }
+.cw-solution-eq { font-family: var(--font-body); font-size: 18px; color: var(--accent); margin: 0; font-weight: 700; animation: cw-fade var(--dur-slow) ease-out 500ms both; }
+
+.cw-wym { width: 100%; max-width: 1100px; padding: 0 var(--stage-pad-x); display: flex; flex-direction: column; gap: 32px; animation: cw-fade var(--dur-base) ease-out both; }
+.cw-wym-head { display: flex; align-items: baseline; gap: 16px; }
+.cw-wym-title { font-family: var(--font-display-cn); font-size: 40px; font-weight: 700; color: var(--text); margin: 0; }
+.cw-wym-split { display: flex; align-items: center; gap: 32px; }
+.cw-wym-col { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 28px; border: 1px solid var(--rule); background: var(--surface-2); text-align: center; }
+.cw-wym-label { font-family: var(--font-mono); font-size: 11px; color: var(--text-faint); letter-spacing: 0.1em; text-transform: uppercase; }
+.cw-wym-val { font-family: var(--font-display-cn); font-size: 24px; font-weight: 700; color: var(--text); }
+.cw-wym-eq { font-family: var(--font-display-en); font-size: 48px; color: var(--accent); }
+
+.cw-sober { width: 100%; max-width: 1000px; padding: 0 var(--stage-pad-x); position: relative; display: flex; align-items: flex-start; justify-content: center; animation: ink-spread var(--dur-cinematic) ease-out both; }
+.cw-sober-watermark { position: absolute; right: 8%; top: 50%; transform: translateY(-50%); font-family: var(--font-display-cn); font-size: 280px; color: var(--text-ghost); line-height: 1; pointer-events: none; font-weight: 700; }
+.cw-sober-quote { border-left: 4px solid var(--accent); padding: 20px 0 20px 40px; font-family: var(--font-display-cn); font-size: 100px; font-weight: 700; color: var(--text); margin: 0; line-height: 1.2; }
+
+.cw-final { width: 100%; max-width: 1000px; padding: 0 var(--stage-pad-x); display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; animation: cw-fade var(--dur-base) ease-out both; }
+.cw-final-path { display: flex; align-items: center; gap: 16px; }
+.cw-final-item { font-family: var(--font-body); font-size: 18px; color: var(--text-2); padding: 8px 16px; border: 1px solid var(--rule); }
+.cw-final-plus { font-family: var(--font-display-en); font-size: 24px; color: var(--accent); }
+.cw-final-rule { width: 100%; height: 1px; background: var(--rule); }
+.cw-final-hero { font-family: var(--font-display-cn); font-size: 56px; font-weight: 700; color: var(--text); margin: 0; line-height: 1.3; animation: cw-hero-in var(--dur-slow) ease-out 300ms both; }
+
+@keyframes cw-fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes cw-slide { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes cw-hero-in { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+@keyframes cw-quote-in { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }
+
+/* ── Shared animation keyframes ── */
+@keyframes ink-spread { 0% { opacity:0; filter:blur(12px); transform:scale(0.94); } 50% { opacity:0.7; filter:blur(4px); } 100% { opacity:1; filter:blur(0); transform:scale(1); } }
+@keyframes curtain-in { from { opacity:0; clip-path:inset(0 100% 0 0); } to { opacity:1; clip-path:inset(0 0 0 0); } }
+@keyframes count-flicker { 0% { opacity:0; } 20% { opacity:0.4; } 25% { opacity:0.1; } 30% { opacity:0.5; } 100% { opacity:1; } }

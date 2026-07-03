@@ -1,0 +1,52 @@
+/* Chapter 5 · gatekeeper — CSS prefix: .gk- */
+.gk-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-family: var(--font-body); color: var(--text); }
+.gk-center { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px; max-width: 1100px; }
+.gk-src { font-family: var(--font-mono); font-size: 16px; text-transform: uppercase; letter-spacing: .12em; color: var(--text-mute); margin: 0; }
+.gk-inject { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 1000px; }
+.gk-inject-label { font-family: var(--font-mono); font-size: 16px; color: var(--text-mute); margin: 0; }
+.gk-inject-text { font-family: var(--font-display-cn); font-size: 40px; line-height: 1.4; color: var(--text-2); margin: 0; }
+.gk-inject-line { display: block; width: 120px; height: 1px; }
+.gk-inject-react { font-family: var(--font-display-cn); font-size: 28px; color: var(--text-mute); margin: 0; }
+.gk-inject-code { font-family: var(--font-display-en); font-style: italic; font-size: 44px; color: var(--accent); margin: 0; }
+.gk-banner { font-family: var(--font-display-cn); font-size: 44px; line-height: 1.4; color: var(--text); margin: 0; text-align: center; }
+.gk-banner-line, .gk-marcus-line { display: block; width: 160px; height: 1px; }
+.gk-summary { font-family: var(--font-display-cn); font-size: 36px; line-height: 1.4; color: var(--text-2); margin: 0; }
+.gk-summary strong { color: var(--accent); font-weight: 700; }
+.gk-flip { font-family: var(--font-display-cn); font-size: 48px; font-weight: 700; color: var(--text); margin: 0; }
+.gk-stat { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.gk-stat-num { font-size: 180px; line-height: .85; }
+.gk-stat-label { font-family: var(--font-display-cn); font-size: 32px; color: var(--text-mute); margin: 0; }
+.gk-stat-sub { font-family: var(--font-display-cn); font-size: 28px; color: var(--text-faint); margin: 0; }
+.gk-quote { font-family: var(--font-display-cn); font-size: 48px; line-height: 1.4; color: var(--text); margin: 0; text-align: center; }
+.gk-quote strong { color: var(--accent); }
+.gk-quote-sub { font-family: var(--font-display-cn); font-size: 32px; color: var(--text-mute); margin: 0; }
+.gk-fact { display: flex; align-items: baseline; gap: 12px; }
+.gk-fact-num { font-size: 200px; line-height: .85; }
+.gk-fact-unit { font-family: var(--font-display-cn); font-size: 48px; color: var(--text-mute); }
+.gk-fact-desc { font-family: var(--font-display-cn); font-size: 36px; line-height: 1.4; color: var(--text-2); margin: 0; text-align: center; }
+.gk-fact-desc strong { color: var(--accent); font-weight: 700; }
+.gk-trio { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.gk-trio-item { text-align: center; }
+.gk-trio-who { font-family: var(--font-display-en); font-size: 24px; color: var(--text-mute); margin: 0 0 4px; }
+.gk-trio-what { font-family: var(--font-display-cn); font-size: 36px; font-weight: 700; color: var(--text); margin: 0; }
+.gk-trio-point { font-family: var(--font-display-cn); font-size: 40px; color: var(--text-2); margin: 16px 0 0; }
+.gk-trio-point strong { color: var(--accent); }
+.gk-marcus { font-family: var(--font-display-cn); font-size: 44px; line-height: 1.4; color: var(--text); margin: 0; text-align: center; }
+.gk-marcus-end { font-family: var(--font-display-cn); font-size: 40px; color: var(--text-2); margin: 0; }
+.gk-marcus-end strong { color: var(--accent); font-weight: 700; }
+@keyframes gk-rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes gk-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gk-grow { from { width: 0; } to { width: 160px; } }
+@keyframes gk-pop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
+.gk-anim-fade { animation: gk-fade 600ms ease-out both; }
+.gk-anim-fade-d { animation: gk-fade 600ms 400ms ease-out both; }
+.gk-anim-rise { animation: gk-rise 700ms 200ms ease-out both; }
+.gk-anim-rise-d { animation: gk-rise 700ms 500ms ease-out both; }
+.gk-anim-line { animation: gk-grow 600ms 300ms ease-out both; }
+.gk-anim-code { animation: gk-rise 700ms 600ms ease-out both; }
+.gk-anim-stat { animation: gk-pop 800ms 200ms cubic-bezier(.22,1,.36,1) both; }
+.gk-anim-quote { animation: gk-rise 800ms 200ms ease-out both; }
+.gk-anim-t1 { animation: gk-rise 600ms ease-out both; }
+.gk-anim-t2 { animation: gk-rise 600ms 250ms ease-out both; }
+.gk-anim-t3 { animation: gk-rise 600ms 500ms ease-out both; }
+.gk-anim-point { animation: gk-rise 700ms 750ms ease-out both; }

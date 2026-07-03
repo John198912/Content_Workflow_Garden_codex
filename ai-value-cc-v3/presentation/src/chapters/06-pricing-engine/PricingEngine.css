@@ -1,0 +1,62 @@
+.pe-stage { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 80px 104px; overflow: hidden; }
+.pe-head { font-size: 14px; color: var(--text-mute); letter-spacing: 0.15em; }
+.pe-signals { display: flex; flex-direction: column; gap: 4px; max-width: 700px; width: 100%; }
+.pe-sig-row { display: grid; grid-template-columns: 140px 1fr; align-items: center; gap: 24px; padding: 18px 28px; background: var(--surface-2); border: 1px solid var(--rule); }
+.pe-sig-src { font-family: var(--font-display-en); font-size: 20px; font-weight: 600; color: var(--accent); }
+.pe-sig-msg { font-family: var(--font-display-cn); font-size: 20px; color: var(--text); }
+.pe-thesis { display: flex; flex-direction: column; gap: 20px; max-width: 700px; }
+.pe-thesis-down, .pe-thesis-up { display: flex; align-items: center; gap: 20px; padding: 24px 32px; background: var(--surface-2); border: 1px solid var(--rule); border-radius: var(--r-card, 16px); }
+.pe-thesis-up { border-color: var(--accent); }
+.pe-thesis-label { font-family: var(--font-display-cn); font-size: 24px; color: var(--text-2); flex: 1; }
+.pe-thesis-arrow { font-size: 40px; color: var(--text-faint); }
+.pe-arrow-up { color: var(--accent); }
+.pe-thesis-val { font-family: var(--font-display-cn); font-size: 28px; font-weight: 600; color: var(--text-mute); }
+.pe-val-win { color: var(--accent); text-shadow: var(--text-shadow); }
+.pe-examples { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pe-ex-label { font-family: var(--font-mono); font-size: 14px; color: var(--text-mute); }
+.pe-ex-item { font-family: var(--font-mono); font-size: 14px; color: var(--text-faint); padding: 4px 12px; border: 1px solid var(--rule); border-radius: 4px; }
+.pe-judgment { display: flex; flex-direction: column; gap: 20px; max-width: 600px; }
+.pe-jud-list { display: flex; flex-direction: column; gap: 8px; }
+.pe-jud-item { font-family: var(--font-display-cn); font-size: 22px; color: var(--text); padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.pe-jud-item:last-child { border-bottom: none; color: var(--accent); }
+.pe-jud-note { font-family: var(--font-display-cn); font-size: 20px; color: var(--text-mute); text-align: center; }
+.pe-lever { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 24px 48px; }
+.pe-lever-text { font-family: var(--font-display-cn); font-size: 28px; font-weight: 600; color: var(--accent); }
+.pe-lever-sub { font-family: var(--font-mono); font-size: 16px; color: var(--text-mute); }
+.pe-question { text-align: center; max-width: 800px; }
+.pe-q-line { font-family: var(--font-display-cn); font-size: 32px; font-weight: 300; color: var(--text-2); margin: 0 0 32px; }
+.pe-q-choices { display: flex; flex-direction: column; gap: 16px; margin: 0; }
+.pe-q-opt { font-family: var(--font-display-cn); font-size: 28px; padding: 16px 32px; border-radius: var(--r-card, 16px); }
+.pe-opt-token { color: var(--text-mute); background: var(--surface-2); border: 1px solid var(--rule); }
+.pe-opt-judge { color: var(--accent); background: var(--surface-2); border: 1px solid var(--accent); text-shadow: var(--text-shadow); }
+.pe-q-or { font-family: var(--font-mono); font-size: 18px; color: var(--text-faint); }
+.pe-q-prompt { font-size: 48px; color: var(--accent); margin: 16px 0 0; }
+
+/* ═══ Dynamic effects ═══ */
+.pe-stage > * { animation: pe-fade-in var(--dur-base,460ms) var(--ease-quart,cubic-bezier(0.16,1,0.3,1)) both; }
+.pe-stage > *:nth-child(2) { animation-delay: 0.15s; }
+.pe-stage > *:nth-child(3) { animation-delay: 0.3s; }
+@keyframes pe-fade-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.pe-sig-row { animation: pe-row-in var(--dur-base,460ms) var(--ease-quart,cubic-bezier(0.16,1,0.3,1)) both; }
+.pe-sig-row:nth-child(1) { animation-delay: 0.1s; }
+.pe-sig-row:nth-child(2) { animation-delay: 0.25s; }
+.pe-sig-row:nth-child(3) { animation-delay: 0.4s; }
+.pe-sig-row:nth-child(4) { animation-delay: 0.55s; }
+@keyframes pe-row-in { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+.pe-thesis-down { animation: pe-down-in var(--dur-slow,720ms) var(--ease-quart,cubic-bezier(0.16,1,0.3,1)) 0.2s both; }
+.pe-thesis-up { animation: pe-up-in var(--dur-slow,720ms) var(--ease-expo,cubic-bezier(0.22,1,0.36,1)) 0.5s both; }
+@keyframes pe-down-in { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pe-up-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.pe-jud-item { animation: pe-jud-in var(--dur-base,460ms) var(--ease-quart,cubic-bezier(0.16,1,0.3,1)) both; }
+.pe-jud-item:nth-child(1) { animation-delay: 0.1s; }
+.pe-jud-item:nth-child(2) { animation-delay: 0.2s; }
+.pe-jud-item:nth-child(3) { animation-delay: 0.3s; }
+.pe-jud-item:nth-child(4) { animation-delay: 0.4s; }
+.pe-jud-item:nth-child(5) { animation-delay: 0.5s; }
+@keyframes pe-jud-in { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }
+.pe-lever.glow-card.in { animation: pe-lever-glow 3s var(--ease-soft,ease) infinite alternate; }
+@keyframes pe-lever-glow { 0% { box-shadow: 0 0 20px var(--accent-glow,transparent); } 100% { box-shadow: 0 0 36px var(--accent-glow,transparent); } }
+.pe-q-opt { animation: pe-opt-in var(--dur-slow,720ms) var(--ease-expo,cubic-bezier(0.22,1,0.36,1)) both; }
+.pe-opt-token { animation-delay: 0.3s; }
+.pe-opt-judge { animation-delay: 0.7s; }
+@keyframes pe-opt-in { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }

@@ -1,0 +1,40 @@
+{
+  "id": "swiss-ikb-v2",
+  "name": "Swiss IKB v2",
+  "nameZh": "瑞士克莱因蓝 · 动效版",
+  "description": "Swiss International Style, motion edition. Keeps the discipline — 200-weight Inter, 1px hairline grid, flat rectangles — and adopts only Vizplainer's PRECISE motion side: crisp metronomic staggered reveals, hairline tab-underline fills, restrained shimmer scans on data surfaces. IKB leads; a cyan second hue gives a two-tone info-design sweep. Glow kept near-zero — precision, not neon.",
+  "descriptionZh": "瑞士国际主义风的动效版。保留纪律——200 字重 Inter、1px 发丝网格、平直矩形——只吸收 Vizplainer 精确的一面：爽脆、节拍器般的错峰入场、发丝级 tab 下划线填充、数据面板上克制的 shimmer 扫描。克莱因蓝主导，青色作第二色给出双色信息图扫光。光晕几乎为零——精确，而非霓虹。",
+  "mood": [
+    "light",
+    "swiss",
+    "modernist",
+    "international-style",
+    "grid",
+    "extra-light",
+    "animated",
+    "precise-motion"
+  ],
+  "bestFor": [
+    "AI / 科技产品发布",
+    "年度总结 / 数据汇报",
+    "设计 / 工程领域分享",
+    "信息驱动设计 / 信息图",
+    "需要精确动效的数据型视频"
+  ],
+  "preview": {
+    "shell": "#e8e8e6",
+    "surface": "#fafaf8",
+    "text": "#0a0a0a",
+    "accent": "#002fa7",
+    "accent2": "#0090c8"
+  },
+  "v2Of": "swiss-ikb",
+  "motionHooks": [
+    "cascade (tight)",
+    "rise-step",
+    "tab-underline",
+    "accordion-row",
+    "shimmer",
+    "count-up"
+  ]
+}

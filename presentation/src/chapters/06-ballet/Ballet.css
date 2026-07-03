@@ -1,0 +1,55 @@
+/* Chapter 6 · ballet — CSS prefix: .bl- */
+.bl-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-family: var(--font-body); color: var(--text); }
+.bl-center { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px; max-width: 1100px; }
+.bl-epigraph { font-family: var(--font-mono); font-size: 16px; text-transform: uppercase; letter-spacing: .12em; color: var(--text-mute); margin: 0; }
+.bl-quote-main { font-family: var(--font-display-cn); font-size: 52px; line-height: 1.4; color: var(--text); margin: 0; }
+.bl-quote-main strong { color: var(--accent); }
+.bl-experiment { display: flex; flex-direction: column; align-items: center; gap: 32px; }
+.bl-exp-title { font-family: var(--font-mono); font-size: 16px; text-transform: uppercase; letter-spacing: .1em; color: var(--text-mute); margin: 0; }
+.bl-exp-conds { display: flex; gap: 48px; }
+.bl-cond { border: 1px solid var(--rule); padding: 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 220px; }
+.bl-cond-tag { font-family: var(--font-display-en); font-size: 20px; color: var(--text-mute); }
+.bl-cond-desc { font-family: var(--font-display-cn); font-size: 24px; color: var(--text-2); margin: 0; }
+.bl-cond-price { font-size: 80px; line-height: .85; }
+.bl-accent { color: var(--accent); }
+.bl-muted { color: var(--text-faint); }
+.bl-vs { display: flex; gap: 60px; align-items: stretch; }
+.bl-vs-card { border: 1px solid var(--rule); padding: 40px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.bl-vs-tag { font-family: var(--font-mono); font-size: 16px; color: var(--text-mute); }
+.bl-vs-arrow { font-size: 80px; line-height: .85; }
+.bl-vs-reason { font-family: var(--font-display-cn); font-size: 32px; color: var(--text); margin: 0; }
+.bl-conclusion { font-family: var(--font-display-cn); font-size: 52px; font-weight: 700; color: var(--text); margin: 0; }
+.bl-conclusion-line, .bl-logic-line { display: block; width: 160px; height: 1px; }
+.bl-conclusion-sub { font-family: var(--font-display-cn); font-size: 36px; color: var(--text-2); margin: 0; line-height: 1.4; }
+.bl-conclusion-sub strong { color: var(--accent); }
+.bl-sector-label { font-family: var(--font-mono); font-size: 18px; text-transform: uppercase; letter-spacing: .1em; color: var(--text-mute); margin: 0; }
+.bl-sector-list { display: flex; gap: 40px; }
+.bl-sector-item { font-family: var(--font-display-cn); font-size: 44px; font-weight: 700; color: var(--text); }
+.bl-sector-desc { font-family: var(--font-display-cn); font-size: 28px; color: var(--text-mute); margin: 0; }
+.bl-logic { font-family: var(--font-display-cn); font-size: 48px; color: var(--text-2); margin: 0; }
+.bl-logic-em { font-family: var(--font-display-cn); font-size: 52px; font-weight: 700; color: var(--accent); margin: 0; }
+.bl-logic-sub { font-family: var(--font-display-cn); font-size: 32px; color: var(--text-mute); margin: 0; }
+.bl-defs { display: flex; align-items: center; gap: 40px; }
+.bl-def { text-align: center; display: flex; flex-direction: column; gap: 8px; }
+.bl-def-muted { opacity: .5; }
+.bl-def-tag { font-family: var(--font-mono); font-size: 16px; text-transform: uppercase; letter-spacing: .12em; color: var(--text-mute); }
+.bl-def-text { font-family: var(--font-display-cn); font-size: 40px; font-weight: 700; color: var(--text); margin: 0; }
+.bl-def-arrow { font-size: 48px; color: var(--text-faint); }
+@keyframes bl-rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes bl-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bl-grow { from { width: 0; } to { width: 160px; } }
+@keyframes bl-slide-l { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes bl-slide-r { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+.bl-anim-fade { animation: bl-fade 600ms ease-out both; }
+.bl-anim-fade-d { animation: bl-fade 600ms 400ms ease-out both; }
+.bl-anim-fade-d2 { animation: bl-fade 600ms 700ms ease-out both; }
+.bl-anim-rise { animation: bl-rise 700ms 200ms ease-out both; }
+.bl-anim-rise-d { animation: bl-rise 700ms 450ms ease-out both; }
+.bl-anim-line { animation: bl-grow 600ms 300ms ease-out both; }
+.bl-anim-quote { animation: bl-rise 800ms 300ms ease-out both; }
+.bl-anim-c1 { animation: bl-rise 600ms ease-out both; }
+.bl-anim-c2 { animation: bl-rise 600ms 250ms ease-out both; }
+.bl-anim-c3 { animation: bl-rise 600ms 500ms ease-out both; }
+.bl-anim-left { animation: bl-slide-l 700ms ease-out both; }
+.bl-anim-right { animation: bl-slide-r 700ms 200ms ease-out both; }
+.bl-anim-list { animation: bl-rise 700ms 200ms ease-out both; }

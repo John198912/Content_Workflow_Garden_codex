@@ -1,0 +1,265 @@
+/* ─── Enhancement Logic Chapter (08) — newsroom theme ─── */
+.el-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+}
+
+/* ─── Layout helpers ─── */
+.el-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 24px;
+}
+
+/* ─── Shared animations ─── */
+.el-fade-in {
+  animation: el-fade 600ms var(--ease-quart) both;
+}
+
+.el-fade-in-delay {
+  animation: el-fade 600ms var(--ease-quart) both;
+  animation-delay: 300ms;
+}
+
+.el-fade-in-slow {
+  animation: el-fade 900ms var(--ease-quart) both;
+  animation-delay: 500ms;
+}
+
+@keyframes el-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.el-rise-in {
+  animation: el-rise 700ms var(--ease-expo) both;
+}
+
+.el-rise-in-delay {
+  animation: el-rise 700ms var(--ease-expo) both;
+  animation-delay: 200ms;
+}
+
+.el-rise-in-long {
+  animation: el-rise 700ms var(--ease-expo) both;
+  animation-delay: 500ms;
+}
+
+@keyframes el-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.el-slide-left {
+  animation: el-slide-l 700ms var(--ease-expo) both;
+}
+
+@keyframes el-slide-l {
+  from { opacity: 0; transform: translateX(-60px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ─── Step 0: Logic chain diagram ─── */
+.el-step0 {
+  gap: 40px;
+}
+
+.el-chain {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.el-chain-node {
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  padding: 12px 32px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+}
+
+.el-chain-discord {
+  color: var(--accent);
+  border-color: var(--accent);
+  animation: el-discord-glow 1200ms var(--ease-quart) infinite alternate;
+  animation-delay: 800ms;
+}
+
+@keyframes el-discord-glow {
+  from { border-color: var(--accent); box-shadow: 0 0 0 var(--accent-glow); }
+  to { border-color: var(--accent); box-shadow: 0 0 20px var(--accent-glow); }
+}
+
+.el-chain-arrow-svg {
+  overflow: visible;
+}
+
+.el-chain-arrow-line {
+  stroke: var(--rule);
+  stroke-width: 2px;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: el-draw-arrow 600ms var(--ease-expo) forwards;
+}
+
+@keyframes el-draw-arrow {
+  to { stroke-dashoffset: 0; }
+}
+
+.el-chain-arrow-head {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.el-discord-line {
+  width: 600px;
+  height: var(--rule-w);
+  background: var(--accent);
+  border: var(--rule-style);
+  animation: el-discord-rule 800ms var(--ease-expo) both;
+  animation-delay: 600ms;
+}
+
+@keyframes el-discord-rule {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+/* ─── Step 1: Title question ─── */
+.el-title-question {
+  font-family: var(--font-display-cn);
+  font-size: 96px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: var(--track-tight);
+  line-height: 1.1;
+}
+
+.el-title-why {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 400;
+  color: var(--text);
+  margin-top: 8px;
+}
+
+/* ─── Step 2 & 3: Fork diagram ─── */
+.el-fork {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.el-fork-top {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 400;
+  color: var(--text-mute);
+  margin-bottom: 8px;
+}
+
+.el-fork-columns {
+  display: flex;
+  gap: 80px;
+}
+
+.el-fork-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 48px 64px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  min-width: 360px;
+  transition: opacity 600ms var(--ease-quart), border-color 600ms var(--ease-quart);
+}
+
+.el-fork-col.el-fork-active {
+  border-color: var(--accent);
+}
+
+.el-fork-col.el-fork-dimmed {
+  opacity: 0.35;
+}
+
+.el-fork-path-name {
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.el-fork-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.el-fork-q {
+  font-family: var(--font-body);
+  font-size: 28px;
+  color: var(--text-2);
+  opacity: 0;
+  animation: el-q-pop 500ms var(--ease-expo) forwards;
+}
+
+.el-fork-q1 { animation-delay: 400ms; }
+.el-fork-q2 { animation-delay: 700ms; }
+.el-fork-q3 { animation-delay: 1000ms; }
+
+@keyframes el-q-pop {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.el-fork-bottom-text {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-top: 12px;
+  animation: el-fade 600ms var(--ease-quart) both;
+  animation-delay: 1300ms;
+}
+
+.el-fork-placeholder {
+  height: 120px;
+}
+
+.el-fork-check {
+  font-family: var(--font-display-en);
+  font-size: 80px;
+  color: var(--accent);
+  animation: el-check-in 600ms var(--ease-expo) both;
+  animation-delay: 400ms;
+}
+
+@keyframes el-check-in {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.el-final-message {
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: var(--track-tight);
+  text-align: center;
+  margin-top: 24px;
+}

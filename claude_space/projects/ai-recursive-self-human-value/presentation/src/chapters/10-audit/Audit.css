@@ -1,0 +1,17 @@
+/* Audit · indigo-porcelain */
+.au { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.au-in { animation:au-in 0.8s cubic-bezier(0.22,0.61,0.36,1) both; }
+@keyframes au-in { from{opacity:0;transform:translateY(20px);filter:blur(3px);} to{opacity:1;transform:translateY(0);filter:blur(0);} }
+.au-col { display:flex; flex-direction:column; align-items:center; gap:24px; padding:0 100px; }
+.au-def { border:1px solid var(--rule); padding:32px 48px; max-width:620px; text-align:center; }
+.au-def-letter { font-family:var(--hero-num-font); font-style:var(--hero-num-style); font-weight:var(--hero-num-weight); font-size:120px; line-height:1; }
+.au-def-letter-x { color:#2d7d46; }
+.au-def-letter-y { color:#d4850a; }
+.au-def-label { font-family:var(--font-body); font-size:18px; color:var(--text-mute); letter-spacing:0.06em; margin-top:4px; }
+.au-def-q { font-family:var(--font-display-cn); font-size:28px; font-weight:400; color:var(--text); margin-top:12px; line-height:1.4; }
+.au-def-a { font-family:var(--font-body); font-size:20px; color:var(--text-2); margin-top:8px; }
+.au-h { font-family:var(--font-display-cn); font-size:48px; font-weight:600; color:var(--text); text-align:center; line-height:1.4; }
+.au-x { color:#2d7d46; font-weight:700; }
+.au-y { color:#d4850a; font-weight:700; }
+.au-final { font-family:var(--font-display-cn); font-size:60px; font-weight:600; color:var(--accent); text-align:center; line-height:1.3; }
+.au-final-sub { font-family:var(--font-body); font-size:22px; color:var(--text-2); text-align:center; max-width:600px; line-height:1.6; }

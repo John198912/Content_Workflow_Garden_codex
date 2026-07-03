@@ -1,0 +1,505 @@
+/* ═══════════════════════════════════════════
+   ChinaParadox 章节样式 — newsroom-v2
+   前缀: .cp-
+   ═══════════════════════════════════════════ */
+
+.cp-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+}
+
+.cp-accent {
+  color: var(--accent);
+  font-style: normal;
+}
+
+/* ═══ Step 0: 转场 ═══ */
+.cp-transition {
+  text-align: center;
+  animation: cp-fade-in 0.8s var(--ease-quart) both;
+}
+
+.cp-transition-text {
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* ═══ Step 1: 核心差异 ═══ */
+.cp-diff {
+  width: 100%;
+  max-width: 1300px;
+  animation: cp-fade-in 0.6s var(--ease-quart) both;
+}
+
+.cp-diff-columns {
+  display: flex;
+  gap: 32px;
+  align-items: stretch;
+}
+
+.cp-diff-col {
+  padding: 40px 32px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  text-align: center;
+  opacity: 0;
+}
+
+/* 非对称 flex 比例 1 : 1.3，西列从左滑入、中国列从右滑入 */
+.cp-diff-col-west {
+  flex: 1;
+  animation: cp-slide-from-left 0.6s var(--ease-quart) 0.15s both;
+}
+
+.cp-diff-col-china {
+  flex: 1.3;
+  animation: cp-slide-from-right 0.6s var(--ease-quart) 0.3s both;
+}
+
+.cp-diff-label {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-faint);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.cp-diff-question {
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+  line-height: 1.3;
+}
+
+/* 仅保留中国问句的 accent */
+.cp-diff-question-accent { color: var(--accent); }
+
+.cp-diff-level {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-mute);
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+
+.cp-diff-desc {
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--text-mute);
+  line-height: 1.5;
+}
+
+.cp-diff-vs {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--text-faint);
+  animation: cp-fade-in 0.4s var(--ease-quart) 0.45s both;
+}
+
+/* ═══ Step 2: 文化底色 ═══ */
+.cp-culture {
+  width: 100%;
+  max-width: 1100px;
+  text-align: center;
+  animation: cp-fade-in 0.6s var(--ease-quart) both;
+}
+
+.cp-culture-quotes {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+/* 引用字号降至 20px */
+.cp-culture-quote {
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-2);
+  padding: 16px 28px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  opacity: 0;
+  animation: cp-rise-up 0.5s var(--ease-quart) both;
+}
+
+.cp-culture-quote:nth-child(1) { animation-delay: 0.15s; }
+.cp-culture-quote:nth-child(2) { animation-delay: 0.3s; }
+
+.cp-culture-default {
+  font-family: var(--font-body);
+  font-size: 24px;
+  line-height: 1.6;
+  color: var(--text-mute);
+  margin-bottom: 24px;
+  animation: cp-rise-up 0.5s var(--ease-quart) 0.45s both;
+}
+
+/* 背景从 accent 改为 text（与 Step 6 一致） */
+.cp-culture-rule {
+  width: 60px;
+  height: 2px;
+  background: var(--text);
+  margin: 0 auto 24px;
+  animation: cp-rule-grow 0.5s var(--ease-quart) 0.55s both;
+}
+
+/* punch 提升至 48px */
+.cp-culture-punch {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-2);
+  margin: 0;
+  animation: cp-rise-up 0.5s var(--ease-quart) 0.65s both;
+}
+
+/* ═══ Step 3: CEO精分 ═══ */
+.cp-ceo {
+  width: 100%;
+  max-width: 1300px;
+}
+
+.cp-ceo-header {
+  margin-bottom: 8px;
+  animation: cp-fade-in 0.4s var(--ease-quart) both;
+}
+
+/* 标题从 32px 提升至 48px */
+.cp-ceo-title {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* 改为上下堆叠布局（避免与 Step1 重复对称双栏） */
+.cp-ceo-voices {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 32px 0;
+}
+
+.cp-ceo-voice {
+  padding: 24px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  text-align: center;
+  opacity: 0;
+  animation: cp-rise-up 0.5s var(--ease-quart) both;
+}
+
+.cp-ceo-voice-altman { animation-delay: 0.15s; }
+.cp-ceo-voice-amodei { animation-delay: 0.3s; }
+
+.cp-ceo-name {
+  display: block;
+  font-family: var(--font-display-en);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.cp-ceo-text {
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+.cp-ceo-vs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--text-faint);
+  animation: cp-fade-in 0.4s var(--ease-quart) 0.45s both;
+}
+
+/* border-left 从 accent 改为 rule；使用 cp-split-reveal 分裂效果 */
+.cp-ceo-china {
+  padding: 16px 24px;
+  background: var(--surface-2);
+  border-left: 3px solid var(--rule);
+  animation: cp-split-reveal 0.6s var(--ease-quart) 0.6s both;
+}
+
+.cp-ceo-china-text {
+  font-family: var(--font-body);
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+/* ═══ Step 4: 成本悖论 ═══ */
+.cp-cost {
+  width: 100%;
+  max-width: 1300px;
+}
+
+/* header 从 32px 提升至 48px */
+.cp-cost-header {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 32px;
+  animation: cp-fade-in 0.4s var(--ease-quart) both;
+}
+
+.cp-cost-flow {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.cp-cost-step {
+  flex: 1;
+  padding: 20px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  text-align: center;
+  opacity: 0;
+  animation: cp-rise-up 0.5s var(--ease-quart) both;
+}
+
+.cp-cost-step:nth-child(1) { animation-delay: 0.15s; }
+.cp-cost-step:nth-child(3) { animation-delay: 0.3s; }
+.cp-cost-step:nth-child(5) { animation-delay: 0.45s; }
+
+.cp-cost-step-accent {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.cp-cost-step-num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-faint);
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.cp-cost-step-accent .cp-cost-step-num { color: var(--accent); }
+
+.cp-cost-step-text {
+  font-family: var(--font-display-cn);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* 箭头依次绘制 — cp-cycle-arrow */
+.cp-cost-arrow {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--text-faint);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: cp-cycle-arrow 0.4s var(--ease-quart) both;
+}
+
+.cp-cost-arrow:nth-child(2) { animation-delay: 0.25s; }
+.cp-cost-arrow:nth-child(4) { animation-delay: 0.4s; }
+
+/* ═══ Step 5: KPI荒诞 ═══ */
+.cp-kpi {
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* header 提升至 48px */
+.cp-kpi-header {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 32px;
+  animation: cp-fade-in 0.4s var(--ease-quart) both;
+}
+
+.cp-kpi-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.cp-kpi-metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  opacity: 0;
+  animation: cp-row-in 0.4s var(--ease-quart) both;
+}
+
+.cp-kpi-metric:nth-child(1) { animation-delay: 0.15s; }
+.cp-kpi-metric:nth-child(2) { animation-delay: 0.3s; }
+
+/* 第三行淡入并保持低透明度 */
+.cp-kpi-metric-fade {
+  animation: cp-row-in-fade 0.4s var(--ease-quart) 0.45s both;
+}
+
+.cp-kpi-label {
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* ✓ 的 color 从 accent 改为 text；使用 cp-check-draw 打勾绘制 */
+.cp-kpi-val {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--text);
+  font-weight: 700;
+  opacity: 0;
+  animation: cp-check-draw 0.5s var(--ease-quart) both;
+}
+
+.cp-kpi-metric:nth-child(1) .cp-kpi-val { animation-delay: 0.3s; }
+.cp-kpi-metric:nth-child(2) .cp-kpi-val { animation-delay: 0.45s; }
+
+/* ? 保留 accent，使用普通淡入 */
+.cp-kpi-metric-fade .cp-kpi-val {
+  color: var(--accent);
+  animation: cp-fade-in 0.4s var(--ease-quart) 0.6s both;
+}
+
+.cp-kpi-punch {
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-2);
+  margin: 0;
+  animation: cp-rise-up 0.5s var(--ease-quart) 0.6s both;
+}
+
+/* ═══ Step 6: 共通点金句 ═══ */
+.cp-common {
+  width: 100%;
+  max-width: 1300px;
+  text-align: center;
+  animation: cp-fade-in 0.6s var(--ease-quart) both;
+}
+
+.cp-common-rule {
+  width: 60px;
+  height: 2px;
+  background: var(--text);
+  margin: 0 auto;
+}
+
+.cp-common-rule:first-child {
+  margin-bottom: 48px;
+  animation: cp-rule-grow 0.5s var(--ease-quart) 0.15s both;
+}
+
+.cp-common-rule:last-child {
+  margin-top: 48px;
+  animation: cp-rule-grow 0.5s var(--ease-quart) 0.65s both;
+}
+
+/* 从 56px 提升至 72px */
+.cp-common-text {
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.01em;
+  animation: cp-rise-up 0.7s var(--ease-quart) 0.3s both;
+}
+
+/* ═══ Step 7: 留白 ═══ */
+.cp-blank {
+  width: 100%;
+  height: 100%;
+}
+
+/* ═══ Keyframes ═══ */
+@keyframes cp-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cp-rise-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cp-rule-grow {
+  from { width: 0; opacity: 0; }
+  to { width: 60px; opacity: 1; }
+}
+
+@keyframes cp-row-in {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* 第三行淡入至 0.4 透明度 */
+@keyframes cp-row-in-fade {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 0.4; transform: translateX(0); }
+}
+
+/* ── 独有 keyframe ── */
+
+/* Step 1: 西列从左滑入 */
+@keyframes cp-slide-from-left {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Step 1: 中国列从右滑入 */
+@keyframes cp-slide-from-right {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Step 3: 分裂效果 — 从中心向两侧展开（呼应"精分"主题） */
+@keyframes cp-split-reveal {
+  0% { clip-path: inset(0 50% 0 50%); opacity: 0; }
+  100% { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+
+/* Step 4: 箭头依次绘制 — scaleX 从左到右展开 */
+@keyframes cp-cycle-arrow {
+  0% { opacity: 0; transform: scaleX(0); }
+  100% { opacity: 1; transform: scaleX(1); }
+}
+
+/* Step 5: 打勾绘制 — clip-path 从左到右擦除（模拟手绘勾号） */
+@keyframes cp-check-draw {
+  0% { clip-path: inset(0 100% 0 0); opacity: 0; }
+  60% { opacity: 1; }
+  100% { clip-path: inset(0 0 0 0); opacity: 1; }
+}

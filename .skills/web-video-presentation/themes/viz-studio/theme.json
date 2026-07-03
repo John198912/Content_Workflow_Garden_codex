@@ -1,0 +1,44 @@
+{
+  "id": "viz-studio",
+  "name": "Viz Studio",
+  "nameZh": "解析工作室",
+  "description": "A pure-black studio theme paying homage to Vizplainer-style explainer videos. Single indigo accent (violet is a gradient/glow partner only), restrained glow, and crisp cinematic ease-out built specifically to host the .window-frame skeuomorphic UI primitive — mock terminals, editors, AI-chat panels and data pipelines read like real product surfaces. Accent appears only inside UI state (RUNNING/DONE/winner). The flagship carrier for the window-signature + accent-budget traits.",
+  "descriptionZh": "纯黑工作室主题，致敬 Vizplainer 式解释类视频。单一靛蓝强调色（紫罗兰仅作渐变/glow 伙伴），克制的 glow + 精确平滑的电影感 ease-out，专为承载 .window-frame 拟物界面原语而调——模拟终端 / 编辑器 / AI 对话 / 数据流水线读起来像真实产品界面。accent 只在 UI 状态里满格出现（RUNNING/DONE/赢家）。是窗口签名 + 强调色预算两大特质的旗舰承载主题。",
+  "mood": [
+    "dark",
+    "studio",
+    "modern",
+    "explainer",
+    "ui-demo",
+    "motion-graphics",
+    "cinematic"
+  ],
+  "bestFor": [
+    "AIGC / AI 产品解释类视频",
+    "技术拆解 / 系统演示",
+    "界面 / 流程 / 流水线演示",
+    "开发者工具 demo",
+    "需要拟物界面演示的章节"
+  ],
+  "preview": {
+    "shell": "#000000",
+    "surface": "#0b0b0e",
+    "text": "#f4f4f6",
+    "accent": "#6366f1",
+    "accent2": "#a855f7"
+  },
+  "motionHooks": [
+    "cascade",
+    "rise-step",
+    "glow-card",
+    "ambient-orbs",
+    "shimmer",
+    "carousel-slide",
+    "tab-underline",
+    "status-dot",
+    "spinner",
+    "typing-dots",
+    "count-up",
+    "window-frame"
+  ]
+}

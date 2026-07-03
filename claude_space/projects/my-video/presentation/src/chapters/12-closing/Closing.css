@@ -1,0 +1,111 @@
+/* ─── Closing Chapter — newsroom theme ─── */
+.cl-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+}
+.cl-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+}
+.cl-accent { color: var(--accent); }
+
+/* ─── Three things (step 0) ─── */
+.cl-three-things {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+}
+.cl-thing {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  color: var(--text);
+}
+.cl-thing-2 { color: var(--text-2); }
+.cl-thing-3 { color: var(--text-mute); }
+
+/* ─── Constant (step 1) ─── */
+.cl-constant {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.cl-constant-label {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  margin-bottom: 24px;
+}
+.cl-constant-main {
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+  letter-spacing: var(--track-tight);
+}
+
+/* ─── Names (step 2) ─── */
+.cl-names {
+  font-family: var(--font-display-cn);
+  font-size: 68px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: var(--track-tight);
+}
+.cl-names-sub {
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  color: var(--text-2);
+  margin-top: 24px;
+  max-width: 800px;
+  line-height: 1.4;
+}
+
+/* ─── Final words (step 3) ─── */
+.cl-final-main {
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+  letter-spacing: var(--track-tight);
+}
+.cl-final-accent {
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: var(--track-tight);
+}
+.cl-final-last {
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: var(--track-tight);
+  margin-top: 24px;
+}
+
+/* ─── Animations ─── */
+.cl-rise-in { animation: cl-rise 700ms var(--ease-expo) both; }
+.cl-rise-in-delay { animation: cl-rise 700ms var(--ease-expo) both; animation-delay: 250ms; }
+.cl-rise-in-delay2 { animation: cl-rise 700ms var(--ease-expo) both; animation-delay: 500ms; }
+.cl-fade-in { animation: cl-fade 600ms var(--ease-quart) both; }
+.cl-fade-in-delay { animation: cl-fade 600ms var(--ease-quart) both; animation-delay: 300ms; }
+.cl-fade-in-slow { animation: cl-fade 1000ms var(--ease-quart) both; animation-delay: 500ms; }
+.cl-fade-in-slower { animation: cl-fade 1200ms var(--ease-quart) both; animation-delay: 700ms; }
+
+@keyframes cl-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes cl-fade { from { opacity: 0; } to { opacity: 1; } }

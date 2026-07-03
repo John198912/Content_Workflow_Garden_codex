@@ -1,0 +1,13 @@
+/* Distribution · indigo-porcelain */
+.ds { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.ds-in { animation:ds-in 0.9s cubic-bezier(0.22,0.61,0.36,1) both; }
+@keyframes ds-in { from{opacity:0;transform:translateY(20px);filter:blur(3px);} to{opacity:1;transform:translateY(0);filter:blur(0);} }
+.ds-col { display:flex; flex-direction:column; align-items:center; gap:28px; padding:0 100px; }
+.ds-h { font-family:var(--font-display-cn); font-size:44px; font-weight:600; color:var(--text); text-align:center; line-height:1.4; }
+.ds-big { font-family:var(--font-display-cn); font-size:120px; font-weight:700; color:var(--accent); line-height:1; }
+.ds-analogy { display:flex; gap:32px; align-items:center; }
+.ds-an-item { text-align:center; padding:20px 32px; border:1px solid var(--rule); }
+.ds-an-title { font-family:var(--font-display-cn); font-size:28px; font-weight:600; color:var(--text); }
+.ds-an-desc { font-family:var(--font-body); font-size:17px; color:var(--text-mute); margin-top:6px; }
+.ds-an-arrow { font-size:32px; color:var(--accent); }
+.ds-quote { font-family:var(--font-display-cn); font-size:48px; font-weight:600; color:var(--accent); text-align:center; line-height:1.3; }

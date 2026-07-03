@@ -1,0 +1,406 @@
+/* ═══════════════════════════════════════════════════════════════
+   Chapter 5 · protocol — 小协议：守住判断权
+   CSS prefix: .qpr-   ·   theme: newsroom-v2
+   设计理念：报纸建议专栏 + 编号社论格式
+   ═══════════════════════════════════════════════════════════════ */
+.qpr-stage {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ═══ Step 0: Intro ═══ */
+.qpr-intro-scene { padding: 0 var(--stage-pad-x); }
+.qpr-intro-layout {
+  max-width: 1000px; width: 100%;
+  text-align: center;
+}
+.qpr-intro-kicker {
+  font-family: var(--font-mono); font-size: 13px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--text-mute);
+  margin-bottom: 24px;
+}
+.qpr-intro-headline {
+  font-family: var(--font-display-cn);
+  font-size: 96px; font-weight: 700;
+  line-height: 1.1; letter-spacing: 0.03em;
+  color: var(--text);
+  margin: 0 0 16px 0;
+  --grad-c1: var(--text); --grad-c2: var(--accent); --grad-dur: 5500ms;
+}
+.qpr-intro-headline.in {
+  animation: qpr-headline-in var(--dur-cinematic) var(--ease-expo) both;
+}
+@keyframes qpr-headline-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.qpr-accent { color: var(--accent); }
+.qpr-intro-sub {
+  font-family: var(--font-body); font-size: 22px;
+  line-height: 1.6; color: var(--text-2);
+  margin: 0 0 20px 0;
+}
+.qpr-intro-sub.in {
+  animation: qpr-reveal var(--dur-slow) var(--ease-expo) 0.2s both;
+}
+.qpr-intro-rule {
+  width: 60px; height: 3px;
+  background: var(--accent);
+  margin: 0 auto 32px auto;
+}
+.qpr-intro-list {
+  list-style: none; padding: 0; margin: 0 auto;
+  max-width: 640px;
+  text-align: left;
+  --stagger-gap: 160ms;
+}
+.qpr-intro-item {
+  display: flex; align-items: baseline; gap: 16px;
+  font-family: var(--font-body); font-size: 24px;
+  color: var(--text-2);
+  padding: 14px 0;
+  border-bottom: var(--rule-w) solid var(--rule);
+}
+.qpr-item-num {
+  font-family: var(--font-display-en);
+  font-size: 24px; font-style: italic;
+  color: var(--accent);
+  min-width: 28px;
+  --pulse-dur: 3500ms; --pulse-scale: 1.06;
+}
+
+/* ═══ Steps 1-3: Action cards (shared) ═══ */
+.qpr-action-scene { padding: 0 var(--stage-pad-x); }
+.qpr-action-layout {
+  max-width: 1100px; width: 100%;
+  display: flex; flex-direction: column; gap: 24px;
+  align-items: flex-start;
+}
+.qpr-action-header {
+  display: flex; align-items: baseline; gap: 20px;
+}
+.qpr-action-num {
+  font-family: var(--font-display-en);
+  font-size: 80px; font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+.qpr-action-title {
+  font-family: var(--font-display-cn); font-size: 48px;
+  font-weight: 700; color: var(--text);
+  margin: 0;
+}
+
+/* timer */
+.qpr-action-timer {
+  display: flex; align-items: baseline; gap: 8px;
+  position: relative;
+  --pulse-dur: 3500ms; --glow-blur: 14px;
+}
+.qpr-timer-value {
+  font-size: 64px;
+  color: var(--accent);
+  position: relative;
+}
+.qpr-timer-pulse {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 80px; height: 80px;
+  margin-left: -40px; margin-top: -40px;
+  border-radius: 50%;
+  background: var(--accent-glow);
+  opacity: 0;
+  animation: qpr-timer-pulse 2800ms var(--ease-soft) infinite;
+  pointer-events: none;
+}
+@keyframes qpr-timer-pulse {
+  0%, 100% { opacity: 0; transform: scale(0.8); }
+  50% { opacity: 0.4; transform: scale(1.2); }
+}
+.qpr-timer-unit {
+  font-family: var(--font-display-cn); font-size: 24px;
+  color: var(--text-mute);
+}
+
+/* action card */
+.qpr-action-card {
+  background: var(--surface-2);
+  border: var(--rule-w) solid var(--rule);
+  padding: 28px 36px;
+  width: 100%;
+  position: relative;
+  --trace-dur: var(--dur-slow);
+}
+.qpr-action-card::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--surface-pattern);
+  background-size: var(--surface-pattern-size);
+  opacity: calc(var(--surface-pattern-opacity) * 0.6);
+  mix-blend-mode: var(--surface-pattern-blend);
+  pointer-events: none;
+}
+.qpr-fill-text {
+  font-family: var(--font-body); font-size: 22px;
+  line-height: 1.7; color: var(--text-2);
+  margin: 0;
+}
+.qpr-blank {
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 2px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* outcome rows */
+.qpr-action-outcomes {
+  display: flex; flex-direction: column; gap: 12px;
+  width: 100%;
+}
+.qpr-outcome-row {
+  display: flex; align-items: baseline; gap: 14px;
+  font-family: var(--font-body); font-size: 20px;
+  color: var(--text-2);
+  padding: 10px 0;
+  border-bottom: var(--rule-w) solid var(--rule);
+  --slide-x: -24px; --slide-rot: 0;
+}
+.qpr-outcome-cond {
+  font-family: var(--font-display-cn); font-weight: 600;
+  min-width: 160px;
+}
+.qpr-outcome-arrow {
+  font-family: var(--font-mono); font-size: 16px;
+  color: var(--text-faint);
+}
+.qpr-outcome-result {
+  color: var(--text-2);
+}
+.qpr-warn {
+  color: var(--accent); font-weight: 600;
+}
+
+/* question cards (step 2) */
+.qpr-questions {
+  display: flex; flex-direction: column; gap: 16px;
+  width: 100%;
+}
+.qpr-question-card {
+  display: flex; align-items: baseline; gap: 16px;
+  padding: 20px 28px;
+  background: var(--surface-2);
+  border-left: var(--bw-4) solid var(--accent);
+  position: relative;
+  --pulse-dur: 3500ms; --glow-blur: 8px;
+}
+.qpr-question-card::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--surface-pattern);
+  background-size: var(--surface-pattern-size);
+  opacity: calc(var(--surface-pattern-opacity) * 0.5);
+  mix-blend-mode: var(--surface-pattern-blend);
+  pointer-events: none;
+}
+.qpr-question-mark {
+  font-family: var(--font-display-en);
+  font-size: 36px; font-style: italic;
+  color: var(--accent);
+  line-height: 1;
+}
+.qpr-question-text {
+  font-family: var(--font-display-cn); font-size: 22px;
+  font-weight: 600; color: var(--text);
+}
+
+/* insight pull-quote */
+.qpr-insight {
+  font-family: var(--font-display-cn);
+  font-size: 28px; font-weight: 700;
+  line-height: 1.4; color: var(--text);
+  margin: 8px 0 0 0;
+  padding: 0 0 0 20px;
+  border-left: 3px solid var(--accent);
+  --grad-c1: var(--text); --grad-c2: var(--accent); --grad-dur: 5000ms;
+}
+.qpr-insight.in {
+  animation: qpr-reveal var(--dur-slow) var(--ease-expo) 0.4s both;
+}
+
+/* principle text (step 3) */
+.qpr-principle {
+  font-family: var(--font-body); font-size: 24px;
+  line-height: 1.6; color: var(--text-2);
+  margin: 0;
+  --pulse-dur: 4000ms; --pulse-scale: 1.015;
+}
+.qpr-principle-sub {
+  color: var(--text-mute); font-size: 20px;
+}
+.qpr-principle.in {
+  animation: qpr-reveal var(--dur-slow) var(--ease-expo) 0.2s both;
+}
+
+/* example cards (step 3) */
+.qpr-examples {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 20px; width: 100%;
+}
+.qpr-example-card {
+  background: var(--surface-2);
+  border: var(--rule-w) solid var(--rule);
+  padding: 24px 28px;
+  position: relative;
+  --trace-dur: var(--dur-slow);
+}
+.qpr-example-card::before {
+  content: "";
+  position: absolute; inset: 0;
+  border: 2px solid var(--accent);
+  border-radius: inherit;
+  opacity: 0.3;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: qpr-example-trace var(--dur-cinematic) var(--ease-expo) calc(var(--i, 0) * 150ms + 400ms) forwards;
+  pointer-events: none;
+}
+@keyframes qpr-example-trace {
+  to { stroke-dashoffset: 0; opacity: 0.6; }
+}
+.qpr-example-card::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--surface-pattern);
+  background-size: var(--surface-pattern-size);
+  opacity: calc(var(--surface-pattern-opacity) * 0.6);
+  mix-blend-mode: var(--surface-pattern-blend);
+  pointer-events: none;
+}
+.qpr-example-role {
+  font-family: var(--font-mono); font-size: 12px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: var(--rule-w) solid var(--rule);
+}
+.qpr-example-action {
+  font-family: var(--font-body); font-size: 19px;
+  line-height: 1.5; color: var(--text-2);
+}
+
+/* ═══ Step 4: 卡住 — 大字社论 ═══ */
+.qpr-stuck-scene {
+  padding: 0 var(--stage-pad-x);
+  --particle-opacity: 0.08; --particle-dur: 12000ms;
+  --particle-color: rgba(200,38,13,0.08); --particle-size: 3px;
+  position: relative;
+}
+.qpr-stuck-scene .v2-mesh {
+  position: absolute; inset: 0;
+  --mesh-c1: var(--accent-soft); --mesh-c2: rgba(31,58,95,0.05);
+  --mesh-opacity: 0.20;
+}
+.qpr-stuck-card {
+  position: relative;
+  max-width: 1000px; width: 100%;
+  padding: 60px 80px;
+  background: var(--surface-2);
+  border: var(--rule-w) solid var(--rule);
+  --glow-blur: 16px; --glow-spread: 0;
+}
+.qpr-stuck-card-grain {
+  position: absolute; inset: 0;
+  background: var(--surface-pattern);
+  background-size: var(--surface-pattern-size);
+  opacity: calc(var(--surface-pattern-opacity) * 0.6);
+  mix-blend-mode: var(--surface-pattern-blend);
+  pointer-events: none;
+}
+.qpr-stuck-layout {
+  position: relative; z-index: 2;
+  text-align: center;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 24px;
+}
+.qpr-stuck-kicker {
+  font-family: var(--font-mono); font-size: 13px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--text-mute);
+}
+.qpr-stuck-icon-wrap {
+  width: 120px; height: 120px;
+  color: var(--accent);
+  --pulse-dur: 4000ms; --pulse-scale: 1.06;
+}
+.qpr-stuck-icon {
+  width: 100%; height: 100%;
+}
+.qpr-stuck-icon-trace {
+  stroke-dasharray: 352;
+  stroke-dashoffset: 352;
+  animation: qpr-trace-circle var(--dur-cinematic) var(--ease-expo) 0.3s forwards;
+}
+@keyframes qpr-trace-circle {
+  to { stroke-dashoffset: 0; }
+}
+.qpr-stuck-rule {
+  width: 80px; height: 3px;
+  background: var(--accent);
+  --pulse-dur: 3500ms; --glow-blur: 12px;
+}
+.qpr-stuck-headline {
+  font-family: var(--font-display-cn);
+  font-size: 110px; font-weight: 700;
+  line-height: 1; letter-spacing: 0.04em;
+  color: var(--text);
+  margin: 0;
+  --grad-c1: var(--accent); --grad-c2: var(--text); --grad-dur: 4000ms;
+}
+.qpr-stuck-headline.in {
+  animation: qpr-headline-in var(--dur-cinematic) var(--ease-expo) 0.1s both;
+}
+.qpr-stuck-body {
+  font-family: var(--font-display-cn);
+  font-size: 32px; font-weight: 600;
+  line-height: 1.5; color: var(--text-2);
+  margin: 0;
+  position: relative;
+  --spotlight-size: 400px; --spotlight-color: rgba(20,17,11,0.22);
+}
+.qpr-stuck-body.in {
+  animation: qpr-reveal var(--dur-slow) var(--ease-expo) 0.4s both;
+}
+.qpr-stuck-thinking {
+  display: flex; align-items: center; gap: 16px;
+  margin-top: 8px;
+}
+.qpr-thinking-text {
+  font-family: var(--font-mono); font-size: 14px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-mute);
+}
+
+/* v2-mesh wrapper (step 3) */
+.qpr-action-scene .v2-mesh {
+  --mesh-c1: var(--accent-soft); --mesh-c2: rgba(31,58,95,0.05);
+  --mesh-opacity: 0.18;
+}
+
+/* num reveal (replaces v2-counter to avoid double display) */
+.qpr-num-reveal.in {
+  animation: qpr-num-scale var(--dur-cinematic) var(--ease-expo) both;
+}
+@keyframes qpr-num-scale {
+  from { opacity: 0; transform: scale(0.5); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* shared reveal */
+@keyframes qpr-reveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

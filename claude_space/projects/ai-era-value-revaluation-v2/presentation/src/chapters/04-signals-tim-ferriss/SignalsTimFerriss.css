@@ -1,0 +1,96 @@
+/* ─── Chapter 04 · Signals Tim Ferriss ─── */
+.stf-scene {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+  color: var(--text);
+}
+.stf-masthead { display: flex; justify-content: space-between; align-items: baseline; }
+.stf-banner {
+  font-family: var(--font-display-en);
+  font-size: 14px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--text);
+}
+.stf-date { font-family: var(--font-mono); font-size: 13px; color: var(--text-mute); }
+.stf-kicker {
+  font-family: var(--font-mono); font-size: var(--t-micro);
+  letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); font-weight: 700;
+}
+.stf-accent-text { color: var(--accent); }
+.stf-center { text-align: center; }
+.stf-h { font-size: var(--t-h2); margin: 0; line-height: 1.15; font-weight: 700; }
+.stf-note { font-size: var(--t-body); color: var(--text-2); line-height: 1.6; margin: 0; max-width: 52ch; }
+.stf-hero { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: var(--space-5); }
+
+/* books row */
+.stf-books-row { display: flex; gap: var(--space-3); justify-content: center; flex-wrap: wrap; }
+.stf-book-spine {
+  border: 1px solid var(--rule); padding: var(--space-3) var(--space-4);
+  display: flex; flex-direction: column; gap: var(--space-1);
+  min-width: 120px; text-align: center;
+  animation: stf-book-in 500ms ease both;
+}
+@keyframes stf-book-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.stf-book-title { font-size: 14px; font-weight: 700; line-height: 1.3; }
+.stf-book-badge { font-family: var(--font-mono); font-size: 10px; color: var(--accent); letter-spacing: 0.06em; }
+
+/* chart */
+.stf-chart { width: 100%; max-height: 260px; }
+.stf-chart-label { font-family: var(--font-display-cn); font-size: 16px; font-weight: 700; fill: var(--text); }
+.stf-chart-year { font-family: var(--font-mono); font-size: 12px; fill: var(--text-mute); }
+.stf-chart-title { font-family: var(--font-display-cn); font-size: 15px; fill: var(--text-mute); }
+
+/* PW stats */
+.stf-pw-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-4); }
+.stf-pw-card {
+  border: 1px solid var(--rule); padding: var(--space-4);
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
+}
+.stf-pw-bad { border-color: var(--accent); background: var(--accent-soft); }
+.stf-pw-good { border-color: #2a6e3f; }
+.stf-pw-pct { font-size: 36px; font-weight: 700; }
+.stf-pw-bad .stf-pw-pct { color: var(--accent); }
+.stf-pw-good .stf-pw-pct { color: #2a6e3f; }
+.stf-pw-label { font-size: 13px; color: var(--text-mute); text-align: center; line-height: 1.3; }
+
+/* dual timeline */
+.stf-dual { display: flex; align-items: center; justify-content: center; gap: var(--space-5); padding: var(--space-7) 0; }
+.stf-dual-left, .stf-dual-right { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
+.stf-dual-year { font-family: var(--font-mono); font-size: 13px; color: var(--text-mute); }
+.stf-dual-icon { font-size: 40px; }
+.stf-dual-label { font-size: 16px; font-weight: 700; text-align: center; }
+.stf-arrow-svg { width: 60px; height: 40px; }
+
+/* story split */
+.stf-story-split { display: flex; align-items: center; justify-content: center; gap: var(--space-7); padding: var(--space-5) 0; }
+.stf-story-side { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-5); min-width: 180px; border: 1px solid var(--rule); }
+.stf-story-fail { background: var(--accent-soft); border-color: var(--accent); }
+.stf-story-win { border-color: #2a6e3f; }
+.stf-story-icon { font-size: 36px; }
+.stf-story-head { font-size: 18px; font-weight: 700; }
+.stf-story-result { font-size: 22px; font-weight: 700; }
+.stf-story-fail .stf-story-result { color: var(--accent); }
+.stf-story-win .stf-story-result { color: #2a6e3f; }
+.stf-story-desc { font-size: 13px; color: var(--text-mute); }
+.stf-story-vs { font-family: var(--font-display-en); font-size: 22px; font-weight: 700; color: var(--text-mute); }
+
+/* quote */
+.stf-quote-scene { justify-content: center; }
+.stf-quote-block { display: flex; flex-direction: column; gap: var(--space-5); }
+.stf-quote-h { font-size: var(--t-h1); margin: 0; line-height: 1.25; font-weight: 700; max-width: 26ch; }
+.stf-quote-byline { display: flex; gap: var(--space-5); align-items: baseline; font-family: var(--font-mono); font-size: 13px; color: var(--text-mute); }
+.stf-seth-confirm { color: var(--text-faint); font-style: italic; }
+
+/* merge */
+.stf-merge-scene { justify-content: center; align-items: center; }
+.stf-merge-block { display: flex; flex-direction: column; align-items: center; gap: var(--space-5); }
+.stf-four-dots { display: flex; gap: var(--space-5); }
+.stf-dot { width: 12px; height: 12px; border-radius: 50%; animation: stf-dot-pop 500ms ease both; }
+.stf-dot-1 { background: var(--accent); }
+.stf-dot-2 { background: var(--text-2); animation-delay: 120ms; }
+.stf-dot-3 { background: var(--text-mute); animation-delay: 240ms; }
+.stf-dot-4 { background: var(--text-faint); animation-delay: 360ms; }
+@keyframes stf-dot-pop { from { transform: scale(0); } to { transform: scale(1); } }
+.stf-merge-h { font-size: var(--t-h1); margin: 0; font-weight: 700; }
+.stf-merge-sub { font-family: var(--font-mono); font-size: 14px; color: var(--text-mute); margin: 0; }

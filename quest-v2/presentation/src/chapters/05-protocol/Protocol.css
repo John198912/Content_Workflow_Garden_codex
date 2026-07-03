@@ -1,0 +1,78 @@
+/* ═══════════════════════════════════════════════════════════════
+   Chapter 5 · protocol — 30 秒认知协议
+   CSS prefix: .pr-   ·   theme: indigo-porcelain
+   ═══════════════════════════════════════════════════════════════ */
+.pr-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+@keyframes pr-fade-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ═══ Step 0: 小协议引入 ═══ */
+.pr-intro-scene { padding: 0 var(--stage-pad-x); }
+.pr-intro-layout { max-width: 900px; width: 100%; text-align: center; }
+.pr-intro-eyebrow { font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.1em; color: var(--text-faint); text-transform: uppercase; margin-bottom: 32px; }
+.pr-intro-title { font-family: var(--font-display-cn); font-size: 88px; font-weight: 600; line-height: 1.15; color: var(--text); margin: 0 0 24px 0; }
+.pr-intro-title.in { animation: pr-fade-up var(--dur-cinematic) cubic-bezier(0.22,1,0.36,1) both; }
+.pr-intro-emph { color: var(--accent); }
+.pr-intro-sub { font-family: var(--font-display-cn); font-size: 24px; color: var(--text-mute); margin-bottom: 48px; }
+.pr-intro-sub.in { animation: pr-fade-up var(--dur-base) ease 0.3s both; }
+.pr-intro-steps { display: flex; flex-direction: column; gap: 12px; }
+.pr-intro-steps.in { animation: pr-fade-up var(--dur-slow) ease 0.5s both; }
+.pr-step-preview { font-family: var(--font-mono); font-size: 18px; color: var(--text-2); padding: 12px 0; border-bottom: var(--rule-w) solid var(--rule); }
+
+/* ═══ Step 1: 先写预判 ═══ */
+.pr-step1-scene { padding: 0 var(--stage-pad-x); }
+.pr-step1-layout { max-width: 900px; width: 100%; text-align: center; }
+.pr-action-num { font-family: var(--font-display-en); font-size: 48px; font-style: italic; font-weight: 500; color: var(--accent); margin-bottom: 8px; }
+.pr-action-num.in { animation: pr-fade-up var(--dur-base) ease both; }
+.pr-action-title { font-family: var(--font-display-cn); font-size: 48px; font-weight: 600; color: var(--text); margin: 0 0 32px 0; }
+.pr-action-title.in { animation: pr-fade-up var(--dur-base) ease 0.1s both; }
+.pr-step1-timer { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin-bottom: 32px; }
+.pr-step1-timer.in { animation: pr-fade-up var(--dur-base) ease 0.2s both; }
+.pr-timer-num { font-size: 72px; color: var(--accent); }
+.pr-timer-unit { font-family: var(--font-display-cn); font-size: 24px; color: var(--text-mute); }
+.pr-step1-card { background: var(--surface-2); border: var(--rule-w) solid var(--rule); border-radius: var(--r-card); padding: 28px 36px; margin-bottom: 32px; box-shadow: var(--card-shadow); }
+.pr-step1-card.in { animation: pr-fade-up var(--dur-base) ease 0.3s both; }
+.pr-card-label { font-family: var(--font-mono); font-size: 13px; color: var(--text-faint); letter-spacing: 0.05em; margin-bottom: 16px; }
+.pr-card-text { font-family: var(--font-display-cn); font-size: 22px; line-height: 1.7; color: var(--text-2); text-align: left; }
+.pr-blank { display: inline-block; min-width: 80px; border-bottom: 2px solid var(--accent); color: transparent; }
+.pr-step1-outcomes { display: flex; flex-direction: column; gap: 8px; }
+.pr-step1-outcomes.in { animation: pr-fade-up var(--dur-slow) ease 0.6s both; }
+.pr-outcome { display: flex; align-items: center; justify-content: center; gap: 12px; font-family: var(--font-display-cn); font-size: 18px; }
+.pr-outcome-cond { color: var(--text-mute); min-width: 160px; text-align: right; }
+.pr-outcome-arrow { color: var(--text-faint); font-family: var(--font-mono); }
+.pr-outcome-result { color: var(--accent); min-width: 160px; text-align: left; }
+.pr-outcome-warn .pr-outcome-cond { color: var(--text-faint); }
+.pr-outcome-warn .pr-outcome-result { color: #b42828; }
+
+/* ═══ Step 2: 让 AI 解释不确定 ═══ */
+.pr-step2-scene { padding: 0 var(--stage-pad-x); }
+.pr-step2-layout { max-width: 900px; width: 100%; text-align: center; }
+.pr-step2-questions { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
+.pr-step2-questions.in { animation: pr-fade-up var(--dur-base) ease 0.3s both; }
+.pr-q-card { display: flex; align-items: center; gap: 16px; padding: 20px 28px; background: var(--surface-2); border: var(--rule-w) solid var(--rule); border-radius: var(--r-card); text-align: left; opacity: 0; animation: pr-fade-up var(--dur-base) ease both; animation-delay: calc(0.4s + var(--i,0) * 0.15s); }
+.pr-q-mark { font-family: var(--font-display-en); font-size: 32px; font-style: italic; color: var(--accent); font-weight: 600; }
+.pr-q-text { font-family: var(--font-display-cn); font-size: 22px; color: var(--text-2); }
+.pr-step2-insight { font-family: var(--font-display-cn); font-size: 28px; line-height: 1.5; color: var(--text-2); }
+.pr-step2-insight.in { animation: pr-fade-up var(--dur-slow) ease 0.9s both; }
+.pr-insight-emph { color: var(--accent); font-weight: 600; }
+
+/* ═══ Step 3: 保留无 AI 练习 ═══ */
+.pr-step3-scene { padding: 0 var(--stage-pad-x); }
+.pr-step3-layout { max-width: 1000px; width: 100%; text-align: center; }
+.pr-step3-principle { font-family: var(--font-display-cn); font-size: 24px; line-height: 1.6; color: var(--text-2); margin-bottom: 40px; }
+.pr-step3-principle.in { animation: pr-fade-up var(--dur-base) ease 0.2s both; }
+.pr-principle-sub { color: var(--text-faint); font-size: 20px; }
+.pr-step3-examples { display: flex; justify-content: center; gap: 24px; }
+.pr-step3-examples.in { animation: pr-fade-up var(--dur-slow) ease 0.4s both; }
+.pr-ex-card { width: 240px; padding: 28px 24px; border: var(--rule-w) solid var(--rule); border-radius: var(--r-card); background: var(--surface-2); text-align: center; opacity: 0; animation: pr-fade-up var(--dur-base) ease both; animation-delay: calc(0.5s + var(--i,0) * 0.15s); }
+.pr-ex-role { font-family: var(--font-display-cn); font-size: 24px; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
+.pr-ex-action { font-family: var(--font-body); font-size: 16px; color: var(--text-2); line-height: 1.5; }
+
+/* ═══ Step 4: 卡住很重要 ═══ */
+.pr-stuck-scene { padding: 0 var(--stage-pad-x); }
+.pr-stuck-layout { max-width: 800px; width: 100%; text-align: center; }
+.pr-stuck-eyebrow { font-family: var(--font-mono); font-size: 16px; letter-spacing: 0.1em; color: var(--text-faint); text-transform: uppercase; margin-bottom: 24px; }
+.pr-stuck-title { font-family: var(--font-display-cn); font-size: 120px; font-weight: 700; line-height: 1; color: var(--text); margin: 0 0 32px 0; }
+.pr-stuck-title.in { animation: pr-fade-up var(--dur-cinematic) cubic-bezier(0.22,1,0.36,1) both; }
+.pr-stuck-emph { color: var(--accent); }
+.pr-stuck-sub { font-family: var(--font-display-cn); font-size: 26px; line-height: 1.6; color: var(--text-mute); }
+.pr-stuck-sub.in { animation: pr-fade-up var(--dur-slow) ease 0.5s both; }

@@ -1,0 +1,697 @@
+/* ═══════════════════════════════════════════════════════════════
+   Chapter 2 · too-smooth — 流畅陷阱
+   CSS prefix: .qts-   ·   6 steps (0–5)   ·   theme: newsroom-v2
+   设计理念：报纸研究信息图 / 数据驱动编辑排版
+   ═══════════════════════════════════════════════════════════════ */
+.qts-stage {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ─── shared reveal keyframe ─── */
+@keyframes qts-reveal {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes qts-bar-grow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes qts-pulse-border {
+  0%, 100% { border-color: var(--accent); }
+  50%      { border-color: var(--accent-glow); }
+}
+
+/* ═══ Step 0: 社论大字声明 ═══ */
+.qts-hero-scene { padding: 0 var(--stage-pad-x); }
+.qts-hero-layout {
+  max-width: 1060px; width: 100%;
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+}
+.qts-hero-kicker {
+  font-family: var(--font-mono); font-size: 12px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 28px;
+  padding: 4px 16px;
+  border: var(--rule-w) solid var(--accent);
+  display: inline-block;
+  --pulse-dur: 3500ms;
+  --glow-blur: 8px;
+  animation: qts-kicker-border-pulse 3500ms ease-in-out infinite;
+}
+@keyframes qts-kicker-border-pulse {
+  0%, 100% { border-color: var(--accent); }
+  50%      { border-color: transparent; }
+}
+.qts-hero-kicker.in {
+  animation: qts-reveal var(--dur-base) var(--ease-expo) both;
+}
+.qts-hero-headline {
+  font-family: var(--font-display-cn);
+  font-size: 96px; font-weight: 700;
+  line-height: 1.08; letter-spacing: 0.02em;
+  color: var(--text);
+  margin: 0 0 32px 0;
+  --trace-dur: var(--dur-cinematic);
+}
+.qts-hero-headline.in {
+  animation: qts-reveal var(--dur-cinematic) var(--ease-expo) 0.15s both;
+}
+.qts-hero-rule {
+  width: 140px; height: 3px;
+  background: var(--accent);
+  margin-bottom: 28px;
+}
+.qts-hero-rule.in { animation: qts-reveal var(--dur-slow) var(--ease-expo) 0.4s both; }
+.qts-hero-sub {
+  font-family: var(--font-body);
+  font-size: 22px; line-height: 1.7;
+  color: var(--text-mute);
+  max-width: 620px;
+}
+.qts-hero-sub.in { animation: qts-reveal var(--dur-slow) var(--ease-expo) 0.6s both; }
+
+/* ═══ Step 1: BCG 实验数据 — 报纸信息图 ═══ */
+.qts-bcg-scene { padding: 0 var(--stage-pad-x); }
+.qts-bcg-layout {
+  max-width: 1280px; width: 100%;
+}
+.qts-bcg-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--text);
+  margin-bottom: 32px;
+}
+.qts-bcg-title {
+  font-family: var(--font-display-cn);
+  font-size: 28px; font-weight: 700;
+  color: var(--text); margin: 0;
+}
+.qts-bcg-badges {
+  display: flex; gap: 20px; align-items: center;
+}
+.qts-bcg-badge {
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-mute);
+  padding: 3px 10px;
+  border: var(--rule-w) solid var(--rule);
+}
+.qts-bcg-body {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.qts-bcg-stats {
+  display: flex; flex-direction: column; gap: 20px;
+}
+.qts-bcg-stat {
+  background: var(--surface-2);
+  border: var(--rule-w) solid var(--rule);
+  padding: 24px 28px;
+  position: relative;
+}
+.qts-bcg-stat.v2-glow-breathe {
+  --pulse-dur: 4000ms;
+  --glow-blur: 10px;
+}
+.qts-bcg-stat.v2-breathe {
+  --pulse-dur: 4500ms;
+  --pulse-scale: 1.015;
+}
+.qts-bcg-stat::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--surface-pattern);
+  background-size: var(--surface-pattern-size);
+  opacity: calc(var(--surface-pattern-opacity) * 0.5);
+  mix-blend-mode: var(--surface-pattern-blend);
+  pointer-events: none;
+}
+.qts-bcg-stat-num {
+  font-family: var(--font-display-en);
+  font-size: 56px; font-style: italic;
+  line-height: 1; color: var(--text);
+  margin-bottom: 6px;
+}
+.qts-bcg-stat-num.qts-num-pop.in {
+  animation: qts-num-scale-up 800ms var(--ease-expo) 1.6s both;
+}
+@keyframes qts-num-scale-up {
+  from { transform: scale(1); }
+  40%  { transform: scale(1.08); }
+  to   { transform: scale(1); }
+}
+.qts-bcg-stat-label {
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-faint);
+}
+.qts-bcg-bars { display: flex; flex-direction: column; gap: 24px; }
+.qts-bcg-bar-row { display: flex; flex-direction: column; gap: 8px; }
+.qts-bcg-bar-label {
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.qts-bcg-bar-task {
+  font-family: var(--font-body); font-size: 16px;
+  color: var(--text-2);
+}
+.qts-bcg-bar-vals {
+  font-family: var(--font-mono); font-size: 13px;
+  color: var(--text-faint);
+}
+.qts-bcg-bar-track {
+  height: 28px;
+  background: var(--surface-3);
+  position: relative;
+  overflow: hidden;
+}
+.qts-bcg-bar-fill {
+  position: absolute; top: 0; left: 0;
+  height: 100%;
+  transform-origin: left;
+}
+.qts-bcg-bar-fill.in {
+  animation: qts-bar-grow var(--dur-slow) var(--ease-expo) both;
+}
+.qts-bcg-bar-fill.v2-bar.in {
+  animation: none;
+}
+.qts-bcg-bar-fill--ai { background: var(--accent); }
+.qts-bcg-bar-fill--human { background: var(--accent-2); }
+.qts-bcg-bar-fill--high { /* width set via --v2-bar-target */ }
+.qts-bcg-bar-fill--mid { opacity: 0.75; /* width set via --v2-bar-target */ }
+
+/* Bar shine sweep after grow */
+.qts-bcg-bar-fill::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,0.22) 40%,
+    rgba(255,255,255,0.35) 50%,
+    rgba(255,255,255,0.22) 60%,
+    transparent 100%
+  );
+  transform: translateX(-120%);
+  animation: qts-bar-shine 1800ms ease-in-out 1.2s both;
+}
+@keyframes qts-bar-shine {
+  from { transform: translateX(-120%); }
+  to   { transform: translateX(200%); }
+}
+
+/* Bar bounce after growth */
+.qts-bcg-bar-row--animated .qts-bcg-bar-track {
+  animation: qts-bar-bounce 500ms ease-out 1s both;
+}
+.qts-bcg-bar-row--animated:nth-child(2) .qts-bcg-bar-track {
+  animation-delay: 1.15s;
+}
+.qts-bcg-bar-row--animated:nth-child(3) .qts-bcg-bar-track {
+  animation-delay: 1.3s;
+}
+@keyframes qts-bar-bounce {
+  0%   { transform: scaleY(1); }
+  35%  { transform: scaleY(1.18); }
+  65%  { transform: scaleY(0.94); }
+  100% { transform: scaleY(1); }
+}
+
+/* Staggered bar label fade-in */
+.qts-bar-label-stagger {
+  opacity: 0;
+  animation: qts-reveal 600ms var(--ease-expo) both;
+}
+.qts-bcg-bar-row--animated:nth-child(1) .qts-bar-label-stagger { animation-delay: 0.8s; }
+.qts-bcg-bar-row--animated:nth-child(2) .qts-bar-label-stagger { animation-delay: 0.95s; }
+.qts-bcg-bar-row--animated:nth-child(3) .qts-bar-label-stagger { animation-delay: 1.1s; }
+.qts-bcg-bar-legend {
+  display: flex; gap: 24px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: var(--rule-w) solid var(--rule);
+}
+.qts-bcg-legend-item {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-faint);
+}
+.qts-bcg-legend-dot {
+  width: 10px; height: 10px;
+}
+.qts-bcg-legend-dot.status-dot {
+  width: 9px; height: 9px;
+}
+.qts-bcg-legend-dot--ai { background: var(--accent); }
+.qts-bcg-legend-dot--human { background: var(--accent-2); }
+
+/* ═══ Step 2: 陷阱任务 — 文档卡片 ═══ */
+.qts-trap-scene { padding: 0 var(--stage-pad-x); }
+.qts-trap-layout {
+  max-width: 920px; width: 100%;
+}
+.qts-trap-card {
+  background: var(--surface-2);
+  border: var(--rule-w) solid var(--rule);
+  padding: 0;
+  position: relative;
+  --trace-dur: var(--dur-slow);
+}
+.qts-trap-card::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--surface-pattern);
+  background-size: var(--surface-pattern-size);
+  opacity: calc(var(--surface-pattern-opacity) * 0.6);
+  mix-blend-mode: var(--surface-pattern-blend);
+  pointer-events: none;
+}
+.qts-trap-card-header {
+  display: flex; align-items: center; gap: 14px;
+  padding: 20px 36px;
+  border-bottom: 2px solid var(--text);
+}
+.qts-trap-card-badge {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  background: var(--accent-2); color: var(--surface-2);
+  padding: 2px 10px;
+}
+.qts-trap-card-title {
+  font-family: var(--font-display-cn);
+  font-size: 18px; font-weight: 600;
+  color: var(--text); margin: 0;
+}
+.qts-trap-card-body {
+  padding: 28px 36px;
+  font-family: var(--font-body); font-size: 17px;
+  line-height: 1.85; color: var(--text-2);
+}
+.qts-trap-card-body p { margin: 0 0 14px 0; }
+.qts-trap-error {
+  color: var(--text-2);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  --pulse-dur: 3000ms;
+  --pulse-scale: 1.03;
+  animation: qts-error-pulse 2500ms ease-in-out infinite;
+}
+@keyframes qts-error-pulse {
+  0%, 100% { text-decoration-color: var(--accent); }
+  50%      { text-decoration-color: var(--accent-glow); }
+}
+.qts-trap-warning {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 36px;
+  background: var(--accent-soft);
+  border-top: 2px solid var(--accent);
+}
+.qts-trap-warning-icon {
+  font-family: var(--font-mono); font-size: 14px;
+  color: var(--accent); font-weight: 700;
+  flex-shrink: 0;
+  animation: qts-warning-shake 3000ms ease-in-out infinite;
+}
+@keyframes qts-warning-shake {
+  0%, 85%, 100% { transform: translateX(0); }
+  88% { transform: translateX(-2px); }
+  91% { transform: translateX(2px); }
+  94% { transform: translateX(-1px); }
+  97% { transform: translateX(1px); }
+}
+.qts-trap-warning-text {
+  font-family: var(--font-body); font-size: 14px;
+  color: var(--accent); line-height: 1.5;
+}
+.qts-trap-verdict {
+  margin-top: 28px;
+  text-align: center;
+  font-family: var(--font-display-cn);
+  font-size: 28px; font-weight: 700;
+  color: var(--text);
+  --slide-x: 0;
+  --slide-y: 16px;
+  --slide-rot: 0;
+}
+.qts-trap-verdict.in { animation: qts-reveal var(--dur-slow) var(--ease-expo) 0.3s both; }
+
+/* ═══ Step 3: 流畅≠可信 — 双栏对比 ═══ */
+.qts-compare-scene { padding: 0 var(--stage-pad-x); }
+.qts-compare-layout {
+  max-width: 1200px; width: 100%;
+}
+.qts-compare-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+.qts-compare-title {
+  font-family: var(--font-display-cn);
+  font-size: 52px; font-weight: 700;
+  color: var(--text); margin: 0;
+  --grad-c1: var(--text);
+  --grad-c2: var(--accent);
+}
+.qts-compare-title .qts-accent { color: var(--accent); }
+.qts-compare-cols {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0;
+  align-items: stretch;
+}
+.qts-compare-divider {
+  width: 1px; background: var(--rule);
+  margin: 0 40px;
+}
+.qts-compare-card {
+  background: var(--surface-2);
+  border: var(--rule-w) solid var(--rule);
+  padding: 32px 36px;
+  position: relative;
+  --ripple-x: 50%;
+  --ripple-y: 50%;
+}
+.qts-compare-card::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--surface-pattern);
+  background-size: var(--surface-pattern-size);
+  opacity: calc(var(--surface-pattern-opacity) * 0.5);
+  mix-blend-mode: var(--surface-pattern-blend);
+  pointer-events: none;
+}
+.qts-compare-card-label {
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 18px;
+}
+.qts-compare-card-body {
+  font-family: var(--font-body); font-size: 18px;
+  line-height: 1.85; color: var(--text-2);
+  margin-bottom: 20px;
+}
+.qts-compare-card-body p { margin: 0 0 10px 0; }
+
+/* Typing line: clip-path reveal left to right */
+.qts-typing-line {
+  clip-path: inset(0 100% 0 0);
+  animation: qts-typing-reveal 1200ms var(--ease-expo) var(--typing-delay, 0s) both;
+}
+@keyframes qts-typing-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+/* Blinking cursor on last visible paragraph */
+.qts-typing-cursor {
+  position: relative;
+}
+.qts-typing-cursor::after {
+  content: "\258C";
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--accent);
+  animation: qts-cursor-blink 700ms steps(1) infinite;
+  opacity: 0;
+  animation-delay: calc(var(--typing-delay, 0s) + 1.2s);
+  animation-fill-mode: both;
+}
+@keyframes qts-cursor-blink {
+  0%   { opacity: 1; }
+  50%  { opacity: 0; }
+  100% { opacity: 1; }
+}
+.qts-compare-verdict {
+  font-family: var(--font-display-cn);
+  font-size: 16px; font-style: italic;
+  color: var(--text-mute);
+  padding-top: 16px;
+  border-top: var(--rule-w) solid var(--rule);
+}
+.qts-compare-insight-wrap {
+  position: relative;
+  --spotlight-size: 400px;
+  --spotlight-color: rgba(20,17,11,0.30);
+}
+.qts-compare-insight {
+  margin-top: 36px;
+  text-align: center;
+  font-family: var(--font-display-cn);
+  font-size: 32px; font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
+}
+.qts-compare-insight.in { animation: qts-reveal var(--dur-slow) var(--ease-expo) 0.5s both; }
+
+/* ═══ Step 4: 三系统理论 ═══ */
+.qts-system-scene { padding: 0 var(--stage-pad-x); }
+.qts-system-layout {
+  max-width: 1200px; width: 100%;
+}
+.qts-system-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.qts-system-kicker {
+  font-family: var(--font-mono); font-size: 12px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.qts-system-title {
+  font-family: var(--font-display-cn);
+  font-size: 38px; font-weight: 700;
+  color: var(--text); margin: 0;
+}
+.qts-system-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  justify-content: center;
+}
+.qts-system-box {
+  flex: 1;
+  max-width: 300px;
+  background: var(--surface-2);
+  border: var(--rule-w) solid var(--rule);
+  padding: 28px 24px;
+  position: relative;
+  text-align: center;
+}
+.qts-system-box::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--surface-pattern);
+  background-size: var(--surface-pattern-size);
+  opacity: calc(var(--surface-pattern-opacity) * 0.5);
+  mix-blend-mode: var(--surface-pattern-blend);
+  pointer-events: none;
+}
+.qts-system-box--dimmed { opacity: 0.45; }
+.qts-system-box--active.v2-breathe {
+  --pulse-dur: 4000ms;
+  --pulse-scale: 1.015;
+}
+.qts-system-box--highlight {
+  border: 2px solid var(--accent);
+  --glow-blur: 14px;
+  --glow-2: rgba(31,58,95,0.18);
+  animation: qts-s3-glow-pulse 3500ms ease-in-out infinite;
+}
+@keyframes qts-s3-glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; border-color: var(--accent); }
+  50%      { box-shadow: 0 0 12px 2px var(--accent-glow); border-color: var(--accent-glow); }
+}
+.qts-system-num {
+  font-family: var(--font-display-en);
+  font-size: 48px; font-style: italic;
+  color: var(--text); line-height: 1;
+  margin-bottom: 10px;
+}
+.qts-system-name {
+  font-family: var(--font-display-cn);
+  font-size: 20px; font-weight: 700;
+  color: var(--text); margin: 0 0 10px 0;
+}
+.qts-system-desc {
+  font-family: var(--font-body); font-size: 14px;
+  line-height: 1.6; color: var(--text-mute);
+}
+.qts-system-arrow {
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 16px;
+  font-family: var(--font-mono); font-size: 24px;
+  color: var(--text-faint);
+}
+.qts-system-arrow.qts-arrow-slide.in {
+  animation: qts-arrow-slide-in var(--dur-base) var(--ease-expo) both;
+}
+@keyframes qts-arrow-slide-in {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.qts-system-conclusion {
+  margin-top: 40px;
+  padding: 24px 36px;
+  border-left: 3px solid var(--accent);
+}
+.qts-system-conclusion-text {
+  font-family: var(--font-display-cn);
+  font-size: 24px; font-weight: 600;
+  line-height: 1.5;
+  color: var(--text);
+  --grad-c1: var(--text);
+  --grad-c2: var(--accent);
+  --grad-dur: 5000ms;
+}
+.qts-system-conclusion-sub {
+  font-family: var(--font-body);
+  font-size: 16px; color: var(--text-mute);
+  margin-top: 10px;
+}
+
+/* ═══ Step 5: MIT Media Lab — 脑连接 ═══ */
+.qts-brain-scene {
+  padding: 0 var(--stage-pad-x);
+  --particle-opacity: 0.08;
+  --particle-color: rgba(31,58,95,0.10);
+  --particle-dur: 12000ms;
+}
+.qts-brain-layout {
+  max-width: 1200px; width: 100%;
+}
+.qts-brain-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--text);
+  margin-bottom: 36px;
+}
+.qts-brain-title {
+  font-family: var(--font-display-cn);
+  font-size: 26px; font-weight: 700;
+  color: var(--text); margin: 0;
+}
+.qts-brain-source {
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-faint);
+}
+.qts-brain-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-bottom: 36px;
+}
+.qts-brain-col {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 18px;
+}
+.qts-brain-svg-wrap {
+  background: var(--surface-2);
+  border: var(--rule-w) solid var(--rule);
+  padding: 20px;
+  position: relative;
+  width: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+.qts-brain-svg-wrap::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--surface-pattern);
+  background-size: var(--surface-pattern-size);
+  opacity: calc(var(--surface-pattern-opacity) * 0.5);
+  mix-blend-mode: var(--surface-pattern-blend);
+  pointer-events: none;
+}
+.qts-brain-svg { width: 120px; height: 120px; }
+
+/* Brain SVG stroke draw-in */
+.qts-brain-outline-draw {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+}
+.qts-brain-outline-draw.in {
+  animation: qts-brain-draw 2s ease forwards;
+}
+@keyframes qts-brain-draw {
+  from { stroke-dashoffset: 300; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* Brain connection dots pulse */
+.qts-brain-dot-pulse {
+  animation: qts-dot-opacity 3000ms ease-in-out infinite;
+}
+@keyframes qts-dot-opacity {
+  0%, 100% { opacity: 0.6; }
+  50%      { opacity: 0.2; }
+}
+.qts-brain-label {
+  font-family: var(--font-display-cn);
+  font-size: 18px; font-weight: 700;
+  color: var(--text); text-align: center;
+}
+.qts-brain-bar-wrap { width: 100%; }
+.qts-brain-bar-label-row {
+  display: flex; justify-content: space-between;
+  margin-bottom: 6px;
+}
+.qts-brain-bar-name {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-faint);
+}
+.qts-brain-bar-val {
+  font-family: var(--font-display-en);
+  font-size: 14px; font-style: italic;
+  color: var(--text);
+}
+.qts-brain-bar-track {
+  height: 8px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.qts-brain-bar-fill {
+  height: 100%;
+  transform-origin: left;
+}
+.qts-brain-bar-fill.in {
+  animation: qts-bar-grow var(--dur-slow) var(--ease-expo) both;
+}
+.qts-brain-bar-fill.v2-bar.in {
+  animation: none;
+}
+.qts-brain-bar-fill--high { background: var(--accent-2); width: 88%; }
+.qts-brain-bar-fill--mid  { background: var(--accent-2); width: 62%; opacity: 0.7; }
+.qts-brain-bar-fill--low  { background: var(--accent); width: 34%; }
+.qts-brain-col--weak {
+  --pulse-dur: 3500ms;
+  --glow-blur: 10px;
+}
+.qts-brain-note {
+  font-family: var(--font-body); font-size: 14px;
+  line-height: 1.6; color: var(--text-faint);
+  text-align: center;
+  margin-bottom: 32px;
+}
+.qts-brain-quote {
+  padding: 20px 32px;
+  border-left: 3px solid var(--accent);
+  --slide-x: -30px;
+  --slide-rot: -0.3deg;
+}
+.qts-brain-quote-text {
+  font-family: var(--font-display-cn);
+  font-size: 24px; font-weight: 600;
+  line-height: 1.45;
+  color: var(--text);
+}
+.qts-brain-quote-text .qts-accent { color: var(--accent); }

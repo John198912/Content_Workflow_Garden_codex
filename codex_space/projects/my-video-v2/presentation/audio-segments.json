@@ -1,0 +1,404 @@
+[
+  {
+    "chapter": "coldopen",
+    "step": 1,
+    "text": "当 AI 领导者集体“改口”，最该警惕的不是他们说错了。",
+    "audio": "coldopen/1.mp3"
+  },
+  {
+    "chapter": "coldopen",
+    "step": 2,
+    "text": "而是他们为什么偏偏在这个时间点，开始换一种说法。",
+    "audio": "coldopen/2.mp3"
+  },
+  {
+    "chapter": "coldopen",
+    "step": 3,
+    "text": "卷哥今天不灌鸡汤。先把这三张日历牌摆到同一张桌面上。",
+    "audio": "coldopen/3.mp3"
+  },
+  {
+    "chapter": "coldopen",
+    "step": 4,
+    "text": "5 月 22 日，OpenAI 向 SEC 秘密提交 S-1，也就是 IPO 招股书草稿，目标 9 到 11 月上市。",
+    "audio": "coldopen/4.mp3"
+  },
+  {
+    "chapter": "coldopen",
+    "step": 5,
+    "text": "5 月 26 日，Sam Altman 在悉尼的 AI 会议上，当众承认自己判断错了。",
+    "audio": "coldopen/5.mp3"
+  },
+  {
+    "chapter": "coldopen",
+    "step": 6,
+    "text": "5 月 28 日，Anthropic 宣布完成 H 轮融资，投后估值 9650 亿美元，逼近万亿。",
+    "audio": "coldopen/6.mp3"
+  },
+  {
+    "chapter": "coldopen",
+    "step": 7,
+    "text": "你看这个顺序。Altman 的“改口”，正好卡在 S-1 提交之后第四天。",
+    "audio": "coldopen/7.mp3"
+  },
+  {
+    "chapter": "coldopen",
+    "step": 8,
+    "text": "这不是阴谋论。这是商业的基本物理学：公司要卖给公开市场，故事就必须变得更好卖。",
+    "audio": "coldopen/8.mp3"
+  },
+  {
+    "chapter": "two-knowledges",
+    "step": 1,
+    "text": "先听 Altman 到底说了什么，别急着被标题带走。",
+    "audio": "two-knowledges/1.mp3"
+  },
+  {
+    "chapter": "two-knowledges",
+    "step": 2,
+    "text": "他的核心句翻成中文就是：我很高兴自己错了。这句话很关键。",
+    "audio": "two-knowledges/2.mp3"
+  },
+  {
+    "chapter": "two-knowledges",
+    "step": 3,
+    "text": "他承认，初级白领岗位被淘汰的情况，比他原来想的轻得多。",
+    "audio": "two-knowledges/3.mp3"
+  },
+  {
+    "chapter": "two-knowledges",
+    "step": 4,
+    "text": "他还补了一句：更广泛的社会和经济影响上，我的判断也相当错误。",
+    "audio": "two-knowledges/4.mp3"
+  },
+  {
+    "chapter": "two-knowledges",
+    "step": 5,
+    "text": "问题是，就在 2025 年 6 月，同一个人还在警告初级岗位有即时淘汰风险，客服岗位会大量消失。",
+    "audio": "two-knowledges/5.mp3"
+  },
+  {
+    "chapter": "two-knowledges",
+    "step": 6,
+    "text": "这次他给了一个很人性的理由：他试过用 AI 替自己回 Slack 和邮件。结果对方一发现是 AI，反应就变差了。",
+    "audio": "two-knowledges/6.mp3"
+  },
+  {
+    "chapter": "two-knowledges",
+    "step": 7,
+    "text": "但别忘了，接近万亿估值的公司，CEO 在上市窗口前的每一句公开发言，都是资产价格的一部分。",
+    "audio": "two-knowledges/7.mp3"
+  },
+  {
+    "chapter": "career-check",
+    "step": 1,
+    "text": "另一边，Dario Amodei 的末日预言也开始往回收。",
+    "audio": "career-check/1.mp3"
+  },
+  {
+    "chapter": "career-check",
+    "step": 2,
+    "text": "Fortune 的标题翻成中文很直白：他正在收回 AI 失业末日预言。",
+    "audio": "career-check/2.mp3"
+  },
+  {
+    "chapter": "career-check",
+    "step": 3,
+    "text": "回顾一下旧说法：他曾预言，五年内最多 50% 的初级白领工作会被 AI 消灭。",
+    "audio": "career-check/3.mp3"
+  },
+  {
+    "chapter": "career-check",
+    "step": 4,
+    "text": "他还说，全球失业率可能冲到 10% 到 20%。这个判断狠到被黄仁勋当面反驳：他说的话，我几乎全部不同意。",
+    "audio": "career-check/4.mp3"
+  },
+  {
+    "chapter": "career-check",
+    "step": 5,
+    "text": "现在他换了一种说法：如果一份工作的 90% 被自动化，大家就去做剩下的 10%。",
+    "audio": "career-check/5.mp3"
+  },
+  {
+    "chapter": "career-check",
+    "step": 6,
+    "text": "而这 10%，会重新膨胀成 100%，再把生产力放大十倍。",
+    "audio": "career-check/6.mp3"
+  },
+  {
+    "chapter": "career-check",
+    "step": 7,
+    "text": "这套逻辑有个名字，叫杰文斯悖论：成本下降以后，需求不一定萎缩，反而可能膨胀。",
+    "audio": "career-check/7.mp3"
+  },
+  {
+    "chapter": "career-check",
+    "step": 8,
+    "text": "所以你看，同一套故事骨架，从“AI 灭掉一半白领”，换成了“AI 让每个人产出翻十倍”。",
+    "audio": "career-check/8.mp3"
+  },
+  {
+    "chapter": "thinking-format",
+    "step": 1,
+    "text": "真正关键的分裂在这里：AI 公司嘴上说增强，企业客户手上做缩编。",
+    "audio": "thinking-format/1.mp3"
+  },
+  {
+    "chapter": "thinking-format",
+    "step": 2,
+    "text": "Groupon 计划最多裁掉 400 人，约占全球员工 23%，理由是要重建成 AI 原生公司。",
+    "audio": "thinking-format/2.mp3"
+  },
+  {
+    "chapter": "thinking-format",
+    "step": 3,
+    "text": "Wix 裁员约 1000 人，史上最大规模，约占员工 20%。原因里既有 AI 能力演进，也有人力成本上涨。",
+    "audio": "thinking-format/3.mp3"
+  },
+  {
+    "chapter": "thinking-format",
+    "step": 4,
+    "text": "科技行业整体，截至 2026 年 5 月，全年技术裁员已经超过 11.5 万人。",
+    "audio": "thinking-format/4.mp3"
+  },
+  {
+    "chapter": "thinking-format",
+    "step": 5,
+    "text": "这个数字已经逼近 2025 年全年的 12.4 万。Meta、亚马逊、Snap 都把 AI 列为驱动因素之一。",
+    "audio": "thinking-format/5.mp3"
+  },
+  {
+    "chapter": "thinking-format",
+    "step": 6,
+    "text": "但这里要诚实校正：SentinelOne 不能粗暴算进“AI 替代人力”。",
+    "audio": "thinking-format/6.mp3"
+  },
+  {
+    "chapter": "thinking-format",
+    "step": 7,
+    "text": "它裁员约 8% 的主因，是增长放缓和竞争压力，不是 AI 增效替代人。看真相，不能挑着看。",
+    "audio": "thinking-format/7.mp3"
+  },
+  {
+    "chapter": "thinking-format",
+    "step": 8,
+    "text": "最震撼的是 Mercer 的 2026 全球人才趋势报告。825 位 C 级高管里，99% 预期 AI 会在两年内带来裁员。",
+    "audio": "thinking-format/8.mp3"
+  },
+  {
+    "chapter": "thinking-format",
+    "step": 9,
+    "text": "98% 正在规划 AI 组织重构。但只有 32% 相信团队真能协作，员工良好状态从 66% 掉到 44%。",
+    "audio": "thinking-format/9.mp3"
+  },
+  {
+    "chapter": "thinking-format",
+    "step": 10,
+    "text": "翻译成人话：老板们嘴上谈增强，预算表上写的是缩编。",
+    "audio": "thinking-format/10.mp3"
+  },
+  {
+    "chapter": "personal-story",
+    "step": 1,
+    "text": "再看一个更扎心的问题：测量 AI 抢了多少工作，可能本身就是伪命题。",
+    "audio": "personal-story/1.mp3"
+  },
+  {
+    "chapter": "personal-story",
+    "step": 2,
+    "text": "5 月 24 日，Benedict Evans 写了一篇文章，标题可以译成《预测 AI 会冲击哪些工作》。",
+    "audio": "personal-story/2.mp3"
+  },
+  {
+    "chapter": "personal-story",
+    "step": 3,
+    "text": "他的原话很冲，翻成中文就是：那些给 AI 就业冲击打分的努力，几乎全是扯淡。",
+    "audio": "personal-story/3.mp3"
+  },
+  {
+    "chapter": "personal-story",
+    "step": 4,
+    "text": "为什么这么说？他用了三个测试，专门打脸预测模型。",
+    "audio": "personal-story/4.mp3"
+  },
+  {
+    "chapter": "personal-story",
+    "step": 5,
+    "text": "第一个是报纸测试：你的模型能预测互联网会摧毁新闻业的商业模式吗？",
+    "audio": "personal-story/5.mp3"
+  },
+  {
+    "chapter": "personal-story",
+    "step": 6,
+    "text": "第二个是网约车测试：1995 年的互联网暴露度分析，能预测出租车行业被改写吗？",
+    "audio": "personal-story/6.mp3"
+  },
+  {
+    "chapter": "personal-story",
+    "step": 7,
+    "text": "第三个是注册会计师测试：财务自动化做了一个世纪，为什么 CPA 数量反而越来越多？",
+    "audio": "personal-story/7.mp3"
+  },
+  {
+    "chapter": "personal-story",
+    "step": 8,
+    "text": "他的核心点，其实和杰文斯悖论撞上了：工具变便宜以后，需求会换形态扩张。",
+    "audio": "personal-story/8.mp3"
+  },
+  {
+    "chapter": "personal-story",
+    "step": 9,
+    "text": "耶鲁预算实验室也发现，自 ChatGPT 2022 年底上线以来，高暴露岗位的职业构成和失业时长，并没有显著变化。",
+    "audio": "personal-story/9.mp3"
+  },
+  {
+    "chapter": "personal-story",
+    "step": 10,
+    "text": "所以问题不是“AI 会不会替代一个岗位”。这个问法太窄了。",
+    "audio": "personal-story/10.mp3"
+  },
+  {
+    "chapter": "personal-story",
+    "step": 11,
+    "text": "AI 改变的是岗位所在的系统。流水线重构工业，SOP 重构组织经验，大模型则第一次伸进白领自以为安全的房间。",
+    "audio": "personal-story/11.mp3"
+  },
+  {
+    "chapter": "correctability",
+    "step": 1,
+    "text": "还有一条线，几乎没人讲，但它正在改写所有叙事：AI 的账单正在爆。",
+    "audio": "correctability/1.mp3"
+  },
+  {
+    "chapter": "correctability",
+    "step": 2,
+    "text": "微软在 2026 年 5 月中旬，开始取消大部分内部 Claude Code 许可。",
+    "audio": "correctability/2.mp3"
+  },
+  {
+    "chapter": "correctability",
+    "step": 3,
+    "text": "原因很直接：token 计费模式，让大规模部署成本不可持续。",
+    "audio": "correctability/3.mp3"
+  },
+  {
+    "chapter": "correctability",
+    "step": 4,
+    "text": "Uber 给约 5000 名工程师推出 Claude Code，四个月就烧光了 2026 年全年的 AI 预算。",
+    "audio": "correctability/4.mp3"
+  },
+  {
+    "chapter": "correctability",
+    "step": 5,
+    "text": "每名工程师月费大约 500 到 2000 美元。这个账，不是每家公司都算得平。",
+    "audio": "correctability/5.mp3"
+  },
+  {
+    "chapter": "correctability",
+    "step": 6,
+    "text": "行业调查里，85% 的企业 AI 成本超预算 10% 以上。",
+    "audio": "correctability/6.mp3"
+  },
+  {
+    "chapter": "correctability",
+    "step": 7,
+    "text": "还有 84% 表示，AI 支出让毛利率掉了 6 个百分点以上。",
+    "audio": "correctability/7.mp3"
+  },
+  {
+    "chapter": "correctability",
+    "step": 8,
+    "text": "更荒诞的是“刷 token 指标”。亚马逊设了 80% 以上开发者每周用 AI 的目标，还搞排行榜追踪 token 消耗。",
+    "audio": "correctability/8.mp3"
+  },
+  {
+    "chapter": "correctability",
+    "step": 9,
+    "text": "于是员工开始跑无意义的 AI 任务刷数字。指标被优化了，真实产出未必变好。",
+    "audio": "correctability/9.mp3"
+  },
+  {
+    "chapter": "correctability",
+    "step": 10,
+    "text": "黄仁勋甚至说，如果一个年薪 50 万美元的工程师不烧掉至少 25 万美元的 token，他会非常担忧。",
+    "audio": "correctability/10.mp3"
+  },
+  {
+    "chapter": "correctability",
+    "step": 11,
+    "text": "这解释了为什么“增强人”更安全。一旦说“替代人”，客户马上会问：算力、治理、错误成本，真的比人便宜吗？",
+    "audio": "correctability/11.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 1,
+    "text": "把所有线索收拢，你会发现一个朴素真相：AI 真正干的事，不是让岗位消失，而是给人力重新定价。",
+    "audio": "closing/1.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 2,
+    "text": "第一类，流程执行型工作，会被压价，而且会压得很快。",
+    "audio": "closing/2.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 3,
+    "text": "第二类，可标准化的知识工作，会被工具化，价格会被重新锚定。",
+    "audio": "closing/3.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 4,
+    "text": "第三类，中间层协调工作，会被 agent 部分接管。",
+    "audio": "closing/4.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 5,
+    "text": "而定义问题、整合系统、承担责任的能力，会变得空前稀缺。",
+    "audio": "closing/5.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 6,
+    "text": "岗位名字可能还在，但岗位内部的价值结构已经换了。这比失业更隐蔽，也更要命。",
+    "audio": "closing/6.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 7,
+    "text": "所以别只问别人怎么看未来。先问自己：我的价值是不是还停在可被流程化的环节上？",
+    "audio": "closing/7.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 8,
+    "text": "我能定义问题，还是只会完成任务？我能整合工具，还是只把 AI 当聊天框？",
+    "audio": "closing/8.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 9,
+    "text": "最后问自己：我能承担判断和后果，还是只会等指令？",
+    "audio": "closing/9.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 10,
+    "text": "AI 公司的公共叙事会变，企业组织策略会变，资本市场喜欢的故事更会变。",
+    "audio": "closing/10.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 11,
+    "text": "唯一不会因为别人改口而贬值的，是一个真实、稳定、能持续重构自己价值位置的你。",
+    "audio": "closing/11.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 12,
+    "text": "Altman 改口了，Amodei 软化了，但你的人生不该押注在任何人的预言上。这一关，我们一起过。",
+    "audio": "closing/12.mp3"
+  }
+]

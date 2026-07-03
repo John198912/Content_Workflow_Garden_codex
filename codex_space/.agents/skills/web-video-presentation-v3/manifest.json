@@ -1,0 +1,15 @@
+{
+  "name": "web-video-presentation-v3",
+  "version": "3.0.0-local",
+  "category": "Web Video / Presentation",
+  "description": "Local v3 evaluation copy of John198912/content_create_my_garden: a Vite + React + TypeScript web-video presentation workflow with consolidated themes, click-driven steps, Auto mode, and pluggable TTS.",
+  "homepage": "https://github.com/John198912/content_create_my_garden",
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}

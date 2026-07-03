@@ -1,0 +1,166 @@
+.co2-scene {
+  width: 100%;
+  height: 100%;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-display-cn);
+  overflow: hidden;
+}
+
+.co2-scene section {
+  position: absolute;
+  inset: 0;
+  padding: 86px 104px;
+}
+
+.co2-cover {
+  display: grid;
+  grid-template-columns: 620px minmax(0, 1fr);
+  align-items: center;
+  gap: 70px;
+}
+
+.co2-leaders {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.co2-leaders article {
+  height: 520px;
+  padding: 22px;
+  border: 1px solid var(--text);
+  background:
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--text) 8%, transparent), color-mix(in srgb, var(--text) 8%, transparent) 1px, transparent 1px, transparent 9px),
+    color-mix(in srgb, var(--surface-2) 78%, transparent);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.co2-leaders i {
+  width: 100%;
+  height: 360px;
+  display: block;
+  background:
+    radial-gradient(circle at 50% 30%, var(--text) 0 48px, transparent 49px),
+    radial-gradient(ellipse at 50% 86%, var(--text) 0 92px, transparent 93px);
+  filter: contrast(1.2);
+}
+
+.co2-leaders span,
+.co2-file span {
+  font-family: var(--font-mono);
+  color: var(--text-mute);
+  letter-spacing: 0.18em;
+  font-size: 18px;
+}
+
+.co2-title span,
+.co2-title b {
+  display: block;
+  font-size: 104px;
+  line-height: 1.02;
+}
+
+.co2-title b {
+  color: var(--accent);
+  font-size: 170px;
+}
+
+.co2-cover > p {
+  grid-column: 2;
+  margin: -120px 0 0;
+  max-width: 880px;
+  font-family: var(--font-body);
+  font-size: 44px;
+  line-height: 1.28;
+}
+
+.co2-timeline {
+  display: grid;
+  grid-template-columns: 420px minmax(0, 1fr);
+  align-items: center;
+  gap: 72px;
+}
+
+.co2-file {
+  min-height: 560px;
+  padding: 38px;
+  border: 1px solid var(--text);
+  background: color-mix(in srgb, var(--surface-2) 78%, transparent);
+  box-shadow: 18px 18px 0 color-mix(in srgb, var(--accent) 16%, transparent);
+  transform: rotate(-1.5deg);
+}
+
+.co2-file b {
+  display: block;
+  margin-top: 120px;
+  color: var(--accent);
+  font-family: var(--font-display-en);
+  font-style: italic;
+  font-size: 128px;
+  line-height: 0.9;
+}
+
+.co2-file p {
+  margin: 44px 0 0;
+  font-family: var(--font-body);
+  font-size: 36px;
+}
+
+.co2-dates {
+  position: relative;
+  display: grid;
+  gap: 18px;
+}
+
+.co2-dates article {
+  min-height: 150px;
+  padding: 28px 32px;
+  border: 1px solid var(--rule);
+  opacity: 0.28;
+  background: color-mix(in srgb, var(--surface-2) 72%, transparent);
+}
+
+.co2-dates article.is-on {
+  opacity: 1;
+  border-color: var(--text);
+}
+
+.co2-dates b {
+  color: var(--accent);
+  font-family: var(--font-display-en);
+  font-style: italic;
+  font-size: 58px;
+}
+
+.co2-dates h2 {
+  display: inline-block;
+  margin: 0 0 0 36px;
+  font-size: 46px;
+}
+
+.co2-dates p {
+  margin: 12px 0 0 118px;
+  font-family: var(--font-body);
+  color: var(--text-mute);
+  font-size: 26px;
+}
+
+.co2-redline {
+  position: absolute;
+  left: 38px;
+  top: 78px;
+  width: 6px;
+  height: 344px;
+  background: var(--accent);
+}
+
+.co2-timeline footer {
+  grid-column: 1 / -1;
+  padding-top: 22px;
+  border-top: 4px double var(--text);
+  font-family: var(--font-body);
+  font-size: 44px;
+}

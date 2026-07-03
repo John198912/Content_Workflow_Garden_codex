@@ -1,0 +1,56 @@
+/* Chapter 2 · five-rings — CSS prefix: .fr- */
+.fr-stage {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-body); color: var(--text);
+}
+/* intro */
+.fr-intro { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.fr-intro-label { font-family: var(--font-mono); font-size: 18px; text-transform: uppercase; letter-spacing: .12em; color: var(--text-mute); margin: 0; }
+.fr-intro-title { font-family: var(--font-display-cn); font-size: 120px; font-weight: 700; color: var(--text); }
+/* ring card */
+.fr-ring { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px; max-width: 1100px; }
+.fr-ring-id { font-family: var(--font-mono); font-size: 16px; text-transform: uppercase; letter-spacing: .15em; color: var(--accent); }
+.fr-ring-name { font-family: var(--font-display-cn); font-size: 56px; font-weight: 700; color: var(--text); }
+.fr-ring-big { font-family: var(--hero-num-font); font-style: var(--hero-num-style); font-weight: var(--hero-num-weight); font-size: 240px; line-height: .85; color: var(--text); letter-spacing: var(--hero-num-track); }
+.fr-ring-note { font-family: var(--font-display-cn); font-size: 32px; color: var(--text-mute); margin: 0; }
+.fr-ring-quote { font-family: var(--font-display-en); font-style: italic; font-size: 44px; line-height: 1.4; color: var(--text-2); margin: 0; text-align: center; }
+/* bar */
+.fr-bar-track { width: 800px; height: 12px; background: var(--surface-3); overflow: hidden; }
+.fr-bar-fill { width: 0; height: 100%; background: var(--accent); animation: fr-bar-grow 1200ms 200ms cubic-bezier(.22,1,.36,1) forwards; }
+@keyframes fr-bar-grow { to { width: 80%; } }
+/* vs */
+.fr-vs { display: flex; align-items: center; gap: 60px; margin-top: 12px; }
+.fr-vs-side { text-align: center; display: flex; flex-direction: column; gap: 8px; }
+.fr-vs-num { font-size: 140px; line-height: .85; }
+.fr-vs-label { font-family: var(--font-display-cn); font-size: 28px; color: var(--text-2); margin: 0; }
+.fr-vs-sub { font-family: var(--font-mono); font-size: 16px; color: var(--text-mute); margin: 0; }
+.fr-vs-sep { width: 1px; height: 160px; background: var(--rule); }
+/* dual cards */
+.fr-dual { display: flex; gap: 60px; margin-top: 12px; }
+.fr-dual-card { text-align: center; padding: 32px 48px; border: 1px solid var(--rule); }
+.fr-dual-card.fr-dual-warn { border-color: var(--accent); }
+.fr-dual-num { font-size: 100px; line-height: .85; }
+.fr-dual-label { font-family: var(--font-display-cn); font-size: 24px; color: var(--text-mute); margin: 8px 0 0; }
+/* summary */
+.fr-summary { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 40px; }
+.fr-summary-rings { display: flex; gap: 32px; }
+.fr-summary-dot { width: 40px; height: 40px; border-radius: 50%; }
+.fr-summary-closed { background: var(--text); }
+.fr-summary-open { background: transparent; border: 3px solid var(--accent); }
+.fr-summary-text { font-family: var(--font-display-cn); font-size: 56px; font-weight: 700; line-height: 1.35; color: var(--text); margin: 0; }
+/* animations */
+@keyframes fr-rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fr-scale { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
+@keyframes fr-fade { from { opacity: 0; } to { opacity: 1; } }
+.fr-anim-fade { animation: fr-fade 600ms ease-out both; }
+.fr-anim-fade-d { animation: fr-fade 600ms 400ms ease-out both; }
+.fr-anim-title { animation: fr-scale 800ms 200ms cubic-bezier(.22,1,.36,1) both; }
+.fr-anim-name { animation: fr-rise 700ms 100ms ease-out both; }
+.fr-anim-bar { animation: fr-fade 500ms 200ms ease-out both; }
+.fr-anim-big { animation: fr-scale 900ms 200ms cubic-bezier(.22,1,.36,1) both; }
+.fr-anim-vs { animation: fr-rise 700ms 200ms ease-out both; }
+.fr-anim-dual { animation: fr-rise 700ms 200ms ease-out both; }
+.fr-anim-quote { animation: fr-rise 800ms 300ms ease-out both; }
+.fr-anim-rings { animation: fr-fade 600ms ease-out both; }
+.fr-anim-text { animation: fr-rise 700ms 400ms ease-out both; }

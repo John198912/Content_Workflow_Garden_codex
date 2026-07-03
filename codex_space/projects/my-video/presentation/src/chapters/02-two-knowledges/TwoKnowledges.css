@@ -1,0 +1,293 @@
+.tw-scene {
+  width: 100%;
+  height: 100%;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-display-cn);
+  overflow: hidden;
+}
+
+.tw-scene section {
+  position: absolute;
+  inset: 0;
+  padding: 86px 104px;
+}
+
+.tw-mast,
+.tw-affidavit-copy span,
+.tw-before-after span,
+.tw-portrait span {
+  font-family: var(--font-mono);
+  letter-spacing: 0.18em;
+  color: var(--text-mute);
+  font-size: 18px;
+}
+
+.tw-front {
+  display: flex;
+  flex-direction: column;
+}
+
+.tw-mast {
+  padding-bottom: 18px;
+  border-bottom: 4px double var(--text);
+}
+
+.tw-front-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: center;
+  gap: 70px;
+  padding-bottom: 80px;
+}
+
+.tw-front blockquote {
+  margin: 0;
+  font-family: var(--font-display-en);
+  font-style: italic;
+  color: var(--accent);
+  font-size: 94px;
+  line-height: 1.02;
+  animation: tw-rise 800ms var(--ease-quart) both;
+}
+
+.tw-translation {
+  position: absolute;
+  left: 104px;
+  bottom: 200px;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 46px;
+}
+
+.tw-portrait {
+  border-left: 7px solid var(--accent);
+  padding-left: 26px;
+}
+
+.tw-silhouette {
+  height: 390px;
+  border: 1px solid var(--rule);
+  background:
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--text) 7%, transparent), color-mix(in srgb, var(--text) 7%, transparent) 1px, transparent 1px, transparent 7px),
+    var(--surface-2);
+  display: grid;
+  place-items: end center;
+}
+
+.tw-silhouette svg {
+  width: 84%;
+  height: 88%;
+}
+
+.tw-silhouette circle,
+.tw-silhouette path {
+  fill: var(--text);
+}
+
+.tw-portrait b {
+  display: block;
+  margin: 16px 0 8px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+}
+
+.tw-affidavit,
+.tw-inbox {
+  display: grid;
+  grid-template-columns: 430px minmax(0, 1fr);
+  align-items: center;
+  gap: 70px;
+}
+
+.tw-pricing {
+  display: grid;
+  grid-template-columns: 560px minmax(0, 820px);
+  align-items: center;
+  justify-content: center;
+  gap: 76px;
+}
+
+.tw-stamp {
+  width: 360px;
+  height: 360px;
+  display: grid;
+  place-items: center;
+  border: 12px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-display-en);
+  font-style: italic;
+  font-size: 72px;
+  transform: rotate(-9deg);
+  animation: tw-stamp 720ms var(--ease-overshoot) both;
+}
+
+.tw-affidavit-copy h2,
+.tw-trust-copy h2,
+.tw-pricing h2 {
+  margin: 20px 0 34px;
+  font-size: 88px;
+  line-height: 1.02;
+}
+
+.tw-confession-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.tw-confession-grid article {
+  min-height: 230px;
+  padding: 28px;
+  border: 1px solid var(--text);
+  background: color-mix(in srgb, var(--surface-2) 78%, transparent);
+}
+
+.tw-confession-grid b {
+  font-family: var(--font-mono);
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.tw-confession-grid p {
+  margin: 56px 0 0;
+  font-size: 42px;
+  line-height: 1.12;
+}
+
+.tw-before-after {
+  display: grid;
+  grid-template-columns: 1fr 130px 1fr;
+  align-items: center;
+  gap: 34px;
+}
+
+.tw-before-after article {
+  min-height: 520px;
+  padding: 44px;
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--surface-2) 80%, transparent);
+}
+
+.tw-before-after article.is-now {
+  border-color: var(--text);
+  box-shadow: inset 8px 0 0 var(--accent);
+}
+
+.tw-before-after h2 {
+  margin: 120px 0 24px;
+  font-size: 64px;
+  line-height: 1.05;
+}
+
+.tw-before-after p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 30px;
+  color: var(--text-mute);
+}
+
+.tw-rip {
+  height: 4px;
+  background: var(--accent);
+  position: relative;
+}
+
+.tw-rip::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -12px;
+  border-left: 24px solid var(--accent);
+  border-top: 14px solid transparent;
+  border-bottom: 14px solid transparent;
+}
+
+.tw-mail-stack {
+  display: grid;
+  gap: 14px;
+  border: 1px solid var(--text);
+  padding: 22px;
+  background: color-mix(in srgb, var(--surface-2) 78%, transparent);
+}
+
+.tw-mail-stack div {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: 18px;
+  padding: 18px;
+  border: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 22px;
+  animation: tw-rise 650ms var(--ease-quart) both;
+}
+
+.tw-mail-stack div.is-warning {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tw-trust-copy p,
+.tw-pricing p {
+  margin: 0;
+  max-width: 900px;
+  font-family: var(--font-body);
+  font-size: 36px;
+  line-height: 1.34;
+}
+
+.tw-meter {
+  width: 640px;
+  height: 18px;
+  margin-top: 44px;
+  background: var(--surface-3);
+}
+
+.tw-meter i {
+  display: block;
+  height: 100%;
+  width: 24%;
+  background: var(--accent);
+  animation: tw-meter 1400ms var(--ease-expo) both;
+}
+
+.tw-pricing table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+  background: color-mix(in srgb, var(--surface-2) 80%, transparent);
+}
+
+.tw-pricing th,
+.tw-pricing td {
+  border: 1px solid var(--text);
+  padding: 30px 26px;
+  text-align: left;
+  font-size: 30px;
+}
+
+.tw-pricing th {
+  width: 38%;
+  font-family: var(--font-mono);
+  color: var(--text-mute);
+  letter-spacing: 0.1em;
+  font-size: 18px;
+}
+
+@keyframes tw-rise {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes tw-stamp {
+  from { opacity: 0; transform: scale(1.45) rotate(-18deg); }
+  to { opacity: 1; transform: scale(1) rotate(-9deg); }
+}
+
+@keyframes tw-meter {
+  from { width: 82%; }
+  to { width: 24%; }
+}

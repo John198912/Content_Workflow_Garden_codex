@@ -1,0 +1,603 @@
+/* ─── Cost Bomb Chapter (07) — newsroom theme ─── */
+.cb-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+}
+
+/* ─── Layout helpers ─── */
+.cb-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 24px;
+}
+
+/* ─── Shared animations ─── */
+.cb-fade-in {
+  animation: cb-fade 600ms var(--ease-quart) both;
+}
+
+.cb-fade-in-delay {
+  animation: cb-fade 600ms var(--ease-quart) both;
+  animation-delay: 300ms;
+}
+
+.cb-fade-in-slow {
+  animation: cb-fade 900ms var(--ease-quart) both;
+  animation-delay: 500ms;
+}
+
+@keyframes cb-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.cb-rise-in {
+  animation: cb-rise 700ms var(--ease-expo) both;
+}
+
+.cb-rise-in-delay {
+  animation: cb-rise 700ms var(--ease-expo) both;
+  animation-delay: 200ms;
+}
+
+@keyframes cb-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cb-slide-left {
+  animation: cb-slide-l 700ms var(--ease-expo) both;
+}
+
+@keyframes cb-slide-l {
+  from { opacity: 0; transform: translateX(-60px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.cb-slide-right {
+  animation: cb-slide-r 700ms var(--ease-expo) both;
+  animation-delay: 200ms;
+}
+
+@keyframes cb-slide-r {
+  from { opacity: 0; transform: translateX(60px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.cb-accent-text {
+  color: var(--accent);
+}
+
+/* ─── Step 0: Warning banner ─── */
+.cb-step0 {
+  gap: 32px;
+}
+
+.cb-bill-icon {
+  animation: cb-bill-drop 600ms var(--ease-expo) both;
+}
+
+@keyframes cb-bill-drop {
+  from { opacity: 0; transform: translateY(-40px) scale(0.8); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.cb-bill-rect {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3px;
+  stroke-dasharray: 280;
+  stroke-dashoffset: 280;
+  animation: cb-draw-rect 800ms var(--ease-expo) forwards;
+  animation-delay: 200ms;
+}
+
+@keyframes cb-draw-rect {
+  to { stroke-dashoffset: 0; }
+}
+
+.cb-bill-line {
+  stroke: var(--text-mute);
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: cb-draw-line 500ms var(--ease-expo) forwards;
+  animation-delay: 600ms;
+}
+
+@keyframes cb-draw-line {
+  to { stroke-dashoffset: 0; }
+}
+
+.cb-bill-coin {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3px;
+}
+
+.cb-bill-coin-text {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  fill: var(--accent);
+}
+
+.cb-warning-banner {
+  background: var(--accent);
+  padding: 16px 64px;
+  animation: cb-banner-in 800ms var(--ease-expo) both;
+  animation-delay: 400ms;
+}
+
+@keyframes cb-banner-in {
+  from { opacity: 0; transform: scaleX(0.3); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+
+.cb-warning-label {
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--surface-2);
+  letter-spacing: var(--track-tight);
+}
+
+.cb-0-sub {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 400;
+  color: var(--text-mute);
+  margin: 0;
+}
+
+/* ─── Step 1: Microsoft notice ─── */
+.cb-microsoft-logo {
+  font-family: var(--font-display-en);
+  font-size: 56px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.cb-notice-card {
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  padding: 48px 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.cb-notice-header {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+}
+
+.cb-notice-body {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.cb-notice-rule {
+  width: 200px;
+  height: var(--rule-w);
+  background: var(--accent);
+  border: var(--rule-style);
+}
+
+.cb-notice-reason {
+  font-family: var(--font-body);
+  font-size: 28px;
+  color: var(--accent);
+  font-style: italic;
+}
+
+/* ─── Step 2: Uber data card ─── */
+.cb-uber-card {
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  padding: 56px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.cb-uber-header {
+  font-family: var(--font-display-en);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.cb-uber-stat {
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cb-uber-op {
+  font-family: var(--font-mono);
+  font-size: 36px;
+  color: var(--text-mute);
+}
+
+.cb-uber-burn {
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--accent);
+  animation: cb-burn-pulse 900ms var(--ease-expo) both;
+  animation-delay: 600ms;
+}
+
+@keyframes cb-burn-pulse {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.cb-uber-rule {
+  width: 300px;
+  height: var(--rule-w);
+  background: var(--rule);
+  border: var(--rule-style);
+  margin: 8px 0;
+}
+
+.cb-uber-per-person {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  color: var(--text-2);
+}
+
+.cb-uber-dollar {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cb-uber-range {
+  color: var(--text-mute);
+}
+
+.cb-uber-unit {
+  color: var(--text-mute);
+  font-size: 22px;
+}
+
+/* ─── Step 3: Data panels ─── */
+.cb-panels-row {
+  display: flex;
+  gap: 80px;
+}
+
+.cb-panel {
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  padding: 56px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  min-width: 380px;
+}
+
+.cb-panel-num {
+  font-family: var(--hero-num-font);
+  font-style: var(--hero-num-style);
+  font-weight: var(--hero-num-weight);
+  font-size: 120px;
+  color: var(--accent);
+  line-height: 1;
+  letter-spacing: var(--hero-num-track);
+}
+
+.cb-panel-title {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cb-panel-stat {
+  font-family: var(--font-body);
+  font-size: 26px;
+  color: var(--text-mute);
+}
+
+/* ─── Step 4: tokenmaxxing ─── */
+.cb-tokenmaxxing {
+  font-family: var(--font-display-en);
+  font-size: 96px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  animation: cb-tokenmaxx 900ms var(--ease-expo) both;
+}
+
+@keyframes cb-tokenmaxx {
+  from { opacity: 0; transform: scale(0.8); letter-spacing: 0.2em; }
+  to { opacity: 1; transform: scale(1); letter-spacing: -0.03em; }
+}
+
+.cb-ft-source {
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--text-mute);
+}
+
+.cb-ft-label {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text);
+}
+
+.cb-ft-dot {
+  color: var(--text-faint);
+}
+
+.cb-ft-desc {
+  font-style: italic;
+}
+
+/* ─── Step 5: Amazon KPI dashboard ─── */
+.cb-amazon-card {
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  padding: 48px 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.cb-amazon-header {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.cb-gauge-svg {
+  overflow: visible;
+}
+
+.cb-gauge-track {
+  fill: none;
+  stroke: var(--surface-3);
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.cb-gauge-fill {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: cb-gauge-fill 1200ms var(--ease-expo) forwards;
+  animation-delay: 400ms;
+}
+
+@keyframes cb-gauge-fill {
+  from { stroke-dashoffset: 200; }
+  to { stroke-dashoffset: 36; }
+}
+
+.cb-gauge-num {
+  font-family: var(--hero-num-font);
+  font-style: var(--hero-num-style);
+  font-weight: var(--hero-num-weight);
+  font-size: 42px;
+  fill: var(--accent);
+  letter-spacing: var(--hero-num-track);
+}
+
+.cb-gauge-label {
+  font-family: var(--font-body);
+  font-size: 14px;
+  fill: var(--text-mute);
+}
+
+.cb-leaderboard {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cb-leaderboard-title {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.cb-leaderboard-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 8px 16px;
+  background: var(--surface-3);
+  opacity: 0;
+  animation: cb-lb-row-in 500ms var(--ease-quart) forwards;
+}
+
+.cb-lb-row-1 { animation-delay: 800ms; }
+.cb-lb-row-2 { animation-delay: 1000ms; }
+.cb-lb-row-3 { animation-delay: 1200ms; }
+
+@keyframes cb-lb-row-in {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.cb-lb-rank {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-mute);
+  min-width: 28px;
+}
+
+.cb-lb-name {
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--text);
+  flex: 1;
+}
+
+.cb-lb-tokens {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--accent);
+}
+
+.cb-lb-arrow {
+  font-family: var(--font-mono);
+  font-size: 18px;
+}
+
+.cb-arrow-up {
+  color: var(--accent);
+  animation: cb-arrow-bounce 600ms var(--ease-quart) infinite alternate;
+}
+
+@keyframes cb-arrow-bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-4px); }
+}
+
+/* ─── Step 6: Anonymous quote card ─── */
+.cb-quote-card {
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  padding: 64px 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  max-width: 800px;
+}
+
+.cb-quote-mark {
+  overflow: visible;
+}
+
+.cb-quote-glyph {
+  font-family: var(--font-display-en);
+  font-size: 72px;
+  font-weight: 700;
+  fill: var(--accent);
+  animation: cb-quote-fade 800ms var(--ease-quart) both;
+  animation-delay: 400ms;
+}
+
+@keyframes cb-quote-fade {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cb-quote-text {
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.4;
+  text-align: center;
+  font-style: italic;
+}
+
+.cb-quote-rule {
+  width: 200px;
+  height: var(--rule-w);
+  background: var(--rule);
+  border: var(--rule-style);
+}
+
+.cb-quote-source {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+/* ─── Step 7: Jensen Huang quote ─── */
+.cb-jensen-card {
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  padding: 56px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 900px;
+}
+
+.cb-jensen-portrait {
+  font-family: var(--font-display-en);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.cb-jensen-title {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.cb-jensen-quote {
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.4;
+  text-align: center;
+  font-style: italic;
+  margin-top: 16px;
+}
+
+.cb-jensen-punch {
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: var(--track-tight);
+  animation: cb-punch-in 800ms var(--ease-expo) both;
+  animation-delay: 600ms;
+}
+
+@keyframes cb-punch-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}

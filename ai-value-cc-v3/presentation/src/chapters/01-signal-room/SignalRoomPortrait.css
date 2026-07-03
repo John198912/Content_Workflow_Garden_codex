@@ -1,0 +1,108 @@
+.stage-frame[data-format="portrait"] .pv-sr-stage {
+  width: 100%;
+  height: 100%;
+  color: var(--text);
+}
+.stage-frame[data-format="portrait"] .pv-sr-cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 64px;
+}
+.stage-frame[data-format="portrait"] .pv-sr-kicker {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+.stage-frame[data-format="portrait"] .pv-sr-hero {
+  font-family: var(--font-display-cn);
+  font-size: 120px;
+  line-height: 0.96;
+  font-weight: 700;
+}
+.stage-frame[data-format="portrait"] .pv-sr-hero em {
+  color: var(--accent);
+  font-family: var(--font-display-en);
+  font-style: italic;
+  font-weight: 400;
+}
+.stage-frame[data-format="portrait"] .pv-sr-meta {
+  margin-top: auto;
+  display: flex;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--text-mute);
+}
+.stage-frame[data-format="portrait"] .pv-sr-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+.stage-frame[data-format="portrait"] .pv-sr-feed-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--text-mute);
+}
+.stage-frame[data-format="portrait"] .pv-sr-feed-entry {
+  display: flex;
+  gap: 20px;
+  padding: 24px 0;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+}
+.stage-frame[data-format="portrait"] .pv-sr-feed-date {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--text-mute);
+  min-width: 100px;
+}
+.stage-frame[data-format="portrait"] .pv-sr-feed-headline {
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  line-height: 1.1;
+  margin: 8px 0;
+}
+.stage-frame[data-format="portrait"] .pv-sr-feed-detail {
+  font-family: var(--font-body);
+  font-size: 30px;
+  color: var(--text-2);
+}
+.stage-frame[data-format="portrait"] .pv-sr-feed-tag {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--accent);
+}
+.stage-frame[data-format="portrait"] .pv-sr-decode {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 48px;
+}
+.stage-frame[data-format="portrait"] .pv-sr-decode-cmd {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  color: var(--text-mute);
+}
+.stage-frame[data-format="portrait"] .pv-sr-decode-result {
+  font-family: var(--font-display-cn);
+  font-size: 88px;
+  line-height: 1.08;
+  font-weight: 700;
+}
+.stage-frame[data-format="portrait"] .pv-sr-decode-em {
+  color: var(--accent);
+  font-family: var(--font-display-en);
+  font-style: italic;
+  font-weight: 400;
+}
+.stage-frame[data-format="portrait"] .pv-sr-cue {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--text-mute);
+}

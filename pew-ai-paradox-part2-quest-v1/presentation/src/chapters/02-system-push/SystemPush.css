@@ -1,0 +1,591 @@
+/* ═══════════════════════════════════════════
+   SystemPush 章节样式 — newsroom-v2 优化版
+   前缀: .sp-
+   原则: 严格accent预算(1-2/步) / 去meta噪音 / 非对称布局
+   ═══════════════════════════════════════════ */
+
+.sp-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+}
+
+.sp-accent {
+  color: var(--accent);
+  font-style: normal;
+}
+
+/* ═══ Step 0: 搜索引擎 — 35/65 双栏 ═══ */
+.sp-search {
+  width: 100%;
+  max-width: 1600px;
+  display: flex;
+  gap: 64px;
+  align-items: center;
+}
+
+.sp-search-left {
+  flex: 0 0 35%;
+  animation: sp-slide-in-left 0.7s var(--ease-quart) both;
+}
+
+.sp-search-headline {
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+  margin: 0 0 28px;
+  letter-spacing: -0.01em;
+}
+
+.sp-search-note {
+  font-family: var(--font-body);
+  font-size: 22px;
+  line-height: 1.65;
+  color: var(--text-mute);
+  margin: 0;
+}
+
+.sp-search-right {
+  flex: 1;
+  animation: sp-slide-in-right 0.7s var(--ease-quart) 0.1s both;
+}
+
+/* 浏览器模拟 */
+.sp-browser {
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  animation: sp-rise-up 0.5s var(--ease-quart) 0.2s both;
+}
+
+.sp-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--surface-3);
+  border-bottom: 1px solid var(--rule);
+}
+
+.sp-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--rule);
+}
+
+.sp-browser-url {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-faint);
+  margin-left: 12px;
+}
+
+.sp-browser-body {
+  padding: 24px;
+}
+
+/* AI摘要 — accent 唯一出现点 */
+.sp-ai-summary {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  animation: sp-highlight-in 0.6s var(--ease-quart) 0.5s both;
+}
+
+.sp-ai-badge {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.sp-ai-text {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+.sp-result {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.sp-result-faded {
+  opacity: 0.3;
+}
+
+.sp-result-title {
+  font-family: var(--font-display-cn);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.sp-result-url {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-faint);
+  margin: 2px 0 6px;
+}
+
+.sp-result-desc {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text-mute);
+  line-height: 1.5;
+}
+
+.sp-search-caption {
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--text-mute);
+  margin-top: 24px;
+  text-align: right;
+  animation: sp-fade-in 0.5s var(--ease-quart) 0.9s both;
+}
+
+/* ═══ Step 1: Office + 绩效 ═══ */
+.sp-office {
+  width: 100%;
+  max-width: 1500px;
+  animation: sp-fade-in 0.5s var(--ease-quart) both;
+}
+
+.sp-office-toolbar {
+  display: flex;
+  gap: 0;
+  padding: 8px 16px;
+  background: var(--surface-3);
+  border: 1px solid var(--rule);
+  border-bottom: 2px solid var(--rule);
+  margin-bottom: 40px;
+}
+
+.sp-tb-item {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text-mute);
+  padding: 6px 16px;
+}
+
+/* Copilot — accent 出现点 1 */
+.sp-tb-copilot {
+  background: var(--accent);
+  color: var(--surface);
+  font-weight: 700;
+  padding: 6px 20px;
+  animation: sp-pulse-badge 2.5s var(--ease-soft) 0.5s both;
+}
+
+.sp-office-body {
+  display: flex;
+  gap: 72px;
+  align-items: flex-start;
+}
+
+.sp-kpi-card {
+  flex: 1;
+  max-width: 720px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  padding: 36px;
+  animation: sp-rise-up 0.6s var(--ease-quart) 0.2s both;
+}
+
+.sp-kpi-header {
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 28px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.sp-kpi-table {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sp-kpi-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.sp-kpi-label {
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--text-2);
+  min-width: 170px;
+}
+
+.sp-kpi-bar {
+  flex: 1;
+  height: 10px;
+  background: var(--surface-3);
+  position: relative;
+  overflow: hidden;
+}
+
+.sp-kpi-fill {
+  height: 100%;
+  background: var(--rule);
+  animation: sp-bar-grow 1s var(--ease-expo) 0.4s both;
+}
+
+/* 警告行 — accent 出现点 2 */
+.sp-kpi-row-alert {
+  animation: sp-alert-highlight 0.6s var(--ease-quart) 1s both;
+}
+
+.sp-kpi-row-alert .sp-kpi-label {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.sp-kpi-val {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  color: var(--text-mute);
+  min-width: 44px;
+  text-align: right;
+}
+
+.sp-kpi-val-alert {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.sp-kpi-fill-alert {
+  background: var(--accent);
+}
+
+.sp-office-note {
+  flex: 0 0 360px;
+  padding-top: 48px;
+  animation: sp-rise-up 0.6s var(--ease-quart) 0.6s both;
+}
+
+.sp-office-note-main {
+  font-family: var(--font-body);
+  font-size: 22px;
+  line-height: 1.7;
+  color: var(--text-mute);
+  margin: 0 0 20px;
+}
+
+.sp-office-note-punch {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text);
+  margin: 0;
+}
+
+/* ═══ Step 2: 福柯 / 德勒兹 ═══ */
+.sp-philo {
+  width: 100%;
+  max-width: 1500px;
+}
+
+.sp-philo-columns {
+  display: flex;
+  gap: 0;
+  align-items: stretch;
+}
+
+.sp-philo-col {
+  flex: 1;
+  padding: 40px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  animation: sp-rise-up 0.6s var(--ease-quart) both;
+}
+
+.sp-philo-col:first-child {
+  animation-delay: 0.1s;
+}
+
+.sp-philo-col-right {
+  animation-delay: 0.3s;
+}
+
+.sp-philo-transition {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  animation: sp-fade-in 0.4s var(--ease-quart) 0.5s both;
+}
+
+.sp-philo-arrow-line {
+  width: 1px;
+  height: 40px;
+  background: var(--rule);
+}
+
+.sp-philo-arrow-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-faint);
+  letter-spacing: 0.1em;
+  padding: 8px 0;
+}
+
+.sp-philo-name {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.sp-philo-name-cn {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sp-philo-name-en {
+  font-family: var(--font-display-en);
+  font-size: 18px;
+  font-style: italic;
+  color: var(--text-faint);
+}
+
+.sp-philo-name-sub {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text-mute);
+  margin-bottom: 20px;
+}
+
+.sp-philo-divider {
+  width: 40px;
+  height: 1px;
+  background: var(--rule);
+  margin-bottom: 24px;
+}
+
+.sp-philo-concept {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 20px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.sp-philo-desc {
+  font-family: var(--font-body);
+  font-size: 20px;
+  line-height: 1.7;
+  color: var(--text-mute);
+  margin: 0 0 28px;
+}
+
+/* accent 唯一出现点: insight 文字 */
+.sp-philo-insight {
+  font-family: var(--font-display-cn);
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--text-2);
+  line-height: 1.5;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+
+/* ═══ Step 3: 中国数据墙 ═══ */
+.sp-china {
+  width: 100%;
+  max-width: 1500px;
+}
+
+.sp-china-source {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-faint);
+  letter-spacing: 0.05em;
+  text-align: right;
+  margin-bottom: 16px;
+  animation: sp-fade-in 0.4s var(--ease-quart) both;
+}
+
+.sp-china-grid {
+  display: flex;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.sp-china-card {
+  flex: 1;
+  padding: 36px 28px;
+  background: var(--surface-2);
+  border-top: 3px solid var(--rule);
+  opacity: 0;
+  animation: sp-rise-up 0.6s var(--ease-quart) both;
+}
+
+/* 首卡 — accent 唯一出现点 */
+.sp-china-card-hero {
+  border-top-color: var(--accent);
+  animation-delay: 0.1s;
+}
+
+.sp-china-card:nth-child(2) { animation-delay: 0.25s; }
+
+.sp-china-card-future {
+  animation-delay: 0.4s;
+  border-top-style: dashed;
+}
+
+.sp-china-num {
+  font-family: var(--font-display-en);
+  font-size: 100px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text);
+  letter-spacing: -0.04em;
+  margin-bottom: 14px;
+}
+
+.sp-china-unit {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--text-mute);
+  margin-left: 4px;
+}
+
+.sp-china-label {
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.sp-china-sub {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text-faint);
+}
+
+.sp-china-policy {
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--text-mute);
+  padding: 16px 24px;
+  background: var(--surface-3);
+  border-left: 3px solid var(--rule);
+  animation: sp-rise-up 0.5s var(--ease-quart) 0.6s both;
+}
+
+/* ═══ Step 4: 金句 ═══ */
+.sp-quote {
+  width: 100%;
+  max-width: 1300px;
+  text-align: center;
+  animation: sp-fade-in 0.6s var(--ease-quart) both;
+}
+
+.sp-quote-rule {
+  width: 60px;
+  height: 2px;
+  background: var(--text);
+  margin: 0 auto;
+}
+
+.sp-quote-rule:first-child {
+  margin-bottom: 48px;
+  animation: sp-rule-grow 0.5s var(--ease-quart) 0.15s both;
+}
+
+.sp-quote-rule:last-child {
+  margin-top: 48px;
+  animation: sp-rule-grow 0.5s var(--ease-quart) 0.5s both;
+}
+
+.sp-quote-text {
+  font-family: var(--font-display-cn);
+  font-size: 68px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.01em;
+  animation: sp-rise-up 0.7s var(--ease-quart) 0.3s both;
+}
+
+/* accent 出现点: 划线 + "生存动作" */
+.sp-quote-strike {
+  text-decoration: line-through;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 4px;
+  color: var(--text-faint);
+  font-style: normal;
+}
+
+/* ═══ Keyframes ═══ */
+@keyframes sp-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sp-slide-in-left {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes sp-slide-in-right {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes sp-rise-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sp-highlight-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sp-alert-highlight {
+  from { background: transparent; }
+  to { background: var(--accent-soft); }
+}
+
+@keyframes sp-bar-grow {
+  from { width: 0; }
+}
+
+@keyframes sp-pulse-badge {
+  0% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  40% { box-shadow: 0 0 0 10px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@keyframes sp-rule-grow {
+  from { width: 0; opacity: 0; }
+  to { width: 60px; opacity: 1; }
+}

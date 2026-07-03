@@ -1,0 +1,559 @@
+/* ═══════════════════════════════════════════════════════════════
+ * SignalRoom.css — Chapter 1 · signal-room
+ * CSS prefix: .sr-   ·   theme: viz-studio
+ *
+ * 与 v2 coldopen 的视觉差异：
+ *   step 0 — 左右分屏：数据流终端 + 结论面板（非居中 hero 数字）
+ *   step 1 — 垂直时间线日志（非 2×2 卡片网格）
+ *   step 2 — decode 命令终端输出（非意图文字声明）
+ * ═══════════════════════════════════════════════════════════════ */
+
+.sr-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.sr-prompt {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+ * STEP 0 — Data stream terminal + conclusion panel
+ * ═══════════════════════════════════════════════════════════════ */
+.sr-stream-scene {
+  padding: 80px 104px;
+}
+
+.sr-stream-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 48px;
+  max-width: 1640px;
+  width: 100%;
+  height: 100%;
+  max-height: 920px;
+}
+
+/* Terminal */
+.sr-stream-term {
+  display: flex;
+  flex-direction: column;
+}
+
+.sr-stream-body {
+  padding: 24px 28px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 2.1;
+  color: var(--text-2);
+  flex: 1;
+  overflow: hidden;
+}
+
+.sr-stream-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.sr-stream-cmd {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.sr-stream-dim {
+  color: var(--text-mute);
+  font-size: 14px;
+}
+
+.sr-stream-sep {
+  color: var(--text-faint);
+  font-size: 13px;
+  margin: 12px 0;
+  letter-spacing: -0.02em;
+}
+
+.sr-stream-out {
+  color: var(--text-2);
+}
+
+/* Result comparison bars */
+.sr-stream-result {
+  margin: 16px 0 8px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sr-result-row {
+  display: grid;
+  grid-template-columns: 180px 1fr 60px;
+  align-items: center;
+  gap: 16px;
+}
+
+.sr-result-label {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-mute);
+  letter-spacing: 0.05em;
+}
+
+.sr-result-bar {
+  height: 6px;
+  border-radius: 3px;
+}
+
+.sr-bar-bg {
+  background: var(--text-faint);
+  width: 60%;
+}
+
+.sr-bar-fill {
+  background: var(--accent);
+  width: 62%;
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.sr-result-pct {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-mute);
+  text-align: right;
+}
+
+.sr-pct-win {
+  color: var(--accent);
+  text-shadow: var(--text-shadow);
+}
+
+.sr-stream-flag {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 16px;
+  margin-top: 4px;
+}
+
+.sr-flag-text {
+  letter-spacing: 0.02em;
+}
+
+/* Conclusion panel (right side) */
+.sr-conclusion-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 32px;
+  padding: 48px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-card, 16px);
+}
+
+.sr-conclusion-label {
+  font-size: 13px;
+  color: var(--text-mute);
+  letter-spacing: 0.15em;
+}
+
+.sr-conclusion-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sr-conclusion-line {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--text-mute);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.sr-line-strike {
+  text-decoration: line-through;
+  text-decoration-color: var(--text-faint);
+  text-decoration-thickness: 2px;
+}
+
+.sr-conclusion-final {
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 8px 0 0;
+  line-height: 1.2;
+}
+
+.sr-conclusion-em {
+  font-style: normal;
+  color: var(--accent);
+  text-shadow: var(--text-shadow);
+}
+
+.sr-conclusion-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+
+.sr-conclusion-meta .label-mono {
+  font-size: 13px;
+  color: var(--text-faint);
+}
+
+.sr-meta-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+ * STEP 1 — Vertical signal feed timeline
+ * ═══════════════════════════════════════════════════════════════ */
+.sr-feed-scene {
+  padding: 80px 104px;
+}
+
+.sr-feed-wrap {
+  max-width: 900px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.sr-feed-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.sr-feed-title {
+  font-size: 14px;
+  color: var(--text-mute);
+  letter-spacing: 0.15em;
+}
+
+/* Timeline */
+.sr-feed-timeline {
+  position: relative;
+  display: flex;
+}
+
+.sr-feed-axis {
+  position: absolute;
+  left: 7px;
+  top: 12px;
+  bottom: 12px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--rule) 0%, var(--rule) 90%, transparent 100%);
+}
+
+.sr-feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+}
+
+.sr-feed-entry {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.sr-feed-node {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--shell);
+  margin-top: 6px;
+  margin-left: 0;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 0 4px var(--shell);
+}
+
+.sr-node-alert {
+  border-color: var(--accent-2);
+  background: var(--accent-2);
+  box-shadow: 0 0 12px var(--accent-glow), 0 0 0 4px var(--shell);
+}
+
+.sr-feed-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 4px;
+}
+
+.sr-feed-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sr-feed-date {
+  font-size: 13px;
+  color: var(--text-faint);
+  letter-spacing: 0.05em;
+}
+
+.sr-feed-tag {
+  font-size: 11px;
+  color: var(--text-mute);
+  padding: 2px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  letter-spacing: 0.1em;
+}
+
+.sr-tag-alert {
+  color: var(--accent-2);
+  border-color: var(--accent-2);
+}
+
+.sr-feed-headline {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.sr-feed-detail {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--text-mute);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Footer */
+.sr-feed-footer {
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: center;
+}
+
+.sr-footer-text {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-faint);
+  letter-spacing: 0.1em;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+ * STEP 2 — Decode command output
+ * ═══════════════════════════════════════════════════════════════ */
+.sr-decode-scene {
+  padding: 80px 104px;
+}
+
+.sr-decode-win {
+  max-width: 760px;
+  width: 100%;
+}
+
+.sr-decode-body {
+  padding: 32px 36px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 2.1;
+  color: var(--text-2);
+}
+
+.sr-decode-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.sr-decode-cmd {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.sr-decode-dim {
+  color: var(--text-mute);
+  font-size: 14px;
+}
+
+.sr-decode-sep {
+  color: var(--text-faint);
+  font-size: 13px;
+  margin: 16px 0;
+  letter-spacing: -0.02em;
+}
+
+.sr-decode-output {
+  padding: 24px 0 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.sr-decode-result {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--text-2);
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.sr-decode-emphasis {
+  font-size: 44px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.sr-decode-tail {
+  margin-top: 12px;
+  color: var(--text-mute);
+}
+
+.sr-cursor {
+  display: inline-block;
+  width: 10px;
+  height: 18px;
+  background: var(--accent);
+  margin-left: 4px;
+  animation: sr-cursor-blink 1.1s steps(2) infinite;
+}
+
+@keyframes sr-cursor-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* ═══ Dynamic effects ═══ */
+/* Terminal entrance */
+.sr-stream-term.in, .sr-decode-win.in, .sr-intent-win.in {
+  animation: sr-win-in var(--dur-cinematic, 1100ms) var(--ease-quart, cubic-bezier(0.16,1,0.3,1)) both;
+}
+@keyframes sr-win-in {
+  from { opacity: 0; transform: translateY(30px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Terminal line cascade */
+.sr-stream-body .sr-stream-line,
+.sr-stream-body .sr-stream-sep,
+.sr-stream-body .sr-stream-result,
+.sr-decode-body .sr-decode-line,
+.sr-decode-body .sr-decode-sep,
+.sr-decode-body .sr-decode-output {
+  animation: sr-line-in var(--dur-base, 460ms) var(--ease-quart, cubic-bezier(0.16,1,0.3,1)) both;
+}
+.sr-stream-body > *:nth-child(1) { animation-delay: 0.1s; }
+.sr-stream-body > *:nth-child(2) { animation-delay: 0.3s; }
+.sr-stream-body > *:nth-child(3) { animation-delay: 0.5s; }
+.sr-stream-body > *:nth-child(4) { animation-delay: 0.7s; }
+.sr-stream-body > *:nth-child(5) { animation-delay: 0.9s; }
+.sr-stream-body > *:nth-child(6) { animation-delay: 1.1s; }
+.sr-stream-body > *:nth-child(7) { animation-delay: 1.3s; }
+.sr-decode-body > *:nth-child(1) { animation-delay: 0.1s; }
+.sr-decode-body > *:nth-child(2) { animation-delay: 0.3s; }
+.sr-decode-body > *:nth-child(3) { animation-delay: 0.4s; }
+.sr-decode-body > *:nth-child(4) { animation-delay: 0.5s; }
+.sr-decode-body > *:nth-child(5) { animation-delay: 0.6s; }
+.sr-decode-body > *:nth-child(6) { animation-delay: 0.7s; }
+.sr-decode-body > *:nth-child(7) { animation-delay: 0.9s; }
+.sr-decode-body > *:nth-child(8) { animation-delay: 1.1s; }
+.sr-decode-body > *:nth-child(9) { animation-delay: 1.3s; }
+@keyframes sr-line-in {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Conclusion panel entrance */
+.sr-conclusion-panel {
+  animation: sr-panel-in var(--dur-slow, 720ms) var(--ease-expo, cubic-bezier(0.22,1,0.36,1)) 0.4s both;
+}
+@keyframes sr-panel-in {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Conclusion text cascade */
+.sr-conclusion-line, .sr-conclusion-final, .sr-conclusion-label, .sr-conclusion-meta {
+  animation: sr-text-in var(--dur-base, 460ms) var(--ease-quart, cubic-bezier(0.16,1,0.3,1)) both;
+}
+.sr-conclusion-label { animation-delay: 0.6s; }
+.sr-conclusion-line:nth-of-type(1) { animation-delay: 0.8s; }
+.sr-conclusion-line:nth-of-type(2) { animation-delay: 1.0s; }
+.sr-conclusion-final { animation-delay: 1.3s; }
+.sr-conclusion-meta { animation-delay: 1.6s; }
+@keyframes sr-text-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Result bar grow */
+.sr-bar-fill {
+  animation: sr-bar-grow var(--dur-slow, 720ms) var(--ease-quart, cubic-bezier(0.16,1,0.3,1)) 1.2s both;
+}
+@keyframes sr-bar-grow {
+  from { width: 0; }
+}
+
+/* Signal feed entrance */
+.sr-feed-entry {
+  animation: sr-feed-in var(--dur-base, 460ms) var(--ease-quart, cubic-bezier(0.16,1,0.3,1)) both;
+}
+.sr-feed-entry:nth-child(1) { animation-delay: 0.1s; }
+.sr-feed-entry:nth-child(2) { animation-delay: 0.35s; }
+.sr-feed-entry:nth-child(3) { animation-delay: 0.6s; }
+.sr-feed-entry:nth-child(4) { animation-delay: 0.85s; }
+@keyframes sr-feed-in {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Feed header slide */
+.sr-feed-header, .sr-feed-footer {
+  animation: sr-feed-in var(--dur-base, 460ms) var(--ease-quart, cubic-bezier(0.16,1,0.3,1)) both;
+}
+.sr-feed-footer { animation-delay: 1.2s; }
+
+/* Glow card pulse */
+.sr-stream-result.glow-card.in,
+.sr-converge.glow-card.in,
+.sr-decode-output .glow-card.in {
+  animation: sr-glow-pulse var(--glow-dur, 4000ms) var(--ease-soft, ease) infinite alternate;
+}
+@keyframes sr-glow-pulse {
+  0% { box-shadow: 0 0 var(--glow-blur, 20px) var(--accent-glow, transparent); }
+  100% { box-shadow: 0 0 calc(var(--glow-blur, 20px) * 1.6) var(--accent-glow, transparent); }
+}
+
+/* Decode output fade */
+.sr-decode-output {
+  animation: sr-output-glow var(--dur-slow, 720ms) var(--ease-soft, ease) 1.0s both;
+}
+@keyframes sr-output-glow {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}

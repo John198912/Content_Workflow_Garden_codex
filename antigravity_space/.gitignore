@@ -1,0 +1,16 @@
+# Antigravity Space .gitignore
+node_modules/
+dist/
+.DS_Store
+.vite/
+*.local
+
+# Secrets — never commit
+.secrets/
+
+# Build artifacts in project directories
+projects-v3/*/presentation/node_modules/
+projects-v3/*/presentation/dist/
+projects-v3/*/presentation/.vite/
+projects-v3/*/presentation/public/audio/
+projects-v3/*/presentation/rendered/

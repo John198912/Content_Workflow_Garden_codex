@@ -1,0 +1,250 @@
+/* ═══════════════════════════════════════════
+   Conclusion 章节样式 — newsroom-v2
+   前缀: .cl-
+   ═══════════════════════════════════════════ */
+
+.cl-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+}
+
+.cl-accent {
+  color: var(--accent);
+  font-style: normal;
+}
+
+/* ═══ Step 0: 知道了，然后呢？ ═══ */
+.cl-then {
+  text-align: center;
+  animation: cl-fade-in 0.8s var(--ease-quart) both;
+}
+
+/* 独有: mono 章节标签，字间距由宽收拢 */
+.cl-chapter-label {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-faint);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+  animation: cl-letter-spread 1s var(--ease-quart) 0.1s both;
+}
+
+.cl-then-text {
+  font-family: var(--font-display-cn);
+  font-size: 80px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.01em;
+  animation: cl-rise-up 0.8s var(--ease-quart) 0.35s both;
+}
+
+/* ═══ Step 1: 回顾总结 ═══ */
+.cl-recap {
+  width: 100%;
+  max-width: 1300px;
+  text-align: center;
+  animation: cl-fade-in 0.6s var(--ease-quart) both;
+}
+
+.cl-recap-rule {
+  width: 60px;
+  height: 2px;
+  background: var(--text);
+  margin: 0 auto;
+}
+
+.cl-recap-rule:first-child {
+  margin-bottom: 40px;
+  animation: cl-rule-grow 0.5s var(--ease-quart) 0.15s both;
+}
+
+.cl-recap-rule:last-child {
+  margin-top: 40px;
+  animation: cl-rule-grow 0.5s var(--ease-quart) 0.95s both;
+}
+
+.cl-recap-list {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: baseline;
+  margin-bottom: 28px;
+  animation: cl-fade-in 0.4s var(--ease-quart) 0.2s both;
+}
+
+.cl-recap-item {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+/* 独有: 数字大字号 + 缩放入场；仅首个用 accent，其余 text */
+.cl-recap-num {
+  display: inline-block;
+  font-family: var(--font-display-en);
+  font-size: 100px;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  transform-origin: bottom center;
+  animation: cl-num-scale 0.7s var(--ease-overshoot) both;
+}
+
+.cl-recap-num-accent {
+  color: var(--accent);
+}
+
+.cl-recap-list .cl-recap-item:nth-child(1) .cl-recap-num { animation-delay: 0.3s; }
+.cl-recap-list .cl-recap-item:nth-child(3) .cl-recap-num { animation-delay: 0.42s; }
+.cl-recap-list .cl-recap-item:nth-child(5) .cl-recap-num { animation-delay: 0.54s; }
+.cl-recap-list .cl-recap-item:nth-child(7) .cl-recap-num { animation-delay: 0.66s; }
+
+.cl-recap-label {
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.cl-recap-dot {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  color: var(--text-faint);
+}
+
+.cl-recap-text {
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-2);
+  margin: 0;
+  animation: cl-rise-up 0.5s var(--ease-quart) 0.8s both;
+}
+
+/* ═══ Step 2: 精分金句（去 rule，文字 clip-path 裂开）═══ */
+.cl-schizo {
+  width: 100%;
+  max-width: 1300px;
+  text-align: center;
+  animation: cl-fade-in 0.6s var(--ease-quart) both;
+}
+
+.cl-schizo-text {
+  font-family: var(--font-display-cn);
+  font-size: 80px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.01em;
+  /* 先升入，再裂开 */
+  animation:
+    cl-rise-up 0.7s var(--ease-quart) 0.3s both,
+    cl-clip-split 0.8s var(--ease-quart) 1.1s both;
+}
+
+/* ═══ Step 3: 下期预告 ═══ */
+.cl-next {
+  width: 100%;
+  max-width: 1100px;
+  animation: cl-fade-in 0.6s var(--ease-quart) both;
+}
+
+.cl-next-label {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  animation: cl-fade-in 0.4s var(--ease-quart) 0.1s both;
+}
+
+.cl-next-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cl-next-item {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 20px 24px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  opacity: 0;
+  animation: cl-row-in 0.5s var(--ease-quart) both;
+}
+
+.cl-next-item:nth-child(1) { animation-delay: 0.2s; }
+.cl-next-item:nth-child(2) { animation-delay: 0.35s; }
+.cl-next-item:nth-child(3) { animation-delay: 0.5s; }
+
+.cl-next-item-num {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--text-faint);
+  letter-spacing: 0.1em;
+  min-width: 36px;
+}
+
+.cl-next-item-text {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* ═══ Keyframes（通用）═══ */
+@keyframes cl-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cl-rise-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cl-rule-grow {
+  from { width: 0; opacity: 0; }
+  to { width: 60px; opacity: 1; }
+}
+
+@keyframes cl-row-in {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ═══ 独有 Keyframes ═══ */
+
+/* step0: 字间距由宽收拢 */
+@keyframes cl-letter-spread {
+  from { letter-spacing: 0.6em; opacity: 0; }
+  to   { letter-spacing: 0.2em; opacity: 1; }
+}
+
+/* step1: 数字缩放入场（带回弹）*/
+@keyframes cl-num-scale {
+  0%   { transform: scale(1.8); opacity: 0; }
+  60%  { transform: scale(0.92); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* step2: 文字裂开 — clip-path 撕出斜向裂缝 */
+@keyframes cl-clip-split {
+  0%   { clip-path: polygon(0% 0%, 100% 0%, 100% 50%, 0% 50%, 0% 50%, 100% 50%, 100% 100%, 0% 100%); }
+  100% { clip-path: polygon(0% 0%, 100% 0%, 100% 50%, 0% 46%, 0% 54%, 100% 56%, 100% 100%, 0% 100%); }
+}

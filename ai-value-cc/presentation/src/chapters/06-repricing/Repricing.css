@@ -1,0 +1,624 @@
+/* ═══════════════════════════════════════════════════════════
+ * Chapter 6 · repricing
+ * CSS prefix: .re-
+ * Theme: newsroom — broadsheet cream, ink serif, banner red
+ *   step 0 → editorial columns drop in + thesis arrows rise
+ *   step 1 → book → arrow draw → ask bubble (horizontal collapse)
+ *   step 2 → judgment tags pop as a cloud + pull-quote punch
+ *   step 3 → SVG lever self-draws + compare slides + repricing rise
+ * ═══════════════════════════════════════════════════════════ */
+
+.re-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  color: var(--text);
+}
+
+/* shared keyframes */
+@keyframes re-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes re-grow-line {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.re-anim-fade  { animation: re-fade 650ms ease-out both; }
+.re-anim-grow  { animation: re-grow-line 700ms 200ms ease-out both; transform-origin: left; }
+.re-anim-fade-d { animation: re-fade 650ms 500ms ease-out both; }
+
+
+/* ──────────────────────────────────────────────────────────
+ * STEP 0 — four signals recap + core thesis
+ * ────────────────────────────────────────────────────────── */
+.re-recap-scene {
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+  justify-content: flex-start;
+  gap: 0;
+}
+
+.re-recap-head {
+  margin-bottom: 20px;
+}
+
+.re-recap-rule {
+  margin-bottom: 56px;
+}
+
+.re-recap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-bottom: 64px;
+}
+
+.re-sig {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 36px;
+  border-right: var(--rule-w) var(--rule-style) var(--rule);
+}
+.re-sig:last-child { border-right: none; }
+
+.re-sig-no {
+  font-size: 96px;
+  line-height: 0.82;
+  color: var(--accent);
+}
+
+.re-sig-src {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.re-sig-line {
+  font-family: var(--font-display-cn);
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--text-2);
+  margin: 0;
+}
+.re-sig-line.re-sig-accent {
+  font-weight: 700;
+  color: var(--text);
+}
+.re-sig-dim {
+  font-size: 18px;
+  color: var(--text-faint);
+}
+
+/* thesis */
+.re-thesis {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+}
+
+.re-thesis-arrows {
+  display: flex;
+  align-items: flex-end;
+  gap: 120px;
+}
+
+.re-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.re-arrow-label {
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  color: var(--text-mute);
+}
+
+.re-arrow-sym {
+  font-size: 140px;
+  line-height: 0.8;
+}
+
+.re-arrow-tag {
+  font-size: 12px;
+}
+
+.re-arrow-down .re-arrow-sym,
+.re-arrow-down .re-arrow-tag { color: var(--text-faint); }
+
+.re-arrow-up .re-arrow-sym,
+.re-arrow-up .re-arrow-tag { color: var(--accent); }
+.re-arrow-up .re-arrow-label { color: var(--text); }
+
+.re-thesis-line {
+  font-family: var(--font-display-cn);
+  font-size: 92px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+  margin: 0;
+  text-align: center;
+}
+.re-thesis-em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+/* step 0 animations — columns drop, thesis rises */
+@keyframes re-sig-in {
+  from { opacity: 0; transform: translateY(44px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes re-thesis-in {
+  from { opacity: 0; transform: translateY(36px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes re-arrow-pulse {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-14px); }
+  100% { transform: translateY(0); }
+}
+.re-anim-sig1 { animation: re-sig-in 650ms 350ms ease-out both; }
+.re-anim-sig2 { animation: re-sig-in 650ms 600ms ease-out both; }
+.re-anim-sig3 { animation: re-sig-in 650ms 850ms ease-out both; }
+.re-anim-sig4 { animation: re-sig-in 650ms 1100ms ease-out both; }
+.re-anim-thesis { animation: re-thesis-in 800ms 1500ms cubic-bezier(.22,1,.36,1) both; }
+.re-arrow-up .re-arrow-sym { animation: re-arrow-pulse 1400ms 2400ms ease-in-out 2; }
+
+
+/* ──────────────────────────────────────────────────────────
+ * STEP 1 — tokenizable knowledge: 200页书 坍缩成 问AI一句话
+ * ────────────────────────────────────────────────────────── */
+.re-token-scene {
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+  justify-content: flex-start;
+  gap: 0;
+}
+
+.re-token-head {
+  margin-bottom: 72px;
+}
+
+.re-collapse {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+  margin-bottom: 72px;
+}
+
+/* 200-page book */
+.re-book {
+  position: relative;
+  width: 230px;
+  height: 300px;
+  background: var(--surface-2);
+  border: var(--rule-w) var(--rule-style) var(--rule);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.re-book-spine {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  bottom: -1px;
+  width: 26px;
+  background: var(--text);
+}
+.re-book-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding-left: 26px;
+}
+.re-book-pages {
+  font-size: 120px;
+  line-height: 0.85;
+  color: var(--text);
+}
+.re-book-pages-unit {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  color: var(--text-mute);
+}
+.re-book-title {
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-top: 8px;
+}
+.re-book-note {
+  position: absolute;
+  bottom: -34px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* collapse arrow */
+.re-collapse-mid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.re-collapse-text {
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--text);
+}
+.re-collapse-svg {
+  width: 200px;
+  height: 24px;
+}
+.re-collapse-line {
+  stroke: var(--text);
+  stroke-width: 2;
+}
+.re-collapse-head {
+  stroke: var(--text);
+  stroke-width: 2;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.re-collapse-sub {
+  font-size: 12px;
+  color: var(--text-mute);
+}
+
+/* ask AI bubble */
+.re-ask {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.re-ask-bubble {
+  position: relative;
+  background: var(--surface-3);
+  border: var(--rule-w) var(--rule-style) var(--rule);
+  padding: 26px 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.re-ask-prompt {
+  font-size: 12px;
+  color: var(--accent);
+}
+.re-ask-line {
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+/* example tags */
+.re-token-tags {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 64px;
+}
+.re-tag {
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  color: var(--text-2);
+  padding: 12px 26px;
+  border: var(--rule-w) var(--rule-style) var(--rule);
+  background: var(--surface-2);
+}
+
+/* free-fall annotation */
+.re-fall {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 20px;
+}
+.re-fall-label {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  color: var(--text-mute);
+}
+.re-fall-verb {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text);
+}
+.re-fall-num {
+  font-size: 88px;
+  color: var(--accent);
+}
+
+/* step 1 animations — book scale-in, arrow draw, bubble rise, fall drop */
+@keyframes re-book-in {
+  0%   { opacity: 0; transform: scale(0.7); }
+  60%  { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes re-arrow-draw {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes re-ask-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.85); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes re-tags-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes re-fall-drop {
+  0%   { opacity: 0; transform: translateY(-120px); }
+  70%  { opacity: 1; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.re-anim-book  { animation: re-book-in 800ms cubic-bezier(.22,1,.36,1) both; }
+.re-anim-arrow { animation: re-arrow-draw 700ms 700ms ease-out both; }
+.re-anim-ask   { animation: re-ask-in 700ms 1100ms cubic-bezier(.22,1,.36,1) both; }
+.re-anim-tags  { animation: re-tags-in 650ms 1500ms ease-out both; }
+.re-anim-fall  { animation: re-fall-drop 1100ms 1900ms cubic-bezier(.22,1,.36,1) both; }
+
+
+/* ──────────────────────────────────────────────────────────
+ * STEP 2 — non-tokenizable judgment: cloud + pull-quote
+ * ────────────────────────────────────────────────────────── */
+.re-judge-scene {
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+  justify-content: space-between;
+}
+
+.re-judge-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.re-judge-sub {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  color: var(--text-mute);
+}
+
+.re-cloud {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 22px 30px;
+  padding: 40px 0;
+}
+
+.re-cloud-tag {
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 400;
+  color: var(--text-2);
+  padding: 10px 28px;
+  border: var(--rule-w) var(--rule-style) var(--rule);
+  background: var(--surface-2);
+}
+.re-cloud-tag.re-ct-lg {
+  font-size: 54px;
+  font-weight: 700;
+  color: var(--text);
+  border-color: var(--text);
+}
+
+.re-judge-punch {
+  font-size: 60px;
+  line-height: 1.3;
+  max-width: 1100px;
+  align-self: center;
+}
+.re-judge-punch p { margin: 0; }
+.re-judge-em { color: var(--accent); }
+
+/* step 2 animations — cloud tags pop, punch rises */
+@keyframes re-tag-pop {
+  0%   { opacity: 0; transform: scale(0.4); }
+  60%  { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes re-punch-in {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.re-anim-c1 { animation: re-tag-pop 650ms 300ms cubic-bezier(.22,1,.36,1) both; }
+.re-anim-c2 { animation: re-tag-pop 650ms 500ms cubic-bezier(.22,1,.36,1) both; }
+.re-anim-c3 { animation: re-tag-pop 650ms 700ms cubic-bezier(.22,1,.36,1) both; }
+.re-anim-c4 { animation: re-tag-pop 650ms 900ms cubic-bezier(.22,1,.36,1) both; }
+.re-anim-c5 { animation: re-tag-pop 650ms 1100ms cubic-bezier(.22,1,.36,1) both; }
+.re-anim-c6 { animation: re-tag-pop 650ms 1300ms cubic-bezier(.22,1,.36,1) both; }
+.re-anim-punch { animation: re-punch-in 800ms 1700ms cubic-bezier(.22,1,.36,1) both; }
+
+
+/* ──────────────────────────────────────────────────────────
+ * STEP 3 — leverage + repricing
+ * ────────────────────────────────────────────────────────── */
+.re-lever-scene {
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+  justify-content: space-between;
+}
+
+.re-lever-head {
+  margin-bottom: 8px;
+}
+
+.re-lever-body {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  flex: 1;
+}
+
+.re-lever-svg {
+  width: 900px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+/* lever drawing */
+.re-lever-ground {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+.re-lever-fulcrum {
+  fill: var(--text);
+}
+.re-lever-beam {
+  stroke: var(--text);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.re-lever-force {
+  stroke: var(--accent);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.re-lever-force-head {
+  stroke: var(--accent);
+  stroke-width: 5;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.re-lever-out {
+  stroke: var(--text-2);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.re-lever-out-head {
+  stroke: var(--text-2);
+  stroke-width: 5;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.re-lever-text {
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  fill: var(--text);
+  font-weight: 700;
+}
+.re-lever-fulcrum-text {
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  fill: var(--accent);
+  font-weight: 700;
+}
+
+/* self-draw via stroke-dashoffset — `from` = declared dashoffset per class */
+@keyframes re-draw {
+  to { stroke-dashoffset: 0; }
+}
+.re-lever-draw-beam {
+  stroke-dasharray: 620;
+  stroke-dashoffset: 620;
+  animation: re-draw 900ms 300ms ease-out forwards;
+}
+.re-lever-draw-force {
+  stroke-dasharray: 170;
+  stroke-dashoffset: 170;
+  animation: re-draw 700ms 900ms ease-out forwards;
+}
+.re-lever-draw-out {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: re-draw 650ms 1300ms ease-out forwards;
+}
+
+/* compare */
+.re-lever-compare {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex: 1;
+}
+.re-cmp {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 18px 0;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+}
+.re-cmp-role {
+  font-size: 13px;
+  min-width: 56px;
+}
+.re-cmp-act {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  color: var(--text-2);
+}
+.re-cmp-arrow {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  color: var(--text-faint);
+}
+.re-cmp-out {
+  font-size: 64px;
+  color: var(--text);
+}
+.re-cmp-expert .re-cmp-out { color: var(--accent); }
+.re-cmp-novice .re-cmp-out { color: var(--text-faint); }
+.re-cmp-note {
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  color: var(--text-mute);
+  margin: 12px 0 0;
+}
+
+/* repricing punchline */
+.re-reprice {
+  text-align: center;
+}
+.re-reprice-line {
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+.re-reprice-up { color: var(--accent); }
+.re-reprice-down { color: var(--text-faint); }
+.re-reprice-tail {
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 400;
+  color: var(--text-mute);
+  margin: 14px 0 0;
+}
+
+/* step 3 animations — svg fade, compare slide, reprice rise */
+@keyframes re-lever-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes re-compare-in {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes re-reprice-in {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.re-anim-lever { animation: re-lever-fade 600ms ease-out both; }
+.re-anim-compare { animation: re-compare-in 800ms 1100ms cubic-bezier(.22,1,.36,1) both; }
+.re-anim-reprice { animation: re-reprice-in 800ms 1900ms cubic-bezier(.22,1,.36,1) both; }

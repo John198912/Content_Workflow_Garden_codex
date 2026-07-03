@@ -1,0 +1,29 @@
+{
+  "id": "bauhaus-bold-v2",
+  "name": "Bauhaus Bold v2",
+  "nameZh": "包豪斯·动态",
+  "description": "V2 upgrade of Bauhaus Bold with Vizplainer-inspired dynamic effects. Geometric shapes snap into place, borders trace themselves, color blocks fill with precision. Same modernist manifesto DNA, now with mechanical motion.",
+  "descriptionZh": "Bauhaus Bold 动态升级版。参考 Vizplainer 动效哲学：几何归位、边框描边、色块精准填充。保留包豪斯宣言 DNA，赋予机械精密的动态生命。",
+  "mood": [
+    "light",
+    "modernist",
+    "bauhaus",
+    "geometric",
+    "bold",
+    "manifesto",
+    "dynamic"
+  ],
+  "bestFor": [
+    "产品发布",
+    "观点宣言",
+    "设计演讲",
+    "品牌主张",
+    "动态数据展示"
+  ],
+  "preview": {
+    "shell": "#f0eee8",
+    "surface": "#fafaf7",
+    "text": "#0a0a0a",
+    "accent": "#1a4cdb"
+  }
+}

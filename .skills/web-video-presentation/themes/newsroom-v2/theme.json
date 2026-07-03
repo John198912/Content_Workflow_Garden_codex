@@ -1,0 +1,30 @@
+{
+  "id": "newsroom-v2",
+  "name": "Newsroom v2",
+  "nameZh": "报社·动态",
+  "description": "V2 upgrade of Newsroom with Vizplainer-inspired dynamic effects. Living broadsheet — ink spreads, data ticks, columns reveal in sequence. Same NYT cream + ink-black serif + banner red DNA, now alive with motion.",
+  "descriptionZh": "Newsroom 动态升级版。参考 Vizplainer 动效哲学：墨水扩散、数据跳动、分栏逐项揭示。保留 NYT 奶油底 + 墨黑衬线 + 旗红 DNA，让报纸活起来。",
+  "mood": [
+    "light",
+    "newspaper",
+    "editorial",
+    "serif",
+    "documentary",
+    "warm",
+    "dynamic"
+  ],
+  "bestFor": [
+    "纪录片 / 报道",
+    "深度评测",
+    "时事评论",
+    "AI 产品分析",
+    "热点解读",
+    "数据驱动调查"
+  ],
+  "preview": {
+    "shell": "#ebe5d6",
+    "surface": "#f4ede0",
+    "text": "#1a1a1a",
+    "accent": "#c9302c"
+  }
+}

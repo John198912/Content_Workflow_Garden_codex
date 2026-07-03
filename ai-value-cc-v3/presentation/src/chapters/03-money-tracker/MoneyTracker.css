@@ -1,0 +1,48 @@
+.mt-stage { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 80px 104px; overflow: hidden; }
+.mt-head { font-size: 14px; color: var(--text-mute); letter-spacing: 0.15em; }
+.mt-dash { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 1200px; width: 100%; }
+.mt-dash-card { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 36px 24px; background: var(--surface-2); border: 1px solid var(--rule); border-radius: var(--r-card, 16px); }
+.mt-dash-label { font-family: var(--font-mono); font-size: 14px; color: var(--text-mute); }
+.mt-dash-num { font-size: 36px; color: var(--text); }
+.mt-num-loss { color: var(--accent-2); }
+.mt-dash-sub { font-family: var(--font-mono); font-size: 12px; color: var(--text-faint); }
+.mt-versus { display: flex; align-items: stretch; gap: 0; max-width: 1000px; }
+.mt-versus-col { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 40px; background: var(--surface-2); border: 1px solid var(--rule); border-radius: var(--r-card, 16px); }
+.mt-versus-name { font-family: var(--font-display-en); font-size: 32px; font-weight: 600; color: var(--text); }
+.mt-versus-tag { font-family: var(--font-mono); font-size: 14px; color: var(--text-mute); padding: 4px 12px; border: 1px solid var(--rule); border-radius: 4px; align-self: flex-start; }
+.mt-tag-win { color: var(--accent); border-color: var(--accent); }
+.mt-versus-data { display: flex; justify-content: space-between; align-items: center; }
+.mt-versus-label { font-family: var(--font-mono); font-size: 14px; color: var(--text-mute); }
+.mt-versus-num { font-size: 24px; color: var(--text-mute); }
+.mt-num-win { color: var(--accent); text-shadow: var(--text-shadow); }
+.mt-versus-div { width: 1px; background: var(--rule); margin: 0 -1px; z-index: 1; }
+.mt-trend { display: flex; flex-direction: column; gap: 24px; max-width: 700px; }
+.mt-trend-svg { width: 100%; height: 280px; }
+.mt-trend-axis { stroke: var(--rule); stroke-width: 1; }
+.mt-trend-line { fill: none; stroke: var(--accent); stroke-width: 3; }
+.mt-trend-label { fill: var(--text-mute); font-family: var(--font-mono); font-size: 12px; }
+.mt-trend-ipo { fill: var(--accent-2); }
+.mt-trend-ipo-label { fill: var(--accent-2); font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
+.mt-trend-note { display: flex; flex-direction: column; gap: 8px; }
+.mt-trend-bullet { font-family: var(--font-mono); font-size: 15px; color: var(--text-2); }
+.mt-bullet-warn { color: var(--accent-2); }
+
+/* ═══ Dynamic effects ═══ */
+.mt-stage > * { animation: mt-fade-in var(--dur-base,460ms) var(--ease-quart,cubic-bezier(0.16,1,0.3,1)) both; }
+.mt-stage > *:nth-child(2) { animation-delay: 0.15s; }
+.mt-stage > *:nth-child(3) { animation-delay: 0.3s; }
+@keyframes mt-fade-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.mt-dash-card { animation: mt-card-in var(--dur-slow,720ms) var(--ease-expo,cubic-bezier(0.22,1,0.36,1)) both; }
+.mt-dash-card:nth-child(1) { animation-delay: 0.1s; }
+.mt-dash-card:nth-child(2) { animation-delay: 0.25s; }
+.mt-dash-card:nth-child(3) { animation-delay: 0.4s; }
+.mt-dash-card:nth-child(4) { animation-delay: 0.55s; }
+@keyframes mt-card-in { from { opacity: 0; transform: translateY(24px) scale(0.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.mt-versus-col { animation: mt-vs-in var(--dur-slow,720ms) var(--ease-quart,cubic-bezier(0.16,1,0.3,1)) both; }
+.mt-versus-openai { animation-delay: 0.2s; }
+.mt-versus-anthropic { animation-delay: 0.5s; }
+@keyframes mt-vs-in { from { opacity: 0; transform: translateX(±30px); } to { opacity: 1; transform: translateX(0); } }
+.mt-trend-line { stroke-dasharray: 600; stroke-dashoffset: 600; animation: mt-draw var(--dur-cinematic,1100ms) var(--ease-quart,cubic-bezier(0.16,1,0.3,1)) 0.3s forwards; }
+@keyframes mt-draw { to { stroke-dashoffset: 0; } }
+.mt-trend-ipo { animation: mt-pulse 2s ease infinite alternate; }
+@keyframes mt-pulse { 0% { r: 6; opacity: 0.7; } 100% { r: 8; opacity: 1; } }

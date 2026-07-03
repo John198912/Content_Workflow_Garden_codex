@@ -1,0 +1,26 @@
+/* ─── repricing chapter ─── prefix: .rp- ─── */
+.rp-scene { display: flex; flex-direction: column; height: 100%; font-family: var(--font-body); color: var(--text); }
+.rp-center { align-items: center; justify-content: center; }
+.rp-accent { color: var(--accent); }
+.rp-truth-pre { font-family: var(--font-body); font-size: 28px; color: var(--text-mute); text-align: center; }
+.rp-truth-sub { font-family: var(--font-display-cn); font-size: 48px; font-weight: 600; text-align: center; }
+.rp-not { font-family: var(--font-display-cn); font-size: 44px; color: var(--text-faint); text-decoration: line-through; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-align: center; }
+.rp-yes { font-family: var(--font-display-cn); font-size: 80px; font-weight: 700; text-align: center; margin: 0; }
+.rp-reprice-list { display: flex; flex-direction: column; gap: 28px; max-width: 1000px; }
+.rp-reprice-item { display: flex; justify-content: space-between; align-items: baseline; gap: 40px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.rp-reprice-type { font-family: var(--font-display-cn); font-size: 38px; font-weight: 500; }
+.rp-reprice-action { font-family: var(--font-display-cn); font-size: 38px; font-weight: 700; }
+.rp-reprice-rule { width: 120px; }
+.rp-reprice-scarce { font-family: var(--font-display-cn); font-size: 36px; line-height: 1.5; text-align: center; }
+.rp-hidden-wrap { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
+.rp-hidden-text { font-family: var(--font-display-cn); font-size: 40px; line-height: 1.5; }
+.rp-hidden-verdict { font-family: var(--font-display-cn); font-size: 48px; font-weight: 600; line-height: 1.5; }
+.rp-questions-wrap { display: flex; flex-direction: column; gap: 24px; max-width: 1100px; }
+.rp-q-label { font-family: var(--font-mono); font-size: 16px; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; text-align: center; }
+.rp-q-item { display: flex; align-items: center; gap: 20px; font-family: var(--font-display-cn); font-size: 36px; font-weight: 500; padding: 16px 24px; border: 1px solid var(--rule); background: var(--surface-2); }
+.rp-q-num { font-size: 48px; color: var(--accent); min-width: 80px; }
+.rp-final-wrap { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; max-width: 1100px; }
+.rp-final-pre { font-family: var(--font-body); font-size: 30px; color: var(--text-mute); }
+.rp-final-word { font-family: var(--font-display-cn); font-size: 56px; font-weight: 700; line-height: 1.4; margin: 0; }
+.rp-final-rule { width: 200px; }
+.rp-final-sub { font-family: var(--font-display-cn); font-size: 32px; line-height: 1.5; color: var(--text-2); }

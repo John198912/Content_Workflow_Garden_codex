@@ -1,0 +1,73 @@
+/* ─── Chapter 06 · Delegation Gap ─── */
+.dg-scene { flex:1; display:flex; flex-direction:column; padding:var(--stage-pad-y) var(--stage-pad-x); color:var(--text); }
+.dg-center { justify-content:center; align-items:center; }
+.dg-center-text { text-align:center; }
+.dg-masthead { display:flex; justify-content:space-between; align-items:baseline; }
+.dg-kicker { font-family:var(--font-mono); font-size:var(--t-micro); letter-spacing:0.22em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+.dg-accent { color:var(--accent); }
+.dg-h { font-size:var(--t-h2); margin:0; line-height:1.15; font-weight:700; }
+.dg-note { font-size:var(--t-body); color:var(--text-2); line-height:1.6; margin:0; }
+.dg-sub { font-family:var(--font-mono); font-size:14px; color:var(--text-mute); margin:0; }
+.dg-body { flex:1; display:flex; flex-direction:column; justify-content:center; gap:var(--space-5); }
+
+/* title */
+.dg-title-block { display:flex; flex-direction:column; align-items:center; gap:var(--space-3); }
+.dg-title-h { font-size:var(--t-display-1); margin:0; line-height:1.05; font-weight:700; }
+
+/* bar */
+.dg-bar-block { display:flex; flex-direction:column; gap:var(--space-3); }
+.dg-bar-row { display:flex; align-items:center; gap:var(--space-3); }
+.dg-bar-label { font-family:var(--font-mono); font-size:13px; color:var(--text-mute); min-width:80px; }
+.dg-bar-track { flex:1; height:12px; background:var(--surface-3); }
+.dg-bar-fill { height:100%; transition:width 1s ease; }
+.dg-bar-used { background:var(--text); }
+.dg-bar-delegated { background:var(--accent); }
+.dg-bar-pct { font-family:var(--font-mono); font-size:16px; font-weight:700; min-width:60px; }
+.dg-bar-note { font-size:var(--t-body); color:var(--text-mute); margin:0; }
+
+/* layers */
+.dg-layer-box { border:1px solid var(--rule); padding:var(--space-4); display:flex; flex-direction:column; gap:var(--space-2); }
+.dg-layer-solid { border-color:var(--text); }
+.dg-layer-dashed { border-style:dashed; border-color:var(--accent); background:var(--accent-soft); }
+.dg-layer-num { font-family:var(--font-mono); font-size:12px; color:var(--text-mute); letter-spacing:0.12em; }
+.dg-layer-h { font-size:28px; margin:0; font-weight:700; }
+.dg-layer-desc { font-size:16px; color:var(--text-2); margin:0; line-height:1.5; }
+.dg-layer-foot { font-family:var(--font-mono); font-size:13px; font-weight:700; }
+
+/* fear */
+.dg-fear-block { display:flex; flex-direction:column; align-items:center; gap:var(--space-5); }
+.dg-fear-vis { width:300px; }
+.dg-fear-svg { width:100%; }
+.dg-fear-small-text { font-family:var(--font-display-cn); font-size:13px; }
+.dg-fear-h { font-size:var(--t-h1); margin:0; font-weight:700; }
+
+/* cycle */
+.dg-cycle { padding:var(--space-3) 0; }
+.dg-cycle-pair { display:flex; flex-direction:column; gap:var(--space-3); }
+.dg-cycle-side { padding:var(--space-3) var(--space-4); display:flex; flex-direction:column; gap:var(--space-2); }
+.dg-cycle-good { border:1px solid #2a6e3f; background:rgba(42,110,63,0.05); }
+.dg-cycle-bad { border:1px solid var(--rule); background:var(--accent-soft); }
+.dg-cycle-title { font-size:16px; font-weight:700; }
+.dg-cycle-good .dg-cycle-title { color:#2a6e3f; }
+.dg-cycle-bad .dg-cycle-title { color:var(--accent); }
+.dg-cycle-steps { display:flex; gap:var(--space-2); align-items:center; font-size:15px; flex-wrap:wrap; }
+.dg-cycle-arr { color:var(--text-faint); font-family:var(--font-mono); }
+.dg-cycle-divider { height:1px; background:var(--rule); }
+
+/* ceiling */
+.dg-ceil-block { display:flex; flex-direction:column; align-items:center; gap:var(--space-5); }
+.dg-ceil-vis { width:300px; }
+.dg-ceil-svg { width:100%; }
+.dg-ceil-label { font-family:var(--font-mono); font-size:11px; fill:var(--text-mute); }
+.dg-ceil-h { font-size:var(--t-h1); margin:0; line-height:1.15; font-weight:700; text-align:center; }
+
+/* next */
+.dg-next-block { display:flex; flex-direction:column; gap:var(--space-4); max-width:22ch; }
+.dg-next-h { font-size:var(--t-h1); margin:0; line-height:1.1; font-weight:700; }
+.dg-next-sub { font-size:var(--t-body); color:var(--text-2); margin:0; line-height:1.6; }
+
+/* adobe tie */
+.dg-adobe-tie { display:flex; flex-direction:column; align-items:center; gap:var(--space-4); text-align:center; }
+.dg-tie-h { font-size:var(--t-h1); margin:0; font-weight:700; }
+.dg-tie-sub { font-size:var(--t-body); color:var(--text-2); line-height:1.7; margin:0; max-width:30ch; }
+.dg-tie-next { font-family:var(--font-mono); font-size:13px; color:var(--text-mute); margin:0; }

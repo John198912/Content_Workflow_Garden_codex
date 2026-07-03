@@ -1,0 +1,16 @@
+{
+  "name": "web-video-presentation-v3",
+  "version": "3.0.0",
+  "category": "Web Video / Presentation",
+  "description": "TRAE Work 适配版：v2 生产工作流 + v3 Vizplainer 设计升级融合版。把文章或口播稿做成点击驱动 16:9 网页视频，可选合成口播音频、节奏审计、Auto 录屏、静帧 MP4 导出。流程：原始文章→口播稿+outline+素材清单→用户对齐5件事→网页开发（逐章/顺序/并行）→音频合成（MiniMax/OpenAI/自定义 TTS）→?auto=1 录屏或 render-video 导出。主题采用 v3 合并模型 all-themes.css/all-themes-meta.json，内置 Vizplainer 动效原语、window-frame、设计基准 QA。",
+  "homepage": "https://github.com/John198912/content_create_my_garden",
+  "compat": [
+    "trae-work",
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}

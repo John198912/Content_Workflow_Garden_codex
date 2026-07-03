@@ -1,0 +1,369 @@
+/* ═══════════════════════════════════════════════════════════════
+   Chapter 1 · coldopen — 钩子：认知投降
+   CSS prefix: .qco-   ·   theme: newsroom-v2
+   设计理念：报纸头版排版 + 词条定义 + 社论配图
+   ═══════════════════════════════════════════════════════════════ */
+.qco-stage {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ═══ Step 0: 报纸头版 — 双栏 ═══ */
+.qco-front-scene { padding: 0 var(--stage-pad-x); }
+.qco-front-layout {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 48px;
+  max-width: 1440px; width: 100%;
+  align-items: start;
+}
+
+/* 左栏：文章 */
+.qco-article {
+  background: var(--surface-2);
+  border: var(--rule-w) solid var(--rule);
+  padding: 36px 40px;
+  position: relative;
+  --pulse-dur: 4000ms;
+  --glow-blur: 12px;
+}
+/* 纸纹肌理叠加 */
+.qco-article::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--surface-pattern);
+  background-size: var(--surface-pattern-size);
+  opacity: calc(var(--surface-pattern-opacity) * 0.7);
+  mix-blend-mode: var(--surface-pattern-blend);
+  pointer-events: none;
+}
+
+/* Card entrance: scale + slight rotation */
+.qco-card-entrance {
+  animation: qco-card-entrance var(--dur-cinematic) var(--ease-expo) both;
+}
+@keyframes qco-card-entrance {
+  from { transform: scale(0.95) rotate(-0.6deg); opacity: 0.4; }
+  to   { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* Shimmer sweep on article header border */
+.qco-article-header {
+  display: flex; align-items: center; gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--text);
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.qco-article-header::after {
+  content: "";
+  position: absolute;
+  bottom: -2px; left: -100%; 
+  width: 60%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-glow), transparent);
+  animation: qco-header-shimmer 3200ms ease-in-out 1s infinite;
+}
+@keyframes qco-header-shimmer {
+  from { left: -60%; }
+  to   { left: 160%; }
+}
+.qco-badge {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  background: var(--accent); color: var(--surface-2);
+  padding: 2px 8px; line-height: 1.4;
+  animation: qco-badge-pulse 3000ms ease-in-out infinite;
+}
+@keyframes qco-badge-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  50%      { box-shadow: 0 0 8px 3px var(--accent-glow); }
+}
+.qco-article-title {
+  font-family: var(--font-display-cn); font-size: 18px;
+  font-weight: 600; color: var(--text); margin: 0;
+}
+
+.qco-article-body {
+  font-family: var(--font-body); font-size: 19px;
+  line-height: 1.85; color: var(--text-2);
+}
+.qco-lead { margin: 0 0 12px 0; }
+.qco-dropcap {
+  float: left;
+  font-family: var(--font-display-cn);
+  font-size: 64px; font-weight: 700;
+  line-height: 0.85;
+  color: var(--accent);
+  margin: 4px 10px -4px 0;
+}
+.qco-faded { color: var(--text-faint); margin: 0; }
+
+.qco-article-footer {
+  margin-top: 18px; padding-top: 12px;
+  border-top: var(--rule-w) solid var(--rule);
+}
+.qco-action {
+  font-family: var(--font-mono); font-size: 12px;
+  color: var(--accent); letter-spacing: 0.06em;
+  animation: qco-action-blink 2800ms ease-in-out infinite;
+}
+@keyframes qco-action-blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+/* Footer float / wobble */
+.qco-footer-float {
+  display: inline-block;
+  animation: qco-footer-float 3600ms ease-in-out infinite;
+}
+@keyframes qco-footer-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25%      { transform: translateY(-2px) rotate(0.4deg); }
+  50%      { transform: translateY(1px) rotate(-0.3deg); }
+  75%      { transform: translateY(-1px) rotate(0.2deg); }
+}
+
+/* 右栏：追问 */
+.qco-sidebar {
+  padding-top: 8px;
+  --slide-x: 40px;
+  --slide-rot: 0.5deg;
+}
+.qco-sidebar-kicker {
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 20px;
+}
+.qco-pullquote {
+  font-family: var(--font-display-cn);
+  font-size: 38px; font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+  margin: 0 0 24px 0; padding: 0 0 0 18px;
+  border-left: 3px solid var(--accent);
+  animation: qco-border-breathe 4000ms ease-in-out infinite;
+}
+@keyframes qco-border-breathe {
+  0%, 100% { border-left-color: var(--accent); }
+  50%      { border-left-color: var(--accent-glow); }
+}
+/* Pullquote typewriter clip reveal */
+.qco-pullquote-reveal {
+  clip-path: inset(0 100% 0 0);
+  animation: qco-pullquote-clip 1400ms var(--ease-expo) 0.6s both;
+}
+@keyframes qco-pullquote-clip {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+.qco-reply {
+  display: flex; align-items: baseline; gap: 8px;
+  margin-bottom: 28px;
+}
+.qco-reply-arrow {
+  font-family: var(--font-mono); font-size: 16px;
+  color: var(--text-faint);
+}
+.qco-reply-text {
+  font-family: var(--font-display-cn); font-size: 22px;
+  color: var(--accent); font-style: italic;
+  animation: qco-reply-reveal 800ms var(--ease-expo) 1.2s both;
+}
+@keyframes qco-reply-reveal {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); }
+  to   { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+.qco-sidebar-note {
+  font-family: var(--font-body); font-size: 14px;
+  line-height: 1.6; color: var(--text-faint);
+  padding-top: 16px;
+  border-top: var(--rule-w) solid var(--rule);
+  --pulse-dur: 4000ms;
+  --pulse-scale: 1.02;
+}
+
+/* ═══ Step 1: 词条定义 ═══ */
+.qco-term-scene { padding: 0 var(--stage-pad-x); }
+.qco-term-layout {
+  max-width: 960px; width: 100%;
+  text-align: center;
+}
+.qco-term-kicker {
+  font-family: var(--font-mono); font-size: 13px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+.qco-headline {
+  font-family: var(--font-display-cn);
+  font-size: 128px; font-weight: 700;
+  line-height: 1; letter-spacing: 0.05em;
+  color: var(--text);
+  margin: 0 0 6px 0;
+  --trace-dur: var(--dur-cinematic);
+}
+.qco-headline.in {
+  animation: qco-headline-in var(--dur-cinematic) var(--ease-expo) both;
+}
+@keyframes qco-headline-in {
+  from { opacity: 0; transform: translateY(24px); letter-spacing: 0.14em; }
+  to   { opacity: 1; transform: translateY(0); letter-spacing: 0.05em; }
+}
+.qco-term-en {
+  font-family: var(--font-display-en); font-size: 28px;
+  color: var(--accent-2);
+  margin-bottom: 24px;
+  --shimmer-color: rgba(200, 38, 13, 0.06);
+}
+.qco-term-en.in { animation: qco-reveal var(--dur-slow) var(--ease-expo) 0.2s both; }
+
+.qco-rule {
+  width: 100px; height: 3px;
+  background: var(--accent);
+  margin: 0 auto 28px auto;
+  transform-origin: left center;
+}
+.qco-rule.rule-grow.in {
+  animation: qco-rule-grow var(--dur-slow) var(--ease-expo) both;
+}
+@keyframes qco-rule-grow {
+  from { transform: scaleX(0); opacity: 0; }
+  to   { transform: scaleX(1); opacity: 1; }
+}
+
+.qco-defs {
+  list-style: none; padding: 0; margin: 0 auto;
+  max-width: 640px;
+  text-align: left;
+  --stagger-gap: 140ms;
+}
+.qco-def {
+  display: flex; align-items: baseline; gap: 14px;
+  font-family: var(--font-body); font-size: 21px;
+  color: var(--text-2);
+  padding: 12px 0;
+  border-bottom: var(--rule-w) solid var(--rule);
+}
+.qco-def-marker {
+  font-family: var(--font-display-en);
+  font-size: 20px; font-style: italic;
+  color: var(--accent);
+  min-width: 24px;
+}
+
+.qco-term-note {
+  margin-top: 32px;
+  font-family: var(--font-display-cn);
+  font-size: 18px; color: var(--text-faint);
+  font-style: italic;
+  --pulse-dur: 4000ms;
+  --pulse-scale: 1.02;
+}
+.qco-term-note.in { animation: qco-reveal var(--dur-slow) var(--ease-expo) 0.8s both; }
+
+/* ═══ Step 2: 方向盘 SVG + 社论图注 ═══ */
+.qco-wheel-scene {
+  padding: 0 var(--stage-pad-x);
+  --particle-opacity: 0.12;
+  --particle-color: rgba(200,38,13,0.10);
+  --particle-size: 3px;
+  --particle-dur: 10000ms;
+}
+.qco-wheel-mesh-wrap {
+  --mesh-c1: var(--accent-soft);
+  --mesh-c2: rgba(31,58,95,0.06);
+  --mesh-opacity: 0.25;
+}
+.qco-wheel-layout {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 40px;
+}
+.qco-wheel-figure {
+  background: var(--surface-2);
+  border: var(--rule-w) solid var(--rule);
+  padding: 32px;
+  position: relative;
+  --trace-dur: var(--dur-slow);
+}
+.qco-wheel-figure::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--surface-pattern);
+  background-size: var(--surface-pattern-size);
+  opacity: calc(var(--surface-pattern-opacity) * 0.5);
+  mix-blend-mode: var(--surface-pattern-blend);
+  pointer-events: none;
+}
+.qco-wheel-figure.in { animation: qco-reveal var(--dur-base) var(--ease-expo) both; }
+.qco-wheel-svg { width: 280px; height: 280px; }
+
+/* 双手松开动画 */
+.qco-hand-left {
+  animation: qco-hand-l 800ms var(--ease-expo) 600ms both;
+}
+@keyframes qco-hand-l {
+  from { transform: translateX(0); opacity: 0.55; }
+  to   { transform: translateX(-14px); opacity: 0.12; }
+}
+.qco-hand-right {
+  animation: qco-hand-r 800ms var(--ease-expo) 600ms both;
+}
+@keyframes qco-hand-r {
+  from { transform: translateX(0); opacity: 0.55; }
+  to   { transform: translateX(14px); opacity: 0.12; }
+}
+
+.qco-wheel-caption { text-align: center; }
+.qco-wheel-caption.in { animation: qco-reveal var(--dur-slow) var(--ease-expo) 0.4s both; }
+.qco-caption-main {
+  font-family: var(--font-display-cn);
+  font-size: 48px; font-weight: 700;
+  color: var(--text); margin: 0 0 8px 0;
+  line-height: 1.15;
+  --grad-c1: var(--text);
+  --grad-c2: var(--accent);
+  --grad-dur: 6000ms;
+}
+.qco-caption-sub {
+  font-family: var(--font-display-cn);
+  font-size: 28px; color: var(--text-mute);
+  margin: 0;
+}
+
+/* shared reveal */
+@keyframes qco-reveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══ Step 2: SVG stroke animations ═══ */
+.qco-wheel-outer {
+  stroke-dasharray: 800;
+  stroke-dashoffset: 800;
+}
+.qco-wheel-outer.in {
+  animation: qco-draw-circle 2s ease forwards;
+}
+@keyframes qco-draw-circle {
+  from { stroke-dashoffset: 800; }
+  to   { stroke-dashoffset: 0; }
+}
+
+.qco-wheel-center-dot {
+  transform-origin: 160px 160px;
+  animation: qco-center-spin 6s linear infinite;
+}
+@keyframes qco-center-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.qco-wheel-dashed-path {
+  animation: qco-dashed-fade 3000ms ease-in-out infinite;
+}
+@keyframes qco-dashed-fade {
+  0%, 100% { opacity: 0.5; }
+  50%      { opacity: 0.15; }
+}

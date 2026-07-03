@@ -1,0 +1,16 @@
+{
+  "name": "web-video-presentation-v3",
+  "version": "3.0.0-qoder",
+  "category": "Web Video / Presentation",
+  "description": "Vite + React + TypeScript web-video presentation workflow with consolidated themes, click-driven steps, Auto mode, pluggable TTS, chapter validation, rhythm audit, optional static-frame MP4 export, and portrait (1080x1920) short-video support.",
+  "homepage": "https://github.com/John198912/content_create_my_garden",
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode",
+    "qoder"
+  ]
+}

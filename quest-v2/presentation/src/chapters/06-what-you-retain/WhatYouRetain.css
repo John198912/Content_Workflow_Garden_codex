@@ -1,0 +1,67 @@
+/* ═══════════════════════════════════════════════════════════════
+   Chapter 6 · what-you-retain — 保留的东西变成你
+   CSS prefix: .wr-   ·   theme: indigo-porcelain
+   ═══════════════════════════════════════════════════════════════ */
+.wr-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+@keyframes wr-fade-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ═══ Step 0: 不是所有能力都值得保留 ═══ */
+.wr-nuance-scene { padding: 0 var(--stage-pad-x); }
+.wr-nuance-layout { max-width: 900px; width: 100%; text-align: center; }
+.wr-nuance-eyebrow { font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.1em; color: var(--text-faint); text-transform: uppercase; margin-bottom: 28px; }
+.wr-nuance-title { font-family: var(--font-display-cn); font-size: 64px; font-weight: 600; line-height: 1.2; color: var(--text); margin: 0 0 36px 0; }
+.wr-nuance-title.in { animation: wr-fade-up var(--dur-cinematic) cubic-bezier(0.22,1,0.36,1) both; }
+.wr-mollick { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 36px; }
+.wr-mollick.in { animation: wr-fade-up var(--dur-base) ease 0.3s both; }
+.wr-mollick-name { font-family: var(--font-mono); font-size: 14px; color: var(--text-faint); letter-spacing: 0.05em; }
+.wr-mollick-list { display: flex; gap: 24px; }
+.wr-mollick-item { font-family: var(--font-display-cn); font-size: 18px; color: var(--text-mute); padding: 8px 16px; border: var(--rule-w) solid var(--rule); border-radius: var(--r-card); background: var(--surface-2); }
+.wr-mollick-verdict { font-family: var(--font-display-cn); font-size: 16px; color: var(--text-faint); font-style: italic; }
+.wr-nuance-question { font-family: var(--font-display-cn); font-size: 28px; line-height: 1.5; color: var(--text-2); }
+.wr-nuance-question.in { animation: wr-fade-up var(--dur-slow) ease 0.6s both; }
+.wr-nuance-emph { color: var(--accent); font-weight: 600; font-size: 32px; }
+
+/* ═══ Step 1: 三个问题 ═══ */
+.wr-three-q-scene { padding: 0 var(--stage-pad-x); }
+.wr-three-q-layout { max-width: 1000px; width: 100%; }
+.wr-tq-eyebrow { font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.1em; color: var(--text-faint); text-transform: uppercase; margin-bottom: 36px; text-align: center; }
+.wr-tq-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
+.wr-tq-item { display: flex; align-items: center; gap: 24px; padding: 20px 32px; border: var(--rule-w) solid var(--rule); border-radius: var(--r-card); background: var(--surface-2); opacity: 0; animation: wr-fade-up var(--dur-base) ease both; animation-delay: calc(0.2s + var(--i,0) * 0.18s); }
+.wr-tq-num { font-size: 48px; color: var(--accent); }
+.wr-tq-text { font-family: var(--font-display-cn); font-size: 26px; color: var(--text); }
+.wr-tq-contrast { display: flex; align-items: stretch; gap: 0; }
+.wr-tq-contrast.in { animation: wr-fade-up var(--dur-slow) ease 0.8s both; }
+.wr-tq-c-left { flex: 0 0 220px; padding: 24px; text-align: center; }
+.wr-tq-c-right { flex: 1; padding: 24px; text-align: center; }
+.wr-tq-c-divider { width: 1px; background: var(--rule); }
+.wr-tq-c-label { font-family: var(--font-display-cn); font-size: 18px; color: var(--text-mute); margin-bottom: 10px; }
+.wr-tq-c-verdict { font-family: var(--font-display-cn); font-size: 20px; font-weight: 600; }
+.wr-tq-c-ok { color: var(--text-faint); }
+.wr-tq-c-warn { color: var(--accent); }
+
+/* ═══ Step 2: 金句 ═══ */
+.wr-quote-scene { padding: 0 var(--stage-pad-x); }
+.wr-quote-layout { max-width: 900px; width: 100%; text-align: center; }
+.wr-quote-mark { font-family: var(--font-display-en); font-size: 120px; font-style: italic; color: var(--accent); opacity: 0.15; line-height: 0.5; margin-bottom: 20px; }
+.wr-quote-main { font-family: var(--font-display-cn); font-size: 72px; font-weight: 600; line-height: 1.2; color: var(--text); margin: 0 0 20px 0; }
+.wr-quote-main.in { animation: wr-fade-up var(--dur-cinematic) cubic-bezier(0.22,1,0.36,1) both; }
+.wr-quote-emph { color: var(--accent); }
+.wr-quote-attribution { font-family: var(--font-display-cn); font-size: 36px; font-weight: 600; color: var(--accent); margin-bottom: 36px; }
+.wr-quote-attribution.in { animation: wr-fade-up var(--dur-base) ease 0.4s both; }
+.wr-quote-sub { font-family: var(--font-display-cn); font-size: 22px; line-height: 1.7; color: var(--text-mute); }
+.wr-quote-sub.in { animation: wr-fade-up var(--dur-slow) ease 0.7s both; }
+
+/* ═══ Step 3: 方向盘收尾 ═══ */
+.wr-finale-scene { padding: 0 var(--stage-pad-x); }
+.wr-finale-layout { max-width: 800px; width: 100%; text-align: center; }
+.wr-finale-timer { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin-bottom: 32px; }
+.wr-finale-timer.in { animation: wr-fade-up var(--dur-base) ease both; }
+.wr-timer-num { font-size: 80px; color: var(--accent); }
+.wr-timer-unit { font-family: var(--font-display-cn); font-size: 28px; color: var(--text-mute); }
+.wr-finale-title { font-family: var(--font-display-cn); font-size: 80px; font-weight: 700; line-height: 1.15; color: var(--text); margin: 0 0 40px 0; }
+.wr-finale-title.in { animation: wr-fade-up var(--dur-cinematic) cubic-bezier(0.22,1,0.36,1) 0.2s both; }
+.wr-finale-emph { color: var(--accent); }
+.wr-finale-coda { font-family: var(--font-display-cn); }
+.wr-finale-coda.in { animation: wr-fade-up var(--dur-slow) ease 0.6s both; }
+.wr-finale-coda p { font-size: 22px; color: var(--text-mute); line-height: 1.6; margin: 0 0 8px 0; }
+.wr-coda-final { font-size: 28px !important; color: var(--text) !important; font-weight: 500; }

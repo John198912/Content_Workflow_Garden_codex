@@ -1,0 +1,320 @@
+/* ─── EvansTests Chapter — newsroom theme ─── */
+.et-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+}
+
+.et-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 24px;
+}
+
+.et-accent { color: var(--accent); }
+
+/* ─── Step 0: Silhouette card ─── */
+.et-silhouette {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.et-avatar {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  border: 2px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.et-avatar-inner {
+  width: 64px;
+  height: 72px;
+  background: var(--text-faint);
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%, 0% 70%, 50% 50%, 100% 70%, 100% 100%);
+}
+
+.et-name {
+  font-family: var(--font-display-en);
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: var(--track-tight);
+  line-height: 1.1;
+}
+
+.et-label-mono {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  border: 1px solid var(--rule);
+  padding: 6px 20px;
+}
+
+.et-date-line {
+  margin-top: 8px;
+}
+
+.et-date {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  color: var(--text-faint);
+}
+
+/* ─── Step 1: Quote block ─── */
+.et-quote-block {
+  max-width: 1100px;
+}
+
+.et-quote-en {
+  font-family: var(--font-display-en);
+  font-size: 80px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.15;
+  letter-spacing: var(--track-tight);
+}
+
+.et-quote-italic {
+  font-family: var(--font-display-en);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.et-quote-rule {
+  width: 180px;
+  margin: 32px auto;
+  border-top: 3px solid var(--accent);
+}
+
+.et-quote-cn {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+/* ─── Step 2: Three test cards ─── */
+.et-section-title {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  margin-bottom: 8px;
+}
+
+.et-three-cards {
+  display: flex;
+  gap: 40px;
+}
+
+.et-test-card {
+  padding: 40px 44px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.et-test-icon {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.22em;
+  color: var(--text-faint);
+  text-transform: uppercase;
+}
+
+.et-test-name {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.et-test-line {
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-mute);
+}
+
+/* ─── Steps 3-5: Expanded test card ─── */
+.et-expand-card {
+  padding: 56px 96px;
+  border: 2px solid var(--accent);
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.et-expand-kicker {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+
+.et-expand-q {
+  font-family: var(--font-display-en);
+  font-style: italic;
+  font-size: 140px;
+  line-height: 0.8;
+  font-weight: 400;
+}
+
+.et-expand-text {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+/* ─── Step 6: Checkmarks + Jevons ─── */
+.et-check-row {
+  display: flex;
+  gap: 80px;
+  margin-bottom: 16px;
+}
+
+.et-check-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.et-check-wrap {
+  display: inline-block;
+  overflow: hidden;
+  width: 48px;
+  height: 24px;
+}
+
+.et-checkmark {
+  display: inline-block;
+  width: 48px;
+  height: 24px;
+  border-left: 4px solid var(--accent);
+  border-bottom: 4px solid var(--accent);
+  transform: rotate(-45deg);
+  transform-origin: 25% 75%;
+}
+
+.et-check-label {
+  font-family: var(--font-body);
+  font-size: 22px;
+  color: var(--text-2);
+}
+
+.et-jevons-tag {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 20px 48px;
+  border: 2px solid var(--text);
+  background: var(--surface-3);
+}
+
+.et-jevons-label {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.et-jevons-year {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+.et-amodei-link {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 16px;
+}
+
+/* ─── Animations ─── */
+.et-rise-in { animation: et-rise 700ms var(--ease-expo) both; }
+.et-rise-in-delay { animation: et-rise 700ms var(--ease-expo) both; animation-delay: 300ms; }
+.et-fade-in { animation: et-fade 600ms var(--ease-quart) both; }
+.et-fade-in-delay { animation: et-fade 600ms var(--ease-quart) both; animation-delay: 350ms; }
+.et-fade-in-up { animation: et-fade-up 900ms var(--ease-expo) both; }
+.et-fade-in-slow { animation: et-fade 1000ms var(--ease-quart) both; animation-delay: 600ms; }
+.et-slide-left { animation: et-slide-l 700ms var(--ease-expo) both; }
+.et-slide-right { animation: et-slide-r 700ms var(--ease-expo) both; animation-delay: 200ms; }
+.et-scale-in { animation: et-scale 700ms var(--ease-overshoot) both; }
+.et-slide-up { animation: et-slide-up 700ms var(--ease-expo) both; }
+.et-draw-check { animation: et-draw-ck 500ms var(--ease-expo) both; }
+.et-check-delay-1 { animation-delay: 200ms; }
+.et-check-delay-2 { animation-delay: 400ms; }
+
+@keyframes et-rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes et-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes et-fade-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes et-slide-l {
+  from { opacity: 0; transform: translateX(-80px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes et-slide-r {
+  from { opacity: 0; transform: translateX(80px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes et-scale {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes et-slide-up {
+  from { opacity: 0; transform: translateY(60px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes et-draw-ck {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 48px;
+    opacity: 1;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "defaults": {
+    "density": "balanced",
+    "storyKind": "narrative-scene",
+    "truthPolicy": "real-subject-forbidden"
+  },
+  "assets": []
+}

@@ -1,0 +1,68 @@
+/* tokens.css — 主题 'swiss-ikb-v2'(由 scaffold 从 all-themes.css 展开)
+ * 切换主题:重新跑 scaffold 的展开,或手动把另一主题的 [data-theme] 块改成 :root。
+ * 不要手改这里的值表达主题性格 —— 回 themes/all-themes.css 改源,再重新展开。 */
+:root {
+  /* ─── palette (inherits swiss-ikb; +accent-2 cyan) ─── */
+  --shell:        #e8e8e6;
+  --surface:      #fafaf8;
+  --surface-2:    #f0f0ee;
+  --surface-3:    #d4d4d2;
+  --text:         #0a0a0a;
+  --text-2:       #2a2a2a;
+  --text-mute:    #737373;
+  --text-faint:   #a8a8a8;
+  --rule:         #e0e0e0;
+  --accent:       #002fa7;                     /* IKB (lead) */
+  --accent-2:     #0090c8;                      /* cyan sweep partner */
+  --accent-soft:  rgba(0, 47, 167, 0.08);
+  --accent-glow:  rgba(0, 47, 167, 0.30);
+
+  /* ─── fonts (polish: keep extra-light identity, add cv02 alt) ─── */
+  --font-display-cn: "Noto Sans SC", "Source Han Sans SC", -apple-system, sans-serif;
+  --font-display-en: "Inter", "Helvetica Neue", "Helvetica", "Arial", sans-serif;
+  --font-body:       "Inter", "Helvetica Neue", "Noto Sans SC", -apple-system, sans-serif;
+  --font-mono:       "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+  --font-features:   "tnum", "ss01", "ss02", "cv02", "cv11";
+
+  /* ─── motion: precise + smoothed (NOT springy — Swiss restraint) ─── */
+  --dur-quick:     160ms;
+  --dur-base:      420ms;
+  --dur-slow:      680ms;
+  --dur-cinematic: 1000ms;
+  --ease-quart:     cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-expo:      cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft:      cubic-bezier(0.4, 0, 0.1, 1);
+  --ease-overshoot: cubic-bezier(0.4, 0, 0.2, 1);    /* no overshoot — Swiss */
+
+  /* ─── v2 motion hooks (restrained — info design, not neon) ─── */
+  --cascade-step:   70ms;           /* tight, metronomic stagger */
+  --cascade-rise:   12px;           /* minimal travel */
+  --glow-strength:  0.10;           /* near-zero — Swiss doesn't glow */
+  --orb-opacity:    0.05;           /* faint, almost a paper tint */
+  --card-glass-bg:      rgba(250, 250, 248, 0.72);
+  --card-glass-border:  rgba(10, 10, 10, 0.08);
+
+  /* ─── design identity: international style (unchanged signature) ─── */
+  --r-card:        var(--r-flat);
+  --r-stage:       0;
+  --rule-w:        1px;
+  --rule-style:    solid;
+  --hero-num-font:    var(--font-display-en);
+  --hero-num-style:   normal;
+  --hero-num-weight:  200;           /* SIGNATURE — extra-light */
+  --hero-num-track:   -0.045em;      /* polish: a touch tighter at scale */
+  --stage-pad-x:   96px;
+  --stage-pad-y:   72px;
+  --card-shadow:   inset 0 0 0 1px var(--rule);
+  --shadow-stage:
+    0 60px 160px rgba(0, 0, 0, 0.18),
+    0 0 0 1px rgba(0, 0, 0, 0.06);
+
+  /* ─── decoration: 1px hairline grid (unchanged signature) ─── */
+  --surface-pattern:
+    linear-gradient(rgba(10, 10, 10, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 10, 10, 0.045) 1px, transparent 1px);
+  --surface-pattern-size: 64px 64px;
+  --surface-pattern-blend: normal;
+  --surface-pattern-opacity: 0.85;
+}

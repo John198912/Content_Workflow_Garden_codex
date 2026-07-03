@@ -1,0 +1,131 @@
+/* Shared portrait utility classes — all chapters can use these */
+.stage-frame[data-format="portrait"] .pv-stage {
+  width: 100%;
+  height: 100%;
+  color: var(--text);
+}
+.stage-frame[data-format="portrait"] .pv-kicker {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+.stage-frame[data-format="portrait"] .pv-hero {
+  font-family: var(--font-display-cn);
+  font-size: 110px;
+  line-height: 0.98;
+  font-weight: 700;
+}
+.stage-frame[data-format="portrait"] .pv-hero em {
+  color: var(--accent);
+  font-family: var(--font-display-en);
+  font-style: italic;
+  font-weight: 400;
+}
+.stage-frame[data-format="portrait"] .pv-hero-num {
+  font-family: var(--hero-num-font);
+  font-style: var(--hero-num-style);
+  font-weight: var(--hero-num-weight);
+  letter-spacing: var(--hero-num-track);
+  font-size: 180px;
+  line-height: 0.8;
+  color: var(--accent);
+}
+.stage-frame[data-format="portrait"] .pv-body {
+  font-family: var(--font-body);
+  font-size: 34px;
+  line-height: 1.3;
+  color: var(--text-2);
+}
+.stage-frame[data-format="portrait"] .pv-label {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--text-mute);
+}
+.stage-frame[data-format="portrait"] .pv-card {
+  border: var(--rule-w) var(--rule-style) var(--rule);
+  border-radius: var(--r-card);
+  background: var(--surface-2);
+  padding: 48px;
+}
+.stage-frame[data-format="portrait"] .pv-card h2 {
+  margin: 0 0 20px;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  line-height: 1.04;
+}
+.stage-frame[data-format="portrait"] .pv-row {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  padding: 28px 0;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+}
+.stage-frame[data-format="portrait"] .pv-row-label {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  color: var(--text-mute);
+  min-width: 200px;
+}
+.stage-frame[data-format="portrait"] .pv-row-val {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 700;
+}
+.stage-frame[data-format="portrait"] .pv-row-val em {
+  color: var(--accent);
+  font-family: var(--font-display-en);
+  font-style: italic;
+  font-weight: 400;
+}
+.stage-frame[data-format="portrait"] .pv-gap {
+  margin-top: auto;
+}
+.stage-frame[data-format="portrait"] .pv-cue {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--text-mute);
+}
+.stage-frame[data-format="portrait"] .pv-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 54px;
+}
+.stage-frame[data-format="portrait"] .pv-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+.stage-frame[data-format="portrait"] .pv-item {
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  line-height: 1.1;
+  padding: 20px 0;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+}
+.stage-frame[data-format="portrait"] .pv-item-win {
+  color: var(--accent);
+}
+.stage-frame[data-format="portrait"] .pv-quote {
+  font-family: var(--font-display-cn);
+  font-size: 88px;
+  line-height: 1.08;
+  font-weight: 700;
+}
+.stage-frame[data-format="portrait"] .pv-quote em {
+  color: var(--accent);
+  font-family: var(--font-display-en);
+  font-style: italic;
+  font-weight: 400;
+}
+.stage-frame[data-format="portrait"] .pv-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--accent);
+  margin-bottom: 12px;
+}

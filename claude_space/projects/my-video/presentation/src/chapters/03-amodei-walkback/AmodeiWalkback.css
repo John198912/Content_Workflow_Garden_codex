@@ -1,0 +1,348 @@
+/* ─── AmodeiWalkback Chapter — newsroom theme ─── */
+.am-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+}
+
+.am-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 24px;
+}
+
+.am-accent-text { color: var(--accent); }
+
+/* ─── Fortune headline (step 0) ─── */
+.am-headline-card {
+  border-top: 4px solid var(--text);
+  border-bottom: 2px solid var(--rule);
+  padding: 48px 80px;
+  max-width: 1100px;
+}
+
+.am-source {
+  font-family: var(--font-display-en);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.am-headline-en {
+  font-family: var(--font-display-en);
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+  letter-spacing: var(--track-tight);
+}
+
+.am-attribution {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--text-mute);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 16px;
+}
+
+.am-rule {
+  width: 120px;
+  border-top: 2px solid var(--accent);
+  margin: 20px 0;
+}
+
+/* ─── Year badge ─── */
+.am-year-badge {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  border: 1px solid var(--rule);
+  padding: 6px 20px;
+}
+
+.am-year-new {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ─── Prediction stats (step 1) ─── */
+.am-prediction-box {
+  display: flex;
+  gap: 80px;
+}
+
+.am-stat-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.am-stat-num {
+  font-family: var(--hero-num-font);
+  font-style: var(--hero-num-style);
+  font-weight: var(--hero-num-weight);
+  font-size: 120px;
+  color: var(--accent);
+  line-height: 0.9;
+  letter-spacing: var(--hero-num-track);
+}
+
+.am-stat-label {
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--text-mute);
+}
+
+.am-timeline {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--text-mute);
+  letter-spacing: 0.12em;
+}
+
+/* ─── Huang quote (step 2) ─── */
+.am-quote-bubble {
+  max-width: 900px;
+  padding: 48px 72px;
+  border-left: 4px solid var(--accent);
+  background: var(--surface-2);
+}
+
+.am-quote-text {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.am-quote-by {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--text-mute);
+  letter-spacing: 0.12em;
+  margin-top: 16px;
+}
+
+/* ─── Formula (step 3) ─── */
+.am-formula {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.am-formula-part {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.am-formula-num {
+  font-family: var(--hero-num-font);
+  font-style: var(--hero-num-style);
+  font-weight: var(--hero-num-weight);
+  font-size: 80px;
+  color: var(--text);
+  line-height: 0.9;
+  letter-spacing: var(--hero-num-track);
+}
+
+.am-formula-label {
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-mute);
+}
+
+.am-formula-arrow {
+  font-family: var(--font-display-en);
+  font-size: 40px;
+  color: var(--text-faint);
+}
+
+.am-result {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  color: var(--text);
+  margin-top: 8px;
+}
+
+/* ─── Jevons Paradox (step 4) ─── */
+.am-reveal {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.am-jevons {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  margin: 16px 0;
+}
+
+.am-jevons-left, .am-jevons-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.am-jevons-label {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+
+.am-arrow-down, .am-arrow-up {
+  font-family: var(--font-display-en);
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-mute);
+}
+
+.am-arrow-up { color: var(--accent); }
+
+.am-jevons-arrow {
+  font-family: var(--font-display-en);
+  font-size: 48px;
+  color: var(--text-faint);
+}
+
+.am-jevons-caption {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--text-mute);
+  letter-spacing: 0.1em;
+}
+
+.am-jevons-desc {
+  font-family: var(--font-body);
+  font-size: 26px;
+  color: var(--text-2);
+  max-width: 700px;
+  line-height: 1.5;
+}
+
+/* ─── Compare (step 5) ─── */
+.am-compare-row {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.am-compare-item {
+  padding: 32px 48px;
+  border: 1px solid var(--rule);
+}
+
+.am-compare-old { background: var(--surface-3); }
+.am-compare-new { border-color: var(--accent); }
+
+.am-compare-label {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  margin-bottom: 8px;
+}
+
+.am-compare-text {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.am-compare-arrow {
+  font-family: var(--font-display-en);
+  font-size: 36px;
+  color: var(--text-faint);
+}
+
+.am-compare-bridge {
+  font-family: var(--font-body);
+  font-size: 28px;
+  color: var(--text-2);
+}
+
+/* ─── Final (step 6) ─── */
+.am-final-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.am-final-line {
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.am-final-line-accent {
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  font-weight: 700;
+}
+
+.am-suit-visual {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin-top: 32px;
+}
+
+.am-suit-tag {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 12px 32px;
+  border: 2px solid var(--rule);
+}
+
+.am-tag-old { color: var(--text-mute); border-style: dashed; }
+.am-tag-new { color: var(--accent); border-color: var(--accent); }
+
+.am-suit-arrow {
+  font-family: var(--font-display-en);
+  font-size: 32px;
+  color: var(--text-faint);
+}
+
+/* ─── Animations ─── */
+.am-rise-in { animation: am-rise 700ms var(--ease-expo) both; }
+.am-rise-in-delay { animation: am-rise 700ms var(--ease-expo) both; animation-delay: 250ms; }
+.am-fade-in { animation: am-fade 600ms var(--ease-quart) both; }
+.am-fade-in-delay { animation: am-fade 600ms var(--ease-quart) both; animation-delay: 300ms; }
+.am-fade-in-slow { animation: am-fade 1000ms var(--ease-quart) both; animation-delay: 500ms; }
+
+@keyframes am-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes am-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

@@ -1,0 +1,396 @@
+/* ── Hook chapter styles (newsroom-v2) ── */
+
+.hk-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Step 0: Recap ── */
+.hk-recap {
+  width: 100%;
+  max-width: 1400px;
+  padding: 0 var(--stage-pad-x);
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  animation: hk-fade-in var(--dur-base) ease-out both;
+}
+
+.hk-recap-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--text);
+  padding-bottom: 12px;
+}
+
+.hk-recap-series {
+  font-family: var(--font-display-cn);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hk-recap-source {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.hk-recap-body {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.hk-recap-divider {
+  width: 1px;
+  height: 100%;
+  background: var(--rule);
+  align-self: stretch;
+}
+
+.hk-recap-col-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.hk-recap-num {
+  font-family: var(--hero-num-font);
+  font-style: var(--hero-num-style);
+  font-weight: var(--hero-num-weight);
+  font-size: 96px;
+  line-height: 1;
+  letter-spacing: var(--hero-num-track);
+  color: var(--text);
+}
+
+.hk-recap-label {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.hk-recap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hk-recap-item {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
+  animation: hk-item-in var(--dur-base) ease-out both;
+}
+
+.hk-recap-idx {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-faint);
+  min-width: 24px;
+}
+
+.hk-recap-text {
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--text-2);
+}
+
+.hk-recap-foot {
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  color: var(--text-mute);
+  text-align: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  animation: hk-fade-in var(--dur-slow) ease-out 400ms both;
+}
+
+/* ── Step 1: Diagnosis ── */
+.hk-diagnosis {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 var(--stage-pad-x);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  text-align: center;
+  animation: hk-fade-in var(--dur-base) ease-out both;
+}
+
+.hk-diag-lead {
+  font-family: var(--font-body);
+  font-size: 22px;
+  color: var(--text-mute);
+}
+
+.hk-diag-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.hk-diag-strike {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 400;
+  color: var(--text-faint);
+  text-decoration: line-through;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
+  animation: hk-strike var(--dur-slow) ease-out both;
+}
+
+.hk-diag-rule {
+  width: 120px;
+  height: 2px;
+  background: var(--accent);
+  animation: hk-rule-grow var(--dur-base) ease-out 300ms both;
+}
+
+.hk-diag-truth {
+  font-family: var(--font-display-cn);
+  font-size: 100px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+  animation: hk-truth-in var(--dur-slow) ease-out 500ms both;
+}
+
+.hk-diag-accent {
+  font-style: normal;
+  color: var(--accent);
+  position: relative;
+}
+
+.hk-diag-accent::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 4px;
+  background: var(--accent);
+  animation: hk-accent-line var(--dur-base) ease-out 900ms both;
+}
+
+.hk-diag-pulse {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: hk-pulse 3500ms ease-in-out infinite;
+  margin-top: 20px;
+}
+
+/* ── Step 2: Question ── */
+.hk-question {
+  width: 100%;
+  max-width: 1000px;
+  padding: 0 var(--stage-pad-x);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+  animation: hk-fade-in var(--dur-cinematic) ease-out both;
+}
+
+.hk-q-context {
+  font-family: var(--font-body);
+  font-size: 28px;
+  color: var(--text-mute);
+}
+
+.hk-q-hero {
+  font-family: var(--font-display-cn);
+  font-size: 160px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  margin: 0;
+  animation: hk-hero-pop var(--dur-slow) ease-out 200ms both;
+}
+
+.hk-q-underline {
+  width: 200px;
+  height: 4px;
+  background: var(--text-mute);
+  animation: hk-rule-grow var(--dur-base) ease-out 600ms both;
+}
+
+/* ── Step 3: Map ── */
+.hk-map {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 var(--stage-pad-x);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  animation: hk-fade-in var(--dur-base) ease-out both;
+}
+
+.hk-map-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.hk-map-prefix {
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--text-mute);
+}
+
+.hk-map-count {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.hk-map-rule {
+  height: 2px;
+  background: var(--text);
+  animation: hk-rule-grow var(--dur-base) ease-out 200ms both;
+}
+
+.hk-map-list {
+  display: flex;
+  gap: 32px;
+}
+
+.hk-map-card {
+  flex: 1;
+  padding: 32px;
+  border: 1px solid var(--rule);
+  background: var(--surface-2);
+  display: flex;
+  gap: 20px;
+  animation: hk-card-in var(--dur-slow) ease-out both;
+}
+
+.hk-map-card-num {
+  font-family: var(--hero-num-font);
+  font-style: var(--hero-num-style);
+  font-weight: var(--hero-num-weight);
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: var(--hero-num-track);
+  color: var(--accent);
+  min-width: 60px;
+}
+
+.hk-map-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hk-map-card-title {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.hk-map-card-desc {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text-2);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.hk-map-note {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text-faint);
+  text-align: center;
+  font-style: italic;
+  animation: hk-fade-in var(--dur-slow) ease-out 600ms both;
+}
+
+/* ── Animations ── */
+@keyframes hk-fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hk-item-in {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes hk-strike {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes hk-truth-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes hk-accent-line {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes hk-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50%      { opacity: 1;   transform: scale(1.3); }
+}
+
+@keyframes hk-hero-pop {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes hk-rule-grow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes hk-card-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Shared animation keyframes ── */
+@keyframes ink-spread {
+  0%   { opacity: 0; filter: blur(12px); transform: scale(0.94); }
+  50%  { opacity: 0.7; filter: blur(4px); }
+  100% { opacity: 1; filter: blur(0); transform: scale(1); }
+}
+@keyframes curtain-in {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); }
+  to   { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes count-flicker {
+  0%   { opacity: 0; }
+  20%  { opacity: 0.4; }
+  25%  { opacity: 0.1; }
+  30%  { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+@keyframes hk-fade-left { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes hk-fade-right { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }

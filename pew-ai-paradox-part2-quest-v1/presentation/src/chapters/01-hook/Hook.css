@@ -1,0 +1,488 @@
+/* ═══════════════════════════════════════════
+   Hook 章节样式 — newsroom-v2 优化版
+   前缀: .hk-
+   设计原则: 信息优先 / 非对称布局 / 严格accent预算 / 极端字号对比
+   ═══════════════════════════════════════════ */
+
+.hk-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+}
+
+/* ═══ Step 0: 上期回顾 — 双栏：标题+层级图 ═══ */
+.hk-recap {
+  width: 100%;
+  max-width: 1600px;
+  display: flex;
+  gap: 80px;
+  align-items: center;
+}
+
+.hk-recap-left {
+  flex: 0 0 40%;
+  animation: hk-fade-slide-right 0.7s var(--ease-quart) both;
+}
+
+.hk-recap-headline {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 36px;
+}
+
+.hk-recap-prefix {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 400;
+  color: var(--text-mute);
+}
+
+.hk-recap-num {
+  font-family: var(--font-display-en);
+  font-size: 160px;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  color: var(--accent);
+  line-height: 0.85;
+  animation: hk-num-scale 0.5s var(--ease-overshoot) 0.2s both;
+}
+
+.hk-recap-suffix {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 400;
+  color: var(--text-mute);
+}
+
+.hk-recap-desc {
+  font-family: var(--font-body);
+  font-size: 24px;
+  line-height: 1.7;
+  color: var(--text-mute);
+  margin: 0;
+}
+
+/* 恐惧层级 — 右侧可视化 */
+.hk-recap-right {
+  flex: 1;
+  animation: hk-fade-slide-left 0.7s var(--ease-quart) 0.15s both;
+}
+
+.hk-fear-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hk-fear-layer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 20px;
+  border-left: 3px solid transparent;
+  opacity: 0;
+  animation: hk-layer-reveal 0.4s var(--ease-quart) both;
+  transition: background 0.3s ease;
+}
+
+/* 表层: 最浅 — 几乎透明 */
+.hk-fear-表层 {
+  border-left-color: var(--rule);
+  background: transparent;
+}
+
+.hk-fear-表层 .hk-fear-depth { color: var(--text-faint); }
+
+/* 中层: 轻微着色 */
+.hk-fear-中层 {
+  border-left-color: var(--text-faint);
+  background: rgba(150, 142, 122, 0.06);
+}
+
+.hk-fear-中层 .hk-fear-depth { color: var(--text-mute); }
+
+/* 深层: 明显着色 */
+.hk-fear-深层 {
+  border-left-color: var(--text-mute);
+  background: rgba(150, 142, 122, 0.12);
+}
+
+.hk-fear-深层 .hk-fear-depth { color: var(--text-mute); }
+
+/* 核心: 最重 — 接近文字色 */
+.hk-fear-核心 {
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.hk-fear-核心 .hk-fear-label { font-weight: 700; }
+.hk-fear-核心 .hk-fear-depth { color: var(--accent); }
+
+.hk-fear-index {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-faint);
+  min-width: 28px;
+  text-align: right;
+}
+
+.hk-fear-label {
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text);
+  flex: 1;
+}
+
+.hk-fear-depth {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  min-width: 48px;
+  text-align: right;
+}
+
+/* ═══ Step 1: 核心问题 — 左对齐非对称 ═══ */
+.hk-question {
+  width: 100%;
+  max-width: 1400px;
+  padding-left: 60px;
+}
+
+.hk-q-context {
+  font-family: var(--font-body);
+  font-size: 22px;
+  color: var(--text-faint);
+  margin-bottom: 16px;
+  animation: hk-fade-in 0.5s var(--ease-quart) both;
+}
+
+.hk-q-rule {
+  width: 80px;
+  height: 2px;
+  background: var(--accent);
+  margin-bottom: 48px;
+  animation: hk-rule-grow 0.6s var(--ease-quart) 0.15s both;
+}
+
+.hk-q-main {
+  animation: hk-rise-up 0.7s var(--ease-quart) 0.3s both;
+}
+
+.hk-q-lead {
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 300;
+  color: var(--text-mute);
+  margin: 0 0 20px;
+  line-height: 1.3;
+}
+
+.hk-q-hero {
+  font-family: var(--font-display-cn);
+  font-size: 100px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.hk-q-accent {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.hk-q-source {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 48px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-faint);
+  letter-spacing: 0.08em;
+  animation: hk-fade-in 0.5s var(--ease-quart) 0.6s both;
+}
+
+.hk-q-source-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ═══ Step 2: 表面答案划掉 → 真正答案 ═══ */
+.hk-surface {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.hk-surface-old {
+  animation: hk-fade-in 0.4s var(--ease-quart) both;
+  margin-bottom: 40px;
+}
+
+.hk-surface-strike {
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  font-weight: 300;
+  color: var(--text-faint);
+  position: relative;
+  display: inline-block;
+}
+
+.hk-surface-strike::after {
+  content: "";
+  position: absolute;
+  left: -6%;
+  top: 48%;
+  width: 112%;
+  height: 4px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: hk-strike-line 0.5s var(--ease-expo) 0.5s both;
+}
+
+.hk-surface-break {
+  width: 120px;
+  height: 2px;
+  background: var(--rule);
+  margin: 0 auto 48px;
+  animation: hk-break-grow 0.5s var(--ease-quart) 1s both;
+}
+
+.hk-surface-new {
+  text-align: center;
+  animation: hk-rise-up 0.7s var(--ease-quart) 1.2s both;
+}
+
+.hk-surface-hero {
+  font-family: var(--font-display-cn);
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+  margin: 0 0 28px;
+  letter-spacing: -0.02em;
+}
+
+.hk-surface-accent {
+  color: var(--accent);
+}
+
+.hk-surface-sub {
+  font-family: var(--font-body);
+  font-size: 24px;
+  line-height: 1.7;
+  color: var(--text-mute);
+  margin: 0;
+  max-width: 800px;
+}
+
+/* ═══ Step 3: 本文地图 — 结构化双栏 ═══ */
+.hk-map {
+  width: 100%;
+  max-width: 1600px;
+}
+
+.hk-map-header {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  margin-bottom: 0;
+  animation: hk-fade-in 0.5s var(--ease-quart) both;
+}
+
+.hk-map-title {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.hk-map-sub {
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-faint);
+  margin: 0;
+}
+
+.hk-map-rule {
+  width: 100%;
+  height: 1px;
+  background: var(--rule);
+  margin: 20px 0 36px;
+  animation: hk-rule-grow-full 0.5s var(--ease-quart) 0.1s both;
+}
+
+.hk-map-body {
+  display: flex;
+  gap: 48px;
+}
+
+.hk-map-col {
+  flex: 1;
+}
+
+.hk-map-col-forces {
+  flex: 1.4;
+}
+
+.hk-map-col-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.hk-map-col-num {
+  font-family: var(--font-display-en);
+  font-size: 56px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text);
+}
+
+.hk-map-col-forces .hk-map-col-num {
+  color: var(--accent);
+}
+
+.hk-map-col-mech .hk-map-col-num {
+  color: var(--accent-2);
+}
+
+.hk-map-col-name {
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.hk-map-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hk-map-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  opacity: 0;
+  animation: hk-row-cascade 0.4s var(--ease-quart) both;
+}
+
+.hk-map-row-force {
+  border-left: 3px solid var(--accent);
+  background: transparent;
+}
+
+.hk-map-row-mech {
+  border-left: 3px solid var(--accent-2);
+  background: transparent;
+}
+
+.hk-map-row-idx {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-faint);
+  min-width: 28px;
+  text-align: right;
+}
+
+.hk-map-row-label {
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text);
+  min-width: 120px;
+}
+
+.hk-map-row-note {
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--text-mute);
+  flex: 1;
+}
+
+.hk-map-sep {
+  width: 1px;
+  background: var(--rule);
+  align-self: stretch;
+  opacity: 0;
+  animation: hk-fade-in 0.4s var(--ease-quart) 0.3s both;
+}
+
+/* ═══ Keyframes ═══ */
+@keyframes hk-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes hk-fade-slide-right {
+  from { opacity: 0; transform: translateX(-32px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes hk-fade-slide-left {
+  from { opacity: 0; transform: translateX(32px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes hk-num-scale {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes hk-layer-reveal {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes hk-rule-grow {
+  from { width: 0; opacity: 0; }
+  to { width: 80px; opacity: 1; }
+}
+
+@keyframes hk-break-grow {
+  from { width: 0; opacity: 0; }
+  to { width: 120px; opacity: 1; }
+}
+
+@keyframes hk-rule-grow-full {
+  from { transform: scaleX(0); transform-origin: left; }
+  to { transform: scaleX(1); transform-origin: left; }
+}
+
+@keyframes hk-rise-up {
+  from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hk-strike-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes hk-row-cascade {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}

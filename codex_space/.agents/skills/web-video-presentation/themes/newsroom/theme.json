@@ -1,0 +1,34 @@
+{
+  "id": "newsroom",
+  "name": "Newsroom",
+  "nameZh": "报社",
+  "description": "Newsprint cream backdrop with ink-black serif type and a banner red accent. Old-school broadsheet / documentary feel — feels like a New York Times feature article.",
+  "descriptionZh": "报纸奶油底 + 墨黑 serif + 报头红强调色. 老派大报 / 纪录片气质, 像一篇 NYT 特稿.",
+  "templateNotesZh": [
+    "页面中心必须有证据物件：日历、文件夹、账单、剪报、报告页、排行榜、红线批注或数据表。",
+    "标题短时用证据图补足画面，不留无意义大空白。",
+    "主视觉文案优先中文；英文只作来源标签或小号脚注。",
+    "可用半调剪影、纸纹扫描、红笔标记、低饱和新闻图片；不伪造真实 logo 或新闻截图。"
+  ],
+  "mood": [
+    "light",
+    "newspaper",
+    "editorial",
+    "serif",
+    "documentary",
+    "warm"
+  ],
+  "bestFor": [
+    "纪录片 / 报道",
+    "深度评测",
+    "时事评论",
+    "AI 产品分析",
+    "热点解读"
+  ],
+  "preview": {
+    "shell": "#ebe5d6",
+    "surface": "#f4ede0",
+    "text": "#1a1a1a",
+    "accent": "#c9302c"
+  }
+}

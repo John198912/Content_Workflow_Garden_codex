@@ -1,0 +1,181 @@
+.avc-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 82px 104px;
+  overflow: hidden;
+  color: var(--text);
+  background: var(--surface);
+  font-family: var(--font-display-cn);
+}
+
+.avc-kicker {
+  position: absolute;
+  top: 42px;
+  left: 104px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  color: var(--text-mute);
+}
+
+.avc-front {
+  height: 100%;
+  display: grid;
+  place-content: center;
+}
+
+.avc-headline {
+  max-width: 1280px;
+  font-size: 150px;
+  line-height: 0.98;
+  font-weight: 900;
+  text-align: center;
+}
+
+.avc-subline {
+  margin-top: 34px;
+  font-family: var(--font-body);
+  font-size: 44px;
+  text-align: center;
+  color: var(--text-2);
+}
+
+.avc-price-tag {
+  position: absolute;
+  right: 150px;
+  bottom: 126px;
+  padding: 26px 42px;
+  border: 3px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-display-en);
+  font-size: 44px;
+  transform: rotate(-8deg);
+  animation: avcStamp 640ms ease both;
+}
+
+.avc-desk {
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 34px;
+  align-items: center;
+}
+
+.avc-doc {
+  min-height: 560px;
+  padding: 38px;
+  border: 1px solid var(--rule);
+  background:
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--text) 8%, transparent) 0 1px, transparent 1px 12px),
+    var(--surface-2);
+  opacity: 0.22;
+  transform: translateY(36px) rotate(-2deg);
+}
+
+.avc-doc.is-active {
+  opacity: 1;
+  transform: translateY(0) rotate(-2deg);
+  animation: avcDocIn 520ms ease both;
+}
+
+.avc-doc:nth-child(2) {
+  transform: translateY(36px) rotate(1.5deg);
+}
+
+.avc-doc:nth-child(2).is-active {
+  transform: translateY(0) rotate(1.5deg);
+}
+
+.avc-doc span {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--accent);
+  letter-spacing: 0.16em;
+}
+
+.avc-doc h2 {
+  margin: 150px 0 0;
+  font-size: 62px;
+  line-height: 1.05;
+}
+
+.avc-doc p {
+  margin: 28px 0 0;
+  font-family: var(--font-body);
+  font-size: 30px;
+  color: var(--text-2);
+}
+
+.avc-board {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 180px 1fr;
+  align-items: center;
+  gap: 42px;
+}
+
+.avc-old,
+.avc-new {
+  position: relative;
+  min-height: 500px;
+  padding: 48px;
+  border: 2px solid var(--text);
+  background: var(--surface-2);
+}
+
+.avc-old span,
+.avc-new span {
+  font-family: var(--font-mono);
+  color: var(--text-mute);
+  font-size: 24px;
+  letter-spacing: 0.12em;
+}
+
+.avc-old b,
+.avc-new b {
+  display: block;
+  margin-top: 126px;
+  font-size: 120px;
+  line-height: 1;
+}
+
+.avc-old i {
+  position: absolute;
+  left: 34px;
+  right: 34px;
+  top: 256px;
+  height: 12px;
+  background: var(--accent);
+  transform: rotate(-8deg);
+}
+
+.avc-new {
+  box-shadow: 22px 22px 0 color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.avc-new b {
+  color: var(--accent);
+}
+
+.avc-arrow {
+  color: var(--accent);
+  font-family: var(--font-display-en);
+  font-size: 120px;
+  text-align: center;
+}
+
+@keyframes avcDocIn {
+  from {
+    opacity: 0;
+    transform: translateY(80px) rotate(-4deg);
+  }
+}
+
+@keyframes avcStamp {
+  from {
+    transform: scale(1.5) rotate(-8deg);
+    opacity: 0;
+  }
+}
+

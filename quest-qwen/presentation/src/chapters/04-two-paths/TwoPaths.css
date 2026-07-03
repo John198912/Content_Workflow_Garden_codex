@@ -1,0 +1,566 @@
+/* ═══════════════════════════════════════════════════════════════
+   Chapter 4 · two-paths — Mollick 两个教育实验
+   CSS prefix: .qtp-   ·   theme: newsroom-v2
+   设计理念：报纸对比特刊 + 实验数据卡 + 社论并排比较
+   ═══════════════════════════════════════════════════════════════ */
+.qtp-stage {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ═══ Step 0: Intro ═══ */
+.qtp-intro-scene { padding: 0 var(--stage-pad-x); }
+.qtp-intro-layout {
+  max-width: 1100px; width: 100%;
+  text-align: center;
+}
+.qtp-intro-kicker {
+  font-family: var(--font-mono); font-size: 13px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+}
+.qtp-intro-headline {
+  font-family: var(--font-display-cn);
+  font-size: 108px; font-weight: 700;
+  line-height: 1.08; letter-spacing: 0.03em;
+  color: var(--text);
+  margin: 0 0 20px 0;
+}
+.qtp-intro-headline.in {
+  animation: qtp-headline-in var(--dur-cinematic) var(--ease-expo) both;
+}
+@keyframes qtp-headline-in {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.qtp-accent { color: var(--accent); }
+.qtp-blue { color: var(--accent-2); }
+.qtp-intro-rule {
+  width: 80px; height: 3px;
+  background: var(--accent);
+  margin: 0 auto 32px auto;
+  transform-origin: center center;
+}
+.qtp-intro-rule.rule-grow.in {
+  animation: qtp-rule-grow var(--dur-slow) var(--ease-expo) both;
+}
+@keyframes qtp-rule-grow {
+  from { transform: scaleX(0); opacity: 0; }
+  to   { transform: scaleX(1); opacity: 1; }
+}
+.qtp-intro-paths {
+  display: flex; justify-content: center; gap: 48px;
+}
+.qtp-path-tag {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.qtp-path-tag.v2-glow-breathe {
+  --pulse-dur: 4000ms;
+  --glow-blur: 8px;
+}
+.qtp-path-label {
+  font-family: var(--font-display-cn); font-size: 24px;
+  font-weight: 700; color: var(--text);
+  padding: 6px 28px;
+  border: var(--bw-2) solid var(--text);
+}
+.qtp-path-desc {
+  font-family: var(--font-body); font-size: 15px;
+  color: var(--text-mute);
+}
+
+/* ═══ Step 1: Turkey experiment ═══ */
+.qtp-turkey-scene { padding: 0 var(--stage-pad-x); }
+.qtp-turkey-layout {
+  max-width: 1200px; width: 100%;
+  display: flex; flex-direction: column; gap: 32px;
+}
+
+/* experiment header */
+.qtp-exp-header {
+  display: flex; align-items: baseline; gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--text);
+}
+.qtp-exp-flag {
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  background: var(--accent); color: var(--surface-2);
+  padding: 3px 10px; line-height: 1.4;
+}
+.qtp-flag-blue {
+  background: var(--accent-2);
+}
+.qtp-exp-meta {
+  font-family: var(--font-body); font-size: 15px;
+  color: var(--text-mute);
+}
+
+/* scenario cards */
+.qtp-scenarios {
+  display: flex; flex-direction: column; gap: 20px;
+}
+.qtp-scenario-card {
+  background: var(--surface-2);
+  border: var(--rule-w) solid var(--rule);
+  padding: 28px 36px;
+  position: relative;
+}
+.qtp-scenario-good.v2-glow-breathe {
+  --pulse-dur: 4000ms;
+  --glow-blur: 10px;
+  --glow-color: rgba(31,58,95,0.20);
+}
+.qtp-scenario-bad.v2-glow-breathe {
+  --pulse-dur: 4000ms;
+  --glow-blur: 10px;
+  --glow-color: rgba(200,38,13,0.20);
+}
+.qtp-scenario-card::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--surface-pattern);
+  background-size: var(--surface-pattern-size);
+  opacity: calc(var(--surface-pattern-opacity) * 0.6);
+  mix-blend-mode: var(--surface-pattern-blend);
+  pointer-events: none;
+}
+.qtp-scenario-title {
+  font-family: var(--font-display-cn); font-size: 22px;
+  font-weight: 700; color: var(--text);
+  margin-bottom: 14px;
+}
+.qtp-data-bar-wrap {
+  width: 100%; height: 10px;
+  background: var(--surface-3);
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+}
+.qtp-data-bar-wrap.qtp-bar-shimmer::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  animation: qtp-shimmer-slide 2s ease-in-out infinite;
+}
+@keyframes qtp-shimmer-slide {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(100%); }
+}
+.qtp-data-bar {
+  height: 100%;
+}
+.qtp-bar-good {
+  background: var(--accent-2);
+}
+.qtp-bar-bad {
+  background: var(--accent);
+}
+.qtp-bar-blue {
+  background: var(--accent-2);
+}
+.qtp-scenario-verdict {
+  font-family: var(--font-body); font-size: 16px;
+  line-height: 1.5;
+}
+.qtp-verdict-good { color: var(--accent-2); }
+.qtp-verdict-bad { color: var(--accent); }
+
+/* pullquote */
+.qtp-pullquote {
+  font-family: var(--font-display-cn);
+  font-size: 36px; font-weight: 700;
+  line-height: 1.3; color: var(--text);
+  margin: 8px 0 0 0;
+  padding: 0 0 0 20px;
+  border-left: 3px solid var(--accent);
+}
+.qtp-pullquote.v2-breathe {
+  --pulse-dur: 4500ms;
+  --pulse-scale: 1.01;
+}
+.qtp-pullquote .qtp-accent {
+  animation: qtp-accent-pulse 3000ms ease-in-out infinite;
+}
+@keyframes qtp-accent-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.6; }
+}
+.qtp-pullquote.in {
+  animation: qtp-reveal var(--dur-slow) var(--ease-expo) 0.4s both;
+}
+
+/* ═══ Step 2: Taipei experiment ═══ */
+.qtp-taipei-scene { padding: 0 var(--stage-pad-x); }
+.qtp-taipei-layout {
+  max-width: 1100px; width: 100%;
+  display: flex; flex-direction: column; gap: 28px;
+  align-items: center;
+}
+
+/* method flow */
+.qtp-method-flow {
+  display: flex; align-items: center; gap: 20px;
+  margin: 8px 0;
+}
+.qtp-method-box {
+  background: var(--surface-2);
+  border: var(--rule-w) solid var(--rule);
+  padding: 20px 28px;
+  position: relative;
+}
+.qtp-method-box::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--surface-pattern);
+  background-size: var(--surface-pattern-size);
+  opacity: calc(var(--surface-pattern-opacity) * 0.5);
+  mix-blend-mode: var(--surface-pattern-blend);
+  pointer-events: none;
+}
+.qtp-method-text {
+  font-family: var(--font-display-cn); font-size: 20px;
+  font-weight: 600; color: var(--text);
+}
+.qtp-method-arrow {
+  font-family: var(--font-mono); font-size: 24px;
+  color: var(--text-faint);
+}
+.qtp-method-arrow.qtp-arrow-pulse.in {
+  animation: qtp-arrow-pulse-anim 1500ms ease-in-out infinite;
+}
+@keyframes qtp-arrow-pulse-anim {
+  0%, 100% { opacity: 0.5; transform: translateX(0); }
+  50%      { opacity: 1; transform: translateX(4px); }
+}
+
+/* result card */
+.qtp-result-card {
+  background: var(--surface-2);
+  border: var(--bw-2) solid var(--accent-2);
+  padding: 28px 40px;
+  width: 100%;
+  position: relative;
+}
+.qtp-result-card.v2-glow-breathe {
+  --pulse-dur: 4000ms;
+  --glow-blur: 12px;
+  --glow-color: rgba(31,58,95,0.18);
+}
+.qtp-result-card::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--surface-pattern);
+  background-size: var(--surface-pattern-size);
+  opacity: calc(var(--surface-pattern-opacity) * 0.5);
+  mix-blend-mode: var(--surface-pattern-blend);
+  pointer-events: none;
+}
+.qtp-result-label {
+  font-family: var(--font-mono); font-size: 12px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-mute);
+  margin-bottom: 12px;
+}
+.qtp-result-verdict {
+  font-family: var(--font-display-cn); font-size: 22px;
+  font-weight: 700; color: var(--accent-2);
+  margin-top: 14px;
+}
+.qtp-taipei-closing {
+  font-family: var(--font-display-cn); font-size: 24px;
+  color: var(--text-mute); font-style: italic;
+  margin-top: 4px;
+}
+.qtp-taipei-closing.in {
+  animation: qtp-reveal var(--dur-slow) var(--ease-expo) 0.6s both;
+}
+
+/* ═══ Step 3: Side-by-side comparison ═══ */
+.qtp-compare-scene { padding: 0 var(--stage-pad-x); }
+.qtp-compare-layout {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0;
+  max-width: 1200px; width: 100%;
+  align-items: start;
+}
+.qtp-compare-col {
+  padding: 40px 48px;
+}
+.qtp-compare-divider {
+  width: 1px;
+  background: var(--rule);
+  align-self: stretch;
+}
+.qtp-col-header {
+  font-family: var(--font-display-cn); font-size: 32px;
+  font-weight: 700;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--text);
+  margin-bottom: 24px;
+}
+.qtp-header-red { color: var(--accent); }
+.qtp-header-blue { color: var(--accent-2); }
+.qtp-col-list {
+  list-style: none; padding: 0; margin: 0;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.qtp-col-item {
+  display: flex; align-items: baseline; gap: 12px;
+  font-family: var(--font-body); font-size: 24px;
+  line-height: 1.5;
+}
+.qtp-item-marker {
+  font-family: var(--font-mono); font-size: 18px;
+  min-width: 20px;
+}
+.qtp-item-red { color: var(--text); }
+.qtp-item-red .qtp-item-marker { color: var(--accent); }
+.qtp-item-blue { color: var(--text); }
+.qtp-item-blue .qtp-item-marker { color: var(--accent-2); }
+
+/* ═══ Step 4: arXiv research ═══ */
+.qtp-arxiv-scene { padding: 0 var(--stage-pad-x); }
+.qtp-arxiv-layout {
+  max-width: 1100px; width: 100%;
+  display: flex; flex-direction: column; gap: 28px;
+  align-items: center;
+}
+.qtp-arxiv-header {
+  display: flex; align-items: baseline; gap: 16px;
+  text-align: center;
+}
+.qtp-arxiv-badge {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  background: var(--text); color: var(--surface-2);
+  padding: 3px 10px; line-height: 1.4;
+}
+.qtp-arxiv-meta {
+  font-family: var(--font-body); font-size: 15px;
+  color: var(--text-mute);
+}
+.qtp-arxiv-finding {
+  text-align: center;
+}
+.qtp-finding-text {
+  font-family: var(--font-body); font-size: 24px;
+  line-height: 1.6; color: var(--text-2);
+  margin: 0;
+}
+.qtp-finding-warn {
+  font-family: var(--font-display-cn); font-size: 28px;
+  font-weight: 700; line-height: 1.4;
+  color: var(--accent);
+  margin: 8px 0 0 0;
+}
+.qtp-arxiv-finding.in {
+  animation: qtp-reveal var(--dur-slow) var(--ease-expo) 0.3s both;
+}
+.qtp-arxiv-cards {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; width: 100%;
+}
+.qtp-arxiv-card {
+  padding: 24px 28px;
+  background: var(--surface-2);
+  position: relative;
+}
+.qtp-arxiv-card::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--surface-pattern);
+  background-size: var(--surface-pattern-size);
+  opacity: calc(var(--surface-pattern-opacity) * 0.5);
+  mix-blend-mode: var(--surface-pattern-blend);
+  pointer-events: none;
+}
+.qtp-card-risk { border: var(--bw-2) solid var(--accent); }
+.qtp-card-risk.v2-glow-breathe {
+  --pulse-dur: 4000ms;
+  --glow-blur: 10px;
+  --glow-color: rgba(200,38,13,0.18);
+}
+.qtp-card-safe { border: var(--bw-2) solid var(--accent-2); }
+.qtp-card-safe.v2-glow-breathe {
+  --pulse-dur: 4000ms;
+  --glow-blur: 10px;
+  --glow-color: rgba(31,58,95,0.18);
+}
+.qtp-arxiv-card-label {
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-mute);
+  margin-bottom: 10px;
+}
+.qtp-arxiv-card-text {
+  font-family: var(--font-display-cn); font-size: 20px;
+  font-weight: 600; color: var(--text);
+}
+.qtp-arxiv-conclusion {
+  font-family: var(--font-display-cn); font-size: 30px;
+  font-weight: 700; line-height: 1.4;
+  color: var(--text);
+  text-align: center;
+  margin-top: 4px;
+}
+
+/* shared reveal */
+@keyframes qtp-reveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══ v2 animation enhancements ═══ */
+
+/* Step 0: gradient-text + trace-outline + rule-grow + glow-breathe */
+.qtp-intro-headline.v2-gradient-text {
+  --grad-c1: var(--accent);
+  --grad-c2: var(--accent-2);
+  --grad-dur: 6000ms;
+}
+.qtp-path-tag.v2-trace-outline {
+  --trace-dur: var(--dur-slow);
+}
+.qtp-intro-rule.v2-glow-breathe {
+  --pulse-dur: 3500ms;
+  --glow-blur: 5px;
+}
+
+/* Step 1: slide-in + shimmer + spotlight + bar-glow + verdict slide */
+.qtp-scenario-good.v2-slide-in {
+  --slide-x: 40px;
+  --slide-rot: 0.5deg;
+}
+.qtp-scenario-bad.v2-slide-in {
+  --slide-x: -40px;
+  --slide-rot: -0.5deg;
+}
+.qtp-scenario-good.v2-glow-breathe {
+  --pulse-dur: 4000ms;
+  --glow-blur: 14px;
+  --glow-color: rgba(31,58,95,0.20);
+}
+.qtp-scenario-bad.v2-glow-breathe {
+  --pulse-dur: 4000ms;
+  --glow-blur: 14px;
+  --glow-color: rgba(200,38,13,0.20);
+}
+.qtp-data-bar-wrap.v2-shimmer {
+  --shimmer-dur: 1500ms;
+  --shimmer-color: rgba(255,255,255,0.12);
+}
+.qtp-data-bar.qtp-bar-glow {
+  animation: qtp-bar-glow 1800ms ease-in-out 1200ms infinite;
+}
+@keyframes qtp-bar-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+  50%      { box-shadow: 0 0 12px 3px rgba(255,255,255,0.25); }
+}
+.qtp-scenario-verdict.qtp-verdict-slide {
+  opacity: 0;
+  animation: qtp-verdict-slide-up var(--dur-base) var(--ease-expo) 1400ms both;
+}
+@keyframes qtp-verdict-slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.qtp-pullquote.v2-spotlight {
+  --spotlight-size: 350px;
+  --spotlight-color: rgba(20,17,11,0.28);
+}
+
+/* Step 2: stagger + glow-border + breathe + result-pop */
+.qtp-method-flow.v2-stagger {
+  --stagger-gap: 200ms;
+}
+.qtp-result-card.v2-glow-border {
+  --glow-blur: 14px;
+  --glow-2: rgba(31,58,95,0.14);
+}
+.qtp-result-verdict.qtp-result-pop {
+  opacity: 0;
+  animation: qtp-result-pop-anim 600ms var(--ease-expo) 1200ms both;
+}
+@keyframes qtp-result-pop-anim {
+  from { opacity: 0; transform: scale(0.7); }
+  60%  { opacity: 1; transform: scale(1.08); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.qtp-result-verdict.v2-breathe {
+  --pulse-dur: 3500ms;
+  --pulse-scale: 1.03;
+}
+.qtp-taipei-closing.v2-breathe {
+  --pulse-dur: 4000ms;
+  --pulse-scale: 1.02;
+}
+
+/* Step 3: gradient-text + stagger + rule-grow + ripple + item-highlight + vs */
+.qtp-header-red.v2-gradient-text {
+  --grad-c1: var(--text);
+  --grad-c2: var(--accent);
+}
+.qtp-header-blue.v2-gradient-text {
+  --grad-c1: var(--text);
+  --grad-c2: var(--accent-2);
+}
+.qtp-col-header.v2-ripple {
+  --ripple-x: 50%;
+  --ripple-y: 100%;
+}
+.qtp-col-list.v2-stagger {
+  --stagger-gap: 140ms;
+}
+.qtp-col-item {
+  border-left: 3px solid transparent;
+  padding-left: 12px;
+  animation: qtp-item-highlight 600ms var(--ease-expo) both;
+  animation-delay: calc(var(--i, 0) * 200ms + 400ms);
+}
+.qtp-item-red { animation-name: qtp-item-highlight-red; }
+.qtp-item-blue { animation-name: qtp-item-highlight-blue; }
+@keyframes qtp-item-highlight-red {
+  from { border-left-color: transparent; opacity: 0.4; }
+  50%  { border-left-color: var(--accent); opacity: 1; }
+  to   { border-left-color: var(--accent); opacity: 1; }
+}
+@keyframes qtp-item-highlight-blue {
+  from { border-left-color: transparent; opacity: 0.4; }
+  50%  { border-left-color: var(--accent-2); opacity: 1; }
+  to   { border-left-color: var(--accent-2); opacity: 1; }
+}
+.qtp-compare-vs {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display-en);
+  font-size: 20px; font-weight: 700;
+  color: var(--text-faint);
+  padding: 0 20px;
+  align-self: stretch;
+}
+.qtp-compare-vs.qtp-vs-pulse {
+  animation: qtp-vs-pulse-anim 2000ms ease-in-out infinite;
+}
+@keyframes qtp-vs-pulse-anim {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.15); }
+}
+
+/* Step 4: trace-outline + delayed conclusion reveal */
+.qtp-arxiv-card.v2-trace-outline {
+  --trace-dur: var(--dur-slow);
+}
+.qtp-arxiv-conclusion.in {
+  animation: qtp-reveal var(--dur-slow) var(--ease-expo) 1.5s both;
+}
+.qtp-arxiv-conclusion .qtp-accent.v2-breathe,
+.qtp-arxiv-conclusion .qtp-blue.v2-breathe {
+  --pulse-dur: 3000ms;
+  --pulse-scale: 1.05;
+}
+.qtp-arxiv-layout.v2-mesh {
+  --mesh-opacity: 0.18;
+  position: relative;
+}

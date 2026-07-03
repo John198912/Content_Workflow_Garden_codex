@@ -1,0 +1,65 @@
+/* ── Stage Three: Define Meaning ── */
+.s3-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.s3-tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--text-mute); padding: 4px 12px; border: 1px solid var(--rule); display: inline-block; }
+.s3-accent { font-style: normal; color: var(--accent); }
+
+.s3-intro { width: 100%; max-width: 1100px; padding: 0 var(--stage-pad-x); display: flex; flex-direction: column; gap: 28px; animation: s3-fade var(--dur-base) ease-out both; }
+.s3-intro-title { font-family: var(--font-display-cn); font-size: 44px; font-weight: 700; color: var(--text); margin: 0; }
+.s3-intro-fears { display: flex; gap: 16px; }
+.s3-fear { font-family: var(--font-body); font-size: 18px; color: var(--text-2); padding: 10px 20px; border: 1px solid var(--rule); background: var(--surface-2); }
+.s3-fear-anchor { border-color: var(--accent); color: var(--accent); }
+.s3-intro-progress { display: flex; gap: 8px; }
+.s3-progress-bar { flex: 1; height: 3px; background: var(--rule); }
+.s3-progress-active { background: var(--accent); }
+
+.s3-fill { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center; animation: s3-fade var(--dur-cinematic) ease-out both; }
+.s3-fill-hero { font-family: var(--font-display-cn); font-size: 56px; font-weight: 700; color: var(--text); margin: 0; line-height: 1.3; animation: s3-hero-in var(--dur-slow) ease-out 200ms both; }
+.s3-fill-blank { font-style: normal; color: var(--accent); border-bottom: 4px solid var(--accent); padding: 0 24px; }
+.s3-fill-sub { font-family: var(--font-body); font-size: 20px; color: var(--text-mute); margin: 0; }
+
+.s3-examples { width: 100%; max-width: 1100px; padding: 0 var(--stage-pad-x); animation: s3-fade var(--dur-base) ease-out both; }
+.s3-examples-list { display: flex; flex-direction: column; gap: 16px; }
+.s3-example-card { display: flex; align-items: baseline; gap: 20px; padding: 24px 28px; border-left: 3px solid var(--rule); background: var(--surface-2); animation: s3-slide var(--dur-slow) ease-out both; }
+.s3-example-num { font-family: var(--hero-num-font); font-style: var(--hero-num-style); font-size: 28px; color: var(--text-faint); min-width: 36px; }
+.s3-example-text { font-family: var(--font-body); font-size: 20px; color: var(--text-2); margin: 0; line-height: 1.5; font-style: italic; }
+
+.s3-token { width: 100%; max-width: 1000px; padding: 0 var(--stage-pad-x); position: relative; display: flex; align-items: flex-start; justify-content: center; animation: ink-spread var(--dur-cinematic) ease-out both; }
+.s3-token-watermark { position: absolute; right: 8%; top: 50%; transform: translateY(-50%); font-family: var(--hero-num-font); font-style: var(--hero-num-style); font-size: 280px; color: var(--text-ghost); line-height: 1; pointer-events: none; }
+.s3-token-quote { border-left: 4px solid var(--accent); padding: 20px 0 20px 40px; font-family: var(--font-display-cn); font-size: 68px; font-weight: 700; color: var(--text); margin: 0; line-height: 1.3; }
+
+.s3-finitude { width: 100%; max-width: 1000px; padding: 0 var(--stage-pad-x); display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; animation: s3-fade var(--dur-base) ease-out both; }
+.s3-finitude-title { font-family: var(--font-display-cn); font-size: 36px; font-weight: 700; color: var(--text); margin: 0; }
+.s3-finitude-chain { display: flex; align-items: center; gap: 16px; }
+.s3-chain-node { display: flex; align-items: center; gap: 16px; animation: s3-node-in var(--dur-slow) ease-out both; }
+.s3-chain-text { font-family: var(--font-display-cn); font-size: 48px; font-weight: 700; color: var(--text); padding: 16px 32px; border: 2px solid var(--rule); border-bottom-style: dashed; }
+.s3-chain-arrow { font-family: var(--font-display-en); font-size: 32px; color: var(--text-mute); }
+.s3-finitude-note { font-family: var(--font-body); font-size: 20px; color: var(--text-mute); margin: 0; font-style: italic; animation: s3-fade var(--dur-slow) ease-out 600ms both; }
+
+.s3-practice { width: 100%; max-width: 1000px; padding: 0 var(--stage-pad-x); display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; animation: s3-fade var(--dur-base) ease-out both; }
+.s3-practice-hero { font-family: var(--font-display-cn); font-size: 68px; font-weight: 700; color: var(--text); margin: 0; line-height: 1.3; animation: s3-hero-in var(--dur-slow) ease-out 200ms both; }
+.s3-practice-chain { display: flex; align-items: center; gap: 16px; }
+.s3-practice-node { display: flex; align-items: center; gap: 16px; animation: s3-node-in var(--dur-slow) ease-out both; }
+.s3-practice-text { font-family: var(--font-display-cn); font-size: 40px; font-weight: 700; color: var(--accent); padding: 12px 28px; border: 2px solid var(--accent); }
+.s3-practice-arrow { font-family: var(--font-display-en); font-size: 28px; color: var(--accent); }
+.s3-practice-note { font-family: var(--font-body); font-size: 22px; color: var(--text-mute); margin: 0; font-style: italic; animation: s3-fade var(--dur-slow) ease-out 600ms both; }
+
+.s3-moat { width: 100%; max-width: 1000px; padding: 0 var(--stage-pad-x); display: flex; flex-direction: column; align-items: center; gap: 32px; animation: s3-fade var(--dur-base) ease-out both; }
+.s3-moat-split { display: flex; align-items: stretch; gap: 40px; width: 100%; }
+.s3-moat-col { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 32px; border: 1px solid var(--rule); background: var(--surface-2); text-align: center; animation: s3-fade var(--dur-slow) ease-out both; }
+.s3-moat-col-accent { border-color: var(--accent); }
+.s3-moat-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--text-faint); text-transform: uppercase; }
+.s3-moat-val { font-family: var(--font-display-cn); font-size: 32px; font-weight: 700; color: var(--text); }
+.s3-moat-fade { color: var(--text-faint); }
+.s3-moat-col-accent .s3-moat-val { color: var(--accent); }
+.s3-moat-sep { width: 1px; background: var(--rule); align-self: stretch; }
+.s3-moat-foot { font-family: var(--font-body); font-size: 18px; color: var(--text-2); margin: 0; text-align: center; animation: s3-fade var(--dur-slow) ease-out 400ms both; }
+
+@keyframes s3-fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes s3-slide { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes s3-hero-in { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+@keyframes s3-node-in { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+
+/* ── Shared animation keyframes ── */
+@keyframes ink-spread { 0% { opacity:0; filter:blur(12px); transform:scale(0.94); } 50% { opacity:0.7; filter:blur(4px); } 100% { opacity:1; filter:blur(0); transform:scale(1); } }
+@keyframes curtain-in { from { opacity:0; clip-path:inset(0 100% 0 0); } to { opacity:1; clip-path:inset(0 0 0 0); } }
+@keyframes count-flicker { 0% { opacity:0; } 20% { opacity:0.4; } 25% { opacity:0.1; } 30% { opacity:0.5; } 100% { opacity:1; } }

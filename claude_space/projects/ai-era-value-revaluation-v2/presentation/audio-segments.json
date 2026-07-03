@@ -1,0 +1,380 @@
+[
+  {
+    "chapter": "coldopen",
+    "step": 1,
+    "text": "2026年6月16日。周一。四件事在不到一周内集中爆发。",
+    "audio": "coldopen/1.mp3"
+  },
+  {
+    "chapter": "coldopen",
+    "step": 2,
+    "text": "一篇经济学论文、一份泄露的财报、一份覆盖8国16000名创作者的调查报告、一个作家用五本书销量画出的自由落体曲线。",
+    "audio": "coldopen/2.mp3"
+  },
+  {
+    "chapter": "coldopen",
+    "step": 3,
+    "text": "它们互不相识。却指向了同一个命题。这篇文章就是把它们放在一起，让你看到那个命题。",
+    "audio": "coldopen/3.mp3"
+  },
+  {
+    "chapter": "coldopen",
+    "step": 4,
+    "text": "四条信号从四个方向，指向同一件事。",
+    "audio": "coldopen/4.mp3"
+  },
+  {
+    "chapter": "coldopen",
+    "step": 5,
+    "text": "AI时代最值钱的不是编程能力。",
+    "audio": "coldopen/5.mp3"
+  },
+  {
+    "chapter": "coldopen",
+    "step": 6,
+    "text": "是管理者的判断力。这个结论不是鸡汤，是一堆数字焊出来的。",
+    "audio": "coldopen/6.mp3"
+  },
+  {
+    "chapter": "coldopen",
+    "step": 7,
+    "text": "先看第一件事。Anthropic发了篇论文，分析了约40万次Claude Code会话。",
+    "audio": "coldopen/7.mp3"
+  },
+  {
+    "chapter": "coldopen",
+    "step": 8,
+    "text": "信号一：Anthropic经济学论文。三个层次的核心发现。",
+    "audio": "coldopen/8.mp3"
+  },
+  {
+    "chapter": "signals-anthropic",
+    "step": 1,
+    "text": "Anthropic发了篇论文。分析了约40万次Claude Code会话，覆盖23.5万用户，跨度7个月。作者团队有五位经济学家。",
+    "audio": "signals-anthropic/1.mp3"
+  },
+  {
+    "chapter": "signals-anthropic",
+    "step": 2,
+    "text": "第一层发现：专家每次指令触发12个AI动作，产出3200字。新手5次动作600字。差距2到5倍，系统性存在。统计上每提高一个专业度等级输出增加13%。",
+    "audio": "signals-anthropic/2.mp3"
+  },
+  {
+    "chapter": "signals-anthropic",
+    "step": 3,
+    "text": "第二层发现：软件行业用户编程成功率约30%，非软件约26%。差距只有5个百分点。宽松定义下缩小到1个百分点。",
+    "audio": "signals-anthropic/3.mp3"
+  },
+  {
+    "chapter": "signals-anthropic",
+    "step": 4,
+    "text": "第三层，最让人意外。管理者的已验证成功率，略高于软件工程师。研究团队很谨慎——说也许管理技能天然可迁移到与AI交互。",
+    "audio": "signals-anthropic/4.mp3"
+  },
+  {
+    "chapter": "signals-anthropic",
+    "step": 5,
+    "text": "人做了约70%的规划决策。Claude做了约80%的执行决策。人们决定造什么，AI决定怎么造。",
+    "audio": "signals-anthropic/5.mp3"
+  },
+  {
+    "chapter": "signals-anthropic",
+    "step": 6,
+    "text": "七个月里发生了结构性变化。调试时间从33%降到19%，下降了42%。写作和数据分析从10%升到20%，约翻倍。平均任务价值上升了27%。",
+    "audio": "signals-anthropic/6.mp3"
+  },
+  {
+    "chapter": "signals-anthropic",
+    "step": 7,
+    "text": "但在急着下结论之前——研究团队写了句必须读的话：如果专业知识的回报开始下降，意味着模型正在开始提供那种关键判断力。这是当前快照，不是永久规律。",
+    "audio": "signals-anthropic/7.mp3"
+  },
+  {
+    "chapter": "signals-anthropic",
+    "step": 8,
+    "text": "同一天，Fortune和Financial Times拿到了OpenAI的财务文件。",
+    "audio": "signals-anthropic/8.mp3"
+  },
+  {
+    "chapter": "signals-openai-adobe",
+    "step": 1,
+    "text": "信号二：OpenAI财报泄露。2025年营收130.7亿美元，增长250%。但运营亏损209.2亿。剔除一次性费用，调整后真实亏损约80亿美元。每赚1块，花1块6。",
+    "audio": "signals-openai-adobe/1.mp3"
+  },
+  {
+    "chapter": "signals-openai-adobe",
+    "step": 2,
+    "text": "另一边，Anthropic预计Q2季度运营利润5.59亿。年化营收300亿，首超OpenAI。Claude Code成了开发者刚需。",
+    "audio": "signals-openai-adobe/2.mp3"
+  },
+  {
+    "chapter": "signals-openai-adobe",
+    "step": 3,
+    "text": "公司烧钱越多，你的工具越便宜。但OpenAI秘密提交IPO，目标估值1万亿——盈利压力可能推高定价。方向没问题，路径不是直线。",
+    "audio": "signals-openai-adobe/3.mp3"
+  },
+  {
+    "chapter": "signals-openai-adobe",
+    "step": 4,
+    "text": "信号三：Adobe发布创作者报告。Harris Poll调查了8个国家16000多个创作者。87%说AI加速了增长，93%说AI更快产出内容。",
+    "audio": "signals-openai-adobe/4.mp3"
+  },
+  {
+    "chapter": "signals-openai-adobe",
+    "step": 5,
+    "text": "但57%说AI产出需中度以上编辑才能发布。81%认为人工判断对创意质量至关重要。85%相信作品仍反映个人独特声音。",
+    "audio": "signals-openai-adobe/5.mp3"
+  },
+  {
+    "chapter": "signals-openai-adobe",
+    "step": 6,
+    "text": "Adobe副总裁说了句值得记住的话：视角、判断力和品味——正在变得更有价值。这不是哲学推断，是商业信号。",
+    "audio": "signals-openai-adobe/6.mp3"
+  },
+  {
+    "chapter": "signals-openai-adobe",
+    "step": 7,
+    "text": "85%的创作者坚持最终决策权永远留在人手里。44%需要随时查看、编辑或撤销。控制不是采纳的障碍，是采纳的前提。",
+    "audio": "signals-openai-adobe/7.mp3"
+  },
+  {
+    "chapter": "signals-openai-adobe",
+    "step": 8,
+    "text": "四天前，Tim Ferriss发了篇让人头皮发麻的文章。他拿出了自己五本纽约时报畅销书的销量数据。",
+    "audio": "signals-openai-adobe/8.mp3"
+  },
+  {
+    "chapter": "signals-tim-ferriss",
+    "step": 1,
+    "text": "四天前，6月12日。Tim Ferriss发了篇让人头皮发麻的文章。他拿出自己五本纽约时报或华尔街日报畅销书的销量数据。",
+    "audio": "signals-tim-ferriss/1.mp3"
+  },
+  {
+    "chapter": "signals-tim-ferriss",
+    "step": 2,
+    "text": "2023年跌5%。2024年跌13%。2025年跌46%。2026年化数据跌57%。如果全年保持，比2022年少卖约80%。经纪人原话：唯一真正改变的因素是AI加速。",
+    "audio": "signals-tim-ferriss/2.mp3"
+  },
+  {
+    "chapter": "signals-tim-ferriss",
+    "step": 3,
+    "text": "行业数据同样惨。Publishers Weekly 2026年Q1：自助类暴跌26.3%，16个子类别中跌幅最大。只有手工艺和宗教在增长。",
+    "audio": "signals-tim-ferriss/3.mp3"
+  },
+  {
+    "chapter": "signals-tim-ferriss",
+    "step": 4,
+    "text": "Ferriss做了关键区分。他的书本质是查找表和决策树。2019年最好的接口是书。2026年最好的接口是免费聊天机器人。",
+    "audio": "signals-tim-ferriss/4.mp3"
+  },
+  {
+    "chapter": "signals-tim-ferriss",
+    "step": 5,
+    "text": "但他讲了个被跳过的故事。朋友说太忙读不了608页要几条要点，他发了——零人执行。而沿精心设计路径阅读的读者中，数千人减掉100多磅。",
+    "audio": "signals-tim-ferriss/5.mp3"
+  },
+  {
+    "chapter": "signals-tim-ferriss",
+    "step": 6,
+    "text": "他写出被引用最多的一句话：信息市场在坍塌进聊天框。但转型市场——一个人对你讲述他流过血的故事——变得越小、越怪、越有趣。Seth Godin在评论区确认看到同样数据。",
+    "audio": "signals-tim-ferriss/6.mp3"
+  },
+  {
+    "chapter": "signals-tim-ferriss",
+    "step": 7,
+    "text": "好了。四条信号放在一起看。Anthropic说编程能力可被AI补足只差5%，但领域判断力不行——专家产出是新手2到5倍。OpenAI说工具越来越便宜——但拿来做什么？Adobe说视角判断力品味正在变成核心差异化。Tim Ferriss说可被总结的知识在暴跌，但一个人的真实故事吃不了。",
+    "audio": "signals-tim-ferriss/7.mp3"
+  },
+  {
+    "chapter": "great-repricing",
+    "step": 1,
+    "text": "四条独立的线索，从四个方向，指向同一个核心命题。",
+    "audio": "great-repricing/1.mp3"
+  },
+  {
+    "chapter": "great-repricing",
+    "step": 2,
+    "text": "AI正在系统性地压低可被token化的知识的价值。能被总结、被检索、被AI三秒钟给答案的东西——Excel透视表、Python爬虫——正在从花200页书来学坍缩成问AI一句话就够了。",
+    "audio": "great-repricing/2.mp3"
+  },
+  {
+    "chapter": "great-repricing",
+    "step": 3,
+    "text": "同时系统性地抬升不可被token化的判断力的价值。你在行业里泡了五年十年踩过的坑，对什么可行什么不行的肌肉直觉——这些东西没法被总结成一段prompt。信息可以被token化。判断不行。",
+    "audio": "great-repricing/3.mp3"
+  },
+  {
+    "chapter": "great-repricing",
+    "step": 4,
+    "text": "Anthropic那40万次数据量化了一件事：AI越强，判断力的杠杆效应越大。专家用12次动作产出3200字，新手5次动作600字。差距不在AI的能力，在人的指挥能力。杠杆需要支点，支点是知道往哪撬。",
+    "audio": "great-repricing/4.mp3"
+  },
+  {
+    "chapter": "great-repricing",
+    "step": 5,
+    "text": "这不是AI替代人的故事，也不是AI赋能人的故事。这是AI在对你积累的一切重新定价。有些东西在升值，有些在贬值——大多数人还没意识到，价格已经变了。",
+    "audio": "great-repricing/5.mp3"
+  },
+  {
+    "chapter": "great-repricing",
+    "step": 6,
+    "text": "但论文里还有一个被多数人跳过的发现。它比专家比新手强更值得你花几分钟想。",
+    "audio": "great-repricing/6.mp3"
+  },
+  {
+    "chapter": "delegation-gap",
+    "step": 1,
+    "text": "论文里有一个被多数人跳过的发现。它比专家比新手强更值得你花几分钟想。",
+    "audio": "delegation-gap/1.mp3"
+  },
+  {
+    "chapter": "delegation-gap",
+    "step": 2,
+    "text": "委派缺口。即便专业知识很重要，大多数用户只把0到20%的任务完全委派给AI。开发者在60%的工作中用了AI，但全权负责的只有0到20%。不是因为AI能力不够，是因为人不敢。",
+    "audio": "delegation-gap/2.mp3"
+  },
+  {
+    "chapter": "delegation-gap",
+    "step": 3,
+    "text": "判断力有两层含义。第一层：知道什么值得做。你的领域经验、对问题的定义、对好的标准——这些AI替代不了。",
+    "audio": "delegation-gap/3.mp3"
+  },
+  {
+    "chapter": "delegation-gap",
+    "step": 4,
+    "text": "第二层：敢把能交的交出去。你隐约知道AI能做，但不敢放手。怕出错、怕失控、怕被看出来。于是只用AI做最安全的事——改改文案、写写邮件。你在用大炮打蚊子。",
+    "audio": "delegation-gap/4.mp3"
+  },
+  {
+    "chapter": "delegation-gap",
+    "step": 5,
+    "text": "这个差距会自我放大。专家因为敢委派，省下更多时间，做更多判断，判断力更强，更知道什么该委派。新手不敢委派，所有事自己扛，没时间锻炼判断力，更不知道什么该委派。",
+    "audio": "delegation-gap/5.mp3"
+  },
+  {
+    "chapter": "delegation-gap",
+    "step": 6,
+    "text": "人机协作的天花板，不在AI的能力。在人的委派意愿。价值的重新定价不仅取决于AI能做什么，还取决于你敢让AI做什么。",
+    "audio": "delegation-gap/6.mp3"
+  },
+  {
+    "chapter": "delegation-gap",
+    "step": 7,
+    "text": "Adobe报告里那85%——你可以读成不信任AI，也可以读成还没学会在信任和控制之间找平衡。44%要随时编辑或撤销。但如果你随时检查，你其实没有真正委派任何东西。",
+    "audio": "delegation-gap/7.mp3"
+  },
+  {
+    "chapter": "delegation-gap",
+    "step": 8,
+    "text": "接下来，把拐点拆开看。三个层面，各有不同的答案。",
+    "audio": "delegation-gap/8.mp3"
+  },
+  {
+    "chapter": "three-tipping-points",
+    "step": 1,
+    "text": "把拐点拆开看。三个层面，各有不同的答案。",
+    "audio": "three-tipping-points/1.mp3"
+  },
+  {
+    "chapter": "three-tipping-points",
+    "step": 2,
+    "text": "能力层面：拐点已到。编程能力很大程度上可被AI补足，成功率只差5%。但领域判断力无法被补足，专家产出是新手2到5倍。可被总结知识的商业价值正在蒸发。",
+    "audio": "three-tipping-points/2.mp3"
+  },
+  {
+    "chapter": "three-tipping-points",
+    "step": 3,
+    "text": "问自己：你现在花最多时间精进的那项能力——在AI眼里，属于三秒钟能回答，还是需要一个泡了五年的人来判断？",
+    "audio": "three-tipping-points/3.mp3"
+  },
+  {
+    "chapter": "three-tipping-points",
+    "step": 4,
+    "text": "叙事层面：拐点正在转折。Adobe不是AI公司，当它开始用视角、判断力、品味来定义核心竞争力时，叙事已经从AI会替代创作者吗转向AI如何放大你的独特性。",
+    "audio": "three-tipping-points/4.mp3"
+  },
+  {
+    "chapter": "three-tipping-points",
+    "step": 5,
+    "text": "经济层面：接近拐点，但有反向张力。OpenAI每赚1块花1块6，Anthropic已季度盈利。开源加中国模型加双雄竞争，工具降价大方向成立。但IPO压力可能传导给你。",
+    "audio": "three-tipping-points/5.mp3"
+  },
+  {
+    "chapter": "three-tipping-points",
+    "step": 6,
+    "text": "路径有起伏，方向没问题。",
+    "audio": "three-tipping-points/6.mp3"
+  },
+  {
+    "chapter": "three-tipping-points",
+    "step": 7,
+    "text": "最后。今晚可以做的事。假设你是Marcus——干了五年以上在想我的经验还值钱吗。或者你是Lily——刚起步在想该学编程还是深耕领域。",
+    "audio": "three-tipping-points/7.mp3"
+  },
+  {
+    "chapter": "what-to-do",
+    "step": 1,
+    "text": "今晚可以做的事。假设你是Marcus——在某个领域干了五年以上，有实打实的经验，但最近总在想：我的经验还值钱吗？或者你是Lily——刚起步两三年，焦虑该学编程还是深耕领域。以下练习对你们都适用。区别不在答案，在答案不一样。",
+    "audio": "what-to-do/1.mp3"
+  },
+  {
+    "chapter": "what-to-do",
+    "step": 2,
+    "text": "拿出一张纸。真的纸，或空白文档。写三行字。",
+    "audio": "what-to-do/2.mp3"
+  },
+  {
+    "chapter": "what-to-do",
+    "step": 3,
+    "text": "第一行：我在哪个具体场景下，别人问AI，AI给不了满意答案——但我知道。不是擅长市场营销这种简历话。是具体的：团队纠结投哪个渠道，AI给一堆ROI公式，你能感觉到这个渠道气质跟品牌不对。",
+    "audio": "what-to-do/3.mp3"
+  },
+  {
+    "chapter": "what-to-do",
+    "step": 4,
+    "text": "第二行：我现在交给AI的事，占我工作中真正有杠杆的部分，有多少？不是我用AI做了什么——是我把什么交出去了。如果从10%提到40%，省下时间够做几件只有我能做的事？",
+    "audio": "what-to-do/4.mp3"
+  },
+  {
+    "chapter": "what-to-do",
+    "step": 5,
+    "text": "第三行：我的学习方式，在积累信息还是判断？遇到问题问AI拿答案用掉——是积累信息。先自己做判断，再拿AI答案对照，看差距在哪，修正判断模型——是积累判断。差距就是你的判断力在生长的证据。",
+    "audio": "what-to-do/5.mp3"
+  },
+  {
+    "chapter": "what-to-do",
+    "step": 6,
+    "text": "三行字不需要一次写完。事实上你也写不完。AI在变，你对自己判断力的认知也在变。隔几周拿出来重看。答案变了，就是你在变了。",
+    "audio": "what-to-do/6.mp3"
+  },
+  {
+    "chapter": "what-to-do",
+    "step": 7,
+    "text": "Anthropic论文里那个如果值得认真对待。如果专业知识的回报开始下降，意味着模型正在开始提供那种关键判断力。前沿实验室确实在朝这个方向努力。递归自我改进——AI系统改进AI系统，循环往复。",
+    "audio": "what-to-do/7.mp3"
+  },
+  {
+    "chapter": "what-to-do",
+    "step": 8,
+    "text": "我不知道那一天什么时候来。也许很久，也许很快。也许在某些狭窄领域已经部分发生了。但在那一天到来之前，有一件事是确定的。",
+    "audio": "what-to-do/8.mp3"
+  },
+  {
+    "chapter": "what-to-do",
+    "step": 9,
+    "text": "你此刻积累的判断力，比你以为的更值钱。不是因为它有什么不可破解的技术壁垒。而是因为它长在一个真实的人、在真实世界里流汗踩坑做错决定里。",
+    "audio": "what-to-do/9.mp3"
+  },
+  {
+    "chapter": "what-to-do",
+    "step": 10,
+    "text": "Adobe那三个词值得你带走：视角、判断力、品味。Tim Ferriss那句话也值得：信息市场在坍塌进聊天框。但转型市场——变得越小、越怪、越有趣。",
+    "audio": "what-to-do/10.mp3"
+  },
+  {
+    "chapter": "what-to-do",
+    "step": 11,
+    "text": "你不需要变成技术人才才能不被淘汰。你需要的是深化你对某个领域的判断力，然后敢于把能交的交出去。把省下时间花在只有你能做的事上。AI是最强的杠杆。但杠杆不知道往哪撬。你知道。",
+    "audio": "what-to-do/11.mp3"
+  }
+]

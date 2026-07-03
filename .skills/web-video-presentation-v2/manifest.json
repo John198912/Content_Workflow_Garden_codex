@@ -1,0 +1,15 @@
+{
+  "name": "web-video-presentation",
+  "version": "2.0.0",
+  "category": "Web Video / Presentation",
+  "description": "Turn scripts, articles, lessons, product demos, and talks into click-driven 16:9 web presentations that can be screen-recorded as cinematic videos. v2 with consolidated theme storage, Vizplainer motion primitives, and design baseline QA system.",
+  "homepage": "https://github.com/John198912/content_create_my_garden",
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}

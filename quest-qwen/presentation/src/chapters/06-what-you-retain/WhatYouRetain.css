@@ -1,0 +1,341 @@
+/* ═══════════════════════════════════════════════════════════════
+   Chapter 6 · what-you-retain — 你保留什么
+   CSS prefix: .qwr-   ·   theme: newsroom-v2
+   设计理念：报纸长篇散文 + 沉思社论收尾
+   ═══════════════════════════════════════════════════════════════ */
+.qwr-stage {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+.qwr-accent { color: var(--accent); }
+
+/* ═══ Step 0: Nuance — 不是所有能力都值得保留 ═══ */
+.qwr-nuance-scene { padding: 0 var(--stage-pad-x); }
+.qwr-nuance-layout {
+  max-width: 1050px; width: 100%;
+  text-align: center;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 20px;
+}
+.qwr-nuance-kicker {
+  font-family: var(--font-mono); font-size: 13px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--text-mute);
+}
+.qwr-nuance-headline {
+  font-family: var(--font-display-cn);
+  font-size: 96px; font-weight: 700;
+  line-height: 1.08; letter-spacing: 0.03em;
+  color: var(--text);
+  margin: 0;
+  --grad-c1: var(--text); --grad-c2: var(--accent-2); --grad-dur: 6000ms;
+}
+.qwr-nuance-headline.in {
+  animation: qwr-headline-in var(--dur-cinematic) var(--ease-expo) both;
+}
+@keyframes qwr-headline-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.qwr-nuance-rule {
+  width: 60px; height: 3px;
+  background: var(--accent);
+}
+
+/* Mollick section */
+.qwr-mollick {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 14px;
+  padding: 24px 40px;
+  background: var(--surface-2);
+  border: var(--rule-w) solid var(--rule);
+  width: 100%;
+  max-width: 720px;
+  position: relative;
+  --trace-dur: var(--dur-cinematic);
+}
+.qwr-mollick::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--surface-pattern);
+  background-size: var(--surface-pattern-size);
+  opacity: calc(var(--surface-pattern-opacity) * 0.5);
+  mix-blend-mode: var(--surface-pattern-blend);
+  pointer-events: none;
+}
+.qwr-mollick-name {
+  font-family: var(--font-display-en);
+  font-size: 18px; font-style: italic;
+  color: var(--text-mute);
+  margin-bottom: 4px;
+  --pulse-dur: 4000ms; --pulse-scale: 1.08;
+}
+.qwr-mollick-tags {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  justify-content: center;
+}
+.qwr-tag {
+  font-family: var(--font-mono); font-size: 12px;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  border: var(--rule-w) solid var(--rule);
+  color: var(--text-mute);
+  --pulse-dur: 4000ms; --pulse-scale: 1.03;
+  animation-delay: calc(var(--i, 0) * 200ms);
+}
+.qwr-mollick-verdict {
+  font-family: var(--font-body); font-size: 18px;
+  color: var(--text-2);
+  padding-top: 10px;
+  border-top: var(--rule-w) solid var(--rule);
+  width: 100%;
+  text-align: center;
+}
+
+/* closing question */
+.qwr-nuance-question {
+  font-family: var(--font-display-cn);
+  font-size: 30px; font-weight: 700;
+  line-height: 1.4; color: var(--text);
+  margin-top: 4px;
+  --pulse-dur: 3500ms; --glow-blur: 8px;
+}
+.qwr-nuance-question.in {
+  animation: qwr-reveal var(--dur-slow) var(--ease-expo) 0.4s both;
+}
+
+/* ═══ Step 1: Three questions — 判断框架 ═══ */
+.qwr-questions-scene { padding: 0 var(--stage-pad-x); }
+.qwr-questions-layout {
+  max-width: 1100px; width: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 28px;
+}
+.qwr-q-kicker {
+  font-family: var(--font-mono); font-size: 13px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--accent);
+}
+.qwr-q-list {
+  list-style: none; padding: 0; margin: 0;
+  width: 100%; max-width: 800px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.qwr-q-item {
+  display: flex; align-items: baseline; gap: 20px;
+  padding: 16px 0;
+  border-bottom: var(--rule-w) solid var(--rule);
+  --trace-dur: var(--dur-slow);
+}
+.qwr-q-num {
+  font-size: 48px;
+  color: var(--accent);
+  min-width: 48px;
+}
+.qwr-q-text {
+  font-family: var(--font-display-cn); font-size: 28px;
+  font-weight: 600; color: var(--text);
+  line-height: 1.4;
+}
+
+/* num stagger (replaces v2-counter to avoid double display) */
+.qwr-num-stagger.in {
+  animation: qwr-num-pop var(--dur-base) var(--ease-expo) calc(var(--i, 0) * 180ms + 200ms) both;
+}
+@keyframes qwr-num-pop {
+  from { opacity: 0; transform: scale(0.4); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* contrast section */
+.qwr-contrast {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 0;
+  width: 100%;
+  margin-top: 8px;
+  align-items: stretch;
+}
+.qwr-contrast-col {
+  padding: 32px 40px;
+  text-align: center;
+  display: flex; flex-direction: column;
+  align-items: center;
+  --ripple-dur: var(--dur-slow);
+}
+.qwr-contrast-divider {
+  width: 1px;
+  background: var(--rule);
+  align-self: stretch;
+  justify-self: center;
+}
+.qwr-contrast-label {
+  font-family: var(--font-mono); font-size: 12px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-mute);
+  margin-bottom: 12px;
+}
+.qwr-contrast-example {
+  font-family: var(--font-body); font-size: 19px;
+  line-height: 1.6; color: var(--text-2);
+  margin-bottom: 16px;
+}
+.qwr-contrast-verdict {
+  font-family: var(--font-display-cn); font-size: 22px;
+  font-weight: 700;
+}
+.qwr-ok { color: var(--text-mute); }
+.qwr-important { color: var(--text); }
+
+/* ═══ Step 2: Big quote — AI 能说一切 ═══ */
+.qwr-quote-scene { padding: 0 var(--stage-pad-x); }
+.qwr-quote-layout {
+  max-width: 1000px; width: 100%;
+  text-align: center;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 20px;
+}
+.qwr-quote-mark {
+  font-family: var(--font-display-en);
+  font-size: 200px; font-style: italic;
+  line-height: 0.6;
+  color: var(--accent);
+  opacity: 0.18;
+  --pulse-dur: 4000ms; --pulse-scale: 1.05; --pulse-bright: 1.1;
+  animation: qwr-quote-rotate 12000ms var(--ease-soft) infinite alternate;
+}
+.qwr-quote-mark.in {
+  animation: qwr-reveal var(--dur-base) var(--ease-expo) both, qwr-quote-rotate 12000ms var(--ease-soft) 600ms infinite alternate;
+}
+@keyframes qwr-quote-rotate {
+  0% { transform: scale(1) rotate(-2deg); }
+  50% { transform: scale(1.06) rotate(1deg); }
+  100% { transform: scale(1.03) rotate(-1deg); }
+}
+.qwr-quote-headline {
+  font-family: var(--font-display-cn);
+  font-size: 72px; font-weight: 700;
+  line-height: 1.15; letter-spacing: 0.02em;
+  color: var(--text);
+  margin: 0;
+  --grad-c1: var(--text); --grad-c2: var(--accent); --grad-dur: 5000ms;
+}
+.qwr-quote-headline.in {
+  animation: qwr-headline-in var(--dur-cinematic) var(--ease-expo) 0.15s both;
+}
+.qwr-quote-attr {
+  font-family: var(--font-display-cn);
+  font-size: 36px; font-weight: 700;
+  color: var(--accent);
+}
+.qwr-quote-attr.in {
+  animation: qwr-reveal var(--dur-slow) var(--ease-expo) 0.3s both;
+}
+.qwr-quote-rule {
+  width: 60px; height: 2px;
+  background: var(--rule);
+}
+.qwr-quote-body {
+  font-family: var(--font-body);
+  font-size: 24px; line-height: 1.8;
+  color: var(--text-2);
+  margin: 0;
+  max-width: 700px;
+  position: relative;
+  --spotlight-size: 500px; --spotlight-color: rgba(20,17,11,0.20);
+}
+.qwr-quote-body.in {
+  animation: qwr-reveal var(--dur-slow) var(--ease-expo) 0.5s both;
+}
+
+/* ═══ Step 3: Finale — 方向盘还在你手里 ═══ */
+.qwr-finale-scene {
+  padding: 0 var(--stage-pad-x);
+  --particle-opacity: 0.10; --particle-dur: 12000ms;
+  --particle-color: rgba(200,38,13,0.08);
+  position: relative;
+}
+.qwr-finale-scene .v2-mesh {
+  position: absolute; inset: 0;
+  --mesh-c1: var(--accent-soft); --mesh-c2: rgba(31,58,95,0.05);
+  --mesh-opacity: 0.22;
+}
+.qwr-finale-layout {
+  position: relative; z-index: 2;
+  max-width: 1000px; width: 100%;
+  text-align: center;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 28px;
+}
+.qwr-finale-wheel-wrap {
+  width: 140px; height: 140px;
+  color: var(--accent);
+  --pulse-dur: 4500ms; --pulse-scale: 1.05;
+}
+.qwr-finale-wheel {
+  width: 100%; height: 100%;
+}
+.qwr-wheel-trace {
+  stroke-dasharray: 402;
+  stroke-dashoffset: 402;
+  animation: qwr-trace-wheel var(--dur-cinematic) var(--ease-expo) 0.3s forwards;
+}
+@keyframes qwr-trace-wheel {
+  to { stroke-dashoffset: 0; }
+}
+.qwr-wheel-trace-inner {
+  stroke-dasharray: 302;
+  stroke-dashoffset: 302;
+  animation: qwr-trace-wheel var(--dur-cinematic) var(--ease-expo) 0.6s forwards;
+}
+.qwr-wheel-spoke {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  animation: qwr-trace-spoke var(--dur-slow) var(--ease-expo) 1s forwards;
+}
+@keyframes qwr-trace-spoke {
+  to { stroke-dashoffset: 0; }
+}
+.qwr-finale-headline {
+  font-family: var(--font-display-cn);
+  font-size: 100px; font-weight: 700;
+  line-height: 1.1; letter-spacing: 0.03em;
+  color: var(--text);
+  margin: 0;
+  --grad-c1: var(--accent); --grad-c2: var(--accent-2); --grad-dur: 5000ms;
+}
+.qwr-finale-headline.in {
+  animation: qwr-headline-in var(--dur-cinematic) var(--ease-expo) 0.2s both;
+}
+.qwr-finale-rule {
+  width: 80px; height: 3px;
+  background: var(--accent);
+}
+.qwr-finale-coda {
+  display: flex; flex-direction: column; gap: 12px;
+  --slide-x: 0; --slide-y: 20px; --slide-rot: 0.3deg;
+}
+.qwr-coda-line {
+  font-family: var(--font-body);
+  font-size: 26px; line-height: 1.6;
+  color: var(--text-2);
+  margin: 0;
+}
+.qwr-coda-final {
+  font-family: var(--font-display-cn);
+  font-size: 30px; font-weight: 700;
+  color: var(--text);
+  margin-top: 4px;
+}
+
+/* v2-mesh wrapper (step 3) */
+.qwr-finale-scene .v2-mesh {
+  --mesh-c1: var(--accent-soft); --mesh-c2: rgba(31,58,95,0.05);
+  --mesh-opacity: 0.22;
+}
+
+/* shared reveal */
+@keyframes qwr-reveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,104 @@
+/* ═══════════════════════════════════════════════════════════════
+   Chapter 4 · two-paths — 同一个 AI，两种结果
+   CSS prefix: .tp-   ·   theme: indigo-porcelain
+   ═══════════════════════════════════════════════════════════════ */
+.tp-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+@keyframes tp-fade-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ═══ Step 0: 分水岭 ═══ */
+.tp-intro-scene { padding: 0 var(--stage-pad-x); }
+.tp-intro-layout { max-width: 900px; width: 100%; text-align: center; }
+.tp-intro-eyebrow { font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.1em; color: var(--text-faint); text-transform: uppercase; margin-bottom: 32px; }
+.tp-intro-title { font-family: var(--font-display-cn); font-size: 88px; font-weight: 600; line-height: 1.15; color: var(--text); margin: 0 0 56px 0; }
+.tp-intro-title.in { animation: tp-fade-up var(--dur-cinematic) cubic-bezier(0.22,1,0.36,1) both; }
+.tp-intro-emph { color: var(--accent); }
+.tp-intro-paths { display: flex; justify-content: center; gap: 80px; }
+.tp-intro-paths.in { animation: tp-fade-up var(--dur-slow) ease 0.4s both; }
+.tp-path { text-align: center; }
+.tp-path-flag { font-family: var(--font-display-cn); font-size: 28px; font-weight: 500; color: var(--text); margin-bottom: 8px; }
+.tp-path-desc { font-family: var(--font-body); font-size: 18px; color: var(--text-mute); }
+
+/* ═══ Step 1: 土耳其 ═══ */
+.tp-turkey-scene { padding: 0 var(--stage-pad-x); }
+.tp-turkey-layout { max-width: 900px; width: 100%; }
+.tp-exp-header { display: flex; align-items: center; gap: 20px; margin-bottom: 40px; }
+.tp-exp-flag { font-family: var(--font-display-cn); font-size: 32px; font-weight: 600; color: var(--text); }
+.tp-exp-meta { font-family: var(--font-mono); font-size: 15px; color: var(--text-faint); }
+.tp-exp-charts { display: flex; flex-direction: column; gap: 24px; margin-bottom: 36px; }
+.tp-exp-charts.in { animation: tp-fade-up var(--dur-base) ease both; }
+.tp-chart-block { padding: 24px 32px; border: var(--rule-w) solid var(--rule); border-radius: var(--r-card); background: var(--surface-2); }
+.tp-chart-block-warn { border-color: rgba(180,40,40,0.2); }
+.tp-chart-title { font-family: var(--font-mono); font-size: 14px; color: var(--text-faint); letter-spacing: 0.05em; margin-bottom: 14px; }
+.tp-chart-bar-wrap { height: 36px; background: var(--surface-3); border-radius: 4px; overflow: hidden; margin-bottom: 10px; }
+.tp-bar { height: 100%; display: flex; align-items: center; padding-left: 16px; border-radius: 4px; }
+.tp-bar-good { background: var(--accent); width: 80%; animation: tp-bar-w 0.8s cubic-bezier(0.22,1,0.36,1) 0.3s both; }
+.tp-bar-bad { background: #b42828; width: 35%; animation: tp-bar-w 0.8s cubic-bezier(0.22,1,0.36,1) 0.5s both; }
+.tp-bar-grow { width: 85%; }
+@keyframes tp-bar-w { from { width: 0; } }
+.tp-bar-label { font-family: var(--font-body); font-size: 15px; color: var(--surface-2); font-weight: 500; }
+.tp-chart-verdict { font-family: var(--font-display-cn); font-size: 18px; }
+.tp-verdict-good { color: var(--accent); }
+.tp-verdict-bad { color: #b42828; }
+.tp-turkey-conclusion { text-align: center; font-family: var(--font-display-cn); font-size: 28px; line-height: 1.5; color: var(--text-2); }
+.tp-turkey-conclusion.in { animation: tp-fade-up var(--dur-slow) ease 0.8s both; }
+.tp-conclusion-emph { color: var(--accent); font-weight: 600; font-size: 32px; }
+
+/* ═══ Step 2: 台北 ═══ */
+.tp-taipei-scene { padding: 0 var(--stage-pad-x); }
+.tp-taipei-layout { max-width: 900px; width: 100%; }
+.tp-taipei-method { margin-bottom: 36px; }
+.tp-taipei-method.in { animation: tp-fade-up var(--dur-base) ease both; }
+.tp-method-label { font-family: var(--font-display-cn); font-size: 22px; color: var(--text-mute); margin-bottom: 16px; }
+.tp-method-steps { display: flex; align-items: center; gap: 16px; }
+.tp-method-step { font-family: var(--font-display-cn); font-size: 24px; color: var(--text); padding: 10px 20px; border: var(--rule-w) solid var(--rule); border-radius: var(--r-card); background: var(--surface-2); }
+.tp-method-arrow { font-family: var(--font-mono); font-size: 24px; color: var(--accent); }
+.tp-taipei-result { margin-bottom: 32px; }
+.tp-taipei-result.in { animation: tp-fade-up var(--dur-base) ease 0.4s both; }
+.tp-result-time { font-family: var(--font-mono); font-size: 15px; color: var(--text-faint); margin-bottom: 14px; }
+.tp-result-bar-wrap { height: 36px; background: var(--surface-3); border-radius: 4px; overflow: hidden; margin-bottom: 10px; }
+.tp-result-verdict { font-family: var(--font-display-cn); font-size: 18px; color: var(--accent); }
+.tp-taipei-conclusion { text-align: center; font-family: var(--font-display-cn); font-size: 28px; color: var(--text-2); }
+.tp-taipei-conclusion.in { animation: tp-fade-up var(--dur-slow) ease 0.8s both; }
+
+/* ═══ Step 3: 对比 ═══ */
+.tp-compare-scene { padding: 0 var(--stage-pad-x); }
+.tp-compare-layout { max-width: 1100px; width: 100%; }
+.tp-compare-pair { display: flex; align-items: stretch; gap: 0; }
+.tp-cmp-left, .tp-cmp-right { flex: 1; padding: 48px 40px; text-align: center; }
+.tp-cmp-left.in, .tp-cmp-right.in { animation: tp-fade-up var(--dur-base) ease both; }
+.tp-cmp-right.in { animation-delay: 0.2s; }
+.tp-cmp-divider { width: 1px; background: var(--rule); }
+.tp-cmp-tag { font-family: var(--font-mono); font-size: 14px; color: var(--text-faint); letter-spacing: 0.05em; margin-bottom: 20px; }
+.tp-cmp-tag-good { color: var(--accent); }
+.tp-cmp-big { font-family: var(--font-display-cn); font-size: 48px; font-weight: 600; color: var(--text); margin-bottom: 12px; }
+.tp-cmp-sub { font-family: var(--font-display-cn); font-size: 24px; color: var(--text-mute); margin-bottom: 24px; }
+.tp-cmp-result { font-family: var(--font-display-cn); font-size: 22px; font-weight: 500; padding-top: 16px; border-top: var(--rule-w) solid var(--rule); }
+.tp-cmp-bad { color: #b42828; }
+.tp-cmp-good { color: var(--accent); }
+
+/* ═══ Step 4: arXiv ═══ */
+.tp-arxiv-scene { padding: 0 var(--stage-pad-x); }
+.tp-arxiv-layout { max-width: 900px; width: 100%; text-align: center; }
+.tp-arxiv-header { display: flex; justify-content: center; align-items: center; gap: 20px; margin-bottom: 40px; }
+.tp-arxiv-tag { font-family: var(--font-mono); font-size: 13px; color: var(--accent); background: var(--accent-soft); padding: 4px 12px; border-radius: 3px; }
+.tp-arxiv-meta { font-family: var(--font-mono); font-size: 15px; color: var(--text-faint); }
+.tp-arxiv-finding { margin-bottom: 36px; }
+.tp-arxiv-finding.in { animation: tp-fade-up var(--dur-base) ease both; }
+.tp-finding-line { font-family: var(--font-display-cn); font-size: 24px; color: var(--text-2); line-height: 1.5; }
+.tp-finding-warn { color: #b42828; }
+.tp-finding-arrow { font-family: var(--font-mono); font-size: 20px; color: var(--text-faint); margin: 8px 0; }
+.tp-arxiv-key { margin-bottom: 36px; }
+.tp-arxiv-key.in { animation: tp-fade-up var(--dur-base) ease 0.3s both; }
+.tp-key-label { font-family: var(--font-mono); font-size: 14px; color: var(--text-faint); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 16px; }
+.tp-key-pair { display: flex; gap: 24px; }
+.tp-key-item { flex: 1; padding: 20px; border: var(--rule-w) solid var(--rule); border-radius: var(--r-card); }
+.tp-key-risk { border-color: rgba(180,40,40,0.2); background: rgba(180,40,40,0.04); }
+.tp-key-safe { border-color: var(--accent); background: var(--accent-soft); }
+.tp-key-title { font-family: var(--font-display-cn); font-size: 18px; color: var(--text-2); margin-bottom: 8px; }
+.tp-key-verdict { font-family: var(--font-mono); font-size: 16px; font-weight: 600; }
+.tp-key-risk .tp-key-verdict { color: #b42828; }
+.tp-key-safe .tp-key-verdict { color: var(--accent); }
+.tp-arxiv-conclusion { font-family: var(--font-display-cn); font-size: 32px; color: var(--text); line-height: 1.4; }
+.tp-arxiv-conclusion.in { animation: tp-fade-up var(--dur-slow) ease 0.6s both; }
+.tp-ans-machine { color: #b42828; font-weight: 600; }
+.tp-trainer { color: var(--accent); font-weight: 600; }

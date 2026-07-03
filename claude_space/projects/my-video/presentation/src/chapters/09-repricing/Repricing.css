@@ -1,0 +1,174 @@
+/* ─── Repricing Chapter — newsroom theme ─── */
+.rp-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+}
+.rp-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 20px;
+}
+.rp-accent { color: var(--accent); }
+
+/* ─── Threads (step 0) ─── */
+.rp-threads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  max-width: 1000px;
+  margin-bottom: 40px;
+}
+.rp-thread {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+  padding: 8px 20px;
+  border: 1px solid var(--rule);
+}
+.rp-subtitle {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  color: var(--text-2);
+}
+
+/* ─── Thesis (step 1) ─── */
+.rp-thesis {
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  color: var(--text);
+}
+.rp-thesis-main {
+  font-family: var(--font-display-cn);
+  font-size: 88px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+  letter-spacing: var(--track-tight);
+}
+.rp-thesis-sub {
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: var(--track-tight);
+}
+
+/* ─── Tiers (step 2) ─── */
+.rp-tiers {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+.rp-tier {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 20px 40px;
+  border: 1px solid var(--rule);
+  min-width: 700px;
+  justify-content: center;
+}
+.rp-tier-bottom { background: var(--surface-3); }
+.rp-tier-top { border-color: var(--accent); border-width: 2px; }
+.rp-tier-label {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  color: var(--text);
+  min-width: 200px;
+  text-align: right;
+}
+.rp-tier-arrow {
+  font-family: var(--font-display-en);
+  font-size: 32px;
+  color: var(--text-faint);
+}
+.rp-arrow-down { color: var(--accent); }
+.rp-tier-result {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  min-width: 180px;
+  text-align: left;
+}
+.rp-tier-gold {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 700;
+}
+
+/* ─── Nameplate (step 3) ─── */
+.rp-nameplate {
+  padding: 40px 64px;
+  border: 2px solid var(--rule);
+  background: var(--surface-2);
+}
+.rp-nameplate-title {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 28px;
+}
+.rp-nameplate-mods {
+  display: flex;
+  gap: 48px;
+}
+.rp-mod {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rp-mod-shrink .rp-mod-name {
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-faint);
+  text-decoration: line-through;
+}
+.rp-mod-glow .rp-mod-name {
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 700;
+}
+.rp-nameplate-caption {
+  font-family: var(--font-body);
+  font-size: 28px;
+  color: var(--text-mute);
+  max-width: 700px;
+  line-height: 1.5;
+}
+
+/* ─── Hidden truth (step 4) ─── */
+.rp-hidden {
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: var(--track-tight);
+}
+.rp-hidden-sub {
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  color: var(--text-mute);
+}
+
+/* ─── Animations ─── */
+.rp-rise-in { animation: rp-rise 700ms var(--ease-expo) both; }
+.rp-rise-in-delay { animation: rp-rise 700ms var(--ease-expo) both; animation-delay: 250ms; }
+.rp-fade-in { animation: rp-fade 600ms var(--ease-quart) both; }
+.rp-fade-in-delay { animation: rp-fade 600ms var(--ease-quart) both; animation-delay: 300ms; }
+.rp-fade-in-slow { animation: rp-fade 1000ms var(--ease-quart) both; animation-delay: 500ms; }
+.rp-fade-in-slower { animation: rp-fade 1000ms var(--ease-quart) both; animation-delay: 700ms; }
+
+@keyframes rp-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes rp-fade { from { opacity: 0; } to { opacity: 1; } }

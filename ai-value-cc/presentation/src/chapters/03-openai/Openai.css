@@ -1,0 +1,533 @@
+/* ═══════════════════════════════════════════════════════════
+ * Chapter 3 · openai — 烧钱最多的人
+ * CSS prefix: .op-
+ * Theme: newsroom — broadsheet serif, cream paper, banner red
+ *   · hero numbers = HUGE editorial italic (Playfair Display)
+ *   · rules = 1px hairline ink
+ *   · cards = flat (no radius)
+ *   · motion = quiet, longer durations (printed-page pace)
+ * ═══════════════════════════════════════════════════════════ */
+
+.op-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  color: var(--text);
+}
+
+/* ═══════════════════════════════════════════════════════════
+ * STEP 0 — 财报核心数字 + 烧钱条形
+ * 主导动作：hero 数字 scale-in + 横条水平生长
+ * ═══════════════════════════════════════════════════════════ */
+.op-fin-scene {
+  flex-direction: column;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+  width: 100%;
+  height: 100%;
+  justify-content: flex-start;
+}
+
+.op-fin-head {
+  display: flex;
+  align-items: baseline;
+  gap: 36px;
+  margin-bottom: 22px;
+}
+
+.op-fin-kicker { font-size: 16px; }
+
+.op-fin-src {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+}
+
+.op-fin-rule { margin-bottom: 56px; }
+
+.op-fin-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+/* —— 左：hero 烧钱比 + 条形 —— */
+.op-ratio-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.op-ratio-label { font-size: 18px; }
+
+.op-ratio-numwrap { display: flex; align-items: baseline; }
+
+.op-ratio-num {
+  font-size: 320px;
+  line-height: 0.82;
+  color: var(--accent);
+}
+
+.op-ratio-prev {
+  font-size: 14px;
+  color: var(--text-faint);
+}
+
+/* 烧钱条形对比 */
+.op-burn {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 560px;
+}
+
+.op-burn-row {
+  display: grid;
+  grid-template-columns: 48px 1fr 92px;
+  align-items: center;
+  gap: 20px;
+}
+
+.op-burn-cap { font-size: 14px; }
+
+.op-burn-track {
+  height: 46px;
+  background: var(--surface-3);
+  border: var(--rule-w) var(--rule-style) var(--rule);
+  position: relative;
+  overflow: hidden;
+}
+
+.op-burn-bar {
+  height: 100%;
+  transform-origin: left;
+}
+
+.op-burn-earn {
+  width: 62.5%;             /* $1.00 of $1.60 max */
+  background: var(--text-mute);
+}
+
+.op-burn-spend {
+  width: 100%;              /* $1.60 = full track */
+  background: var(--accent);
+}
+
+.op-burn-val {
+  font-family: var(--font-display-en);
+  font-style: italic;
+  font-size: 40px;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.op-burn-val-accent { color: var(--accent); }
+
+.op-burn-gap {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.14em;
+}
+
+/* —— 右：财务台账 —— */
+.op-fin-col {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+.op-fin-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 34px 0 30px;
+  border-bottom: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+.op-fin-key { font-size: 13px; }
+
+.op-fin-val {
+  font-size: 96px;
+  line-height: 0.9;
+  color: var(--text);
+}
+
+.op-fin-val-loss { color: var(--accent); }
+
+.op-fin-delta {
+  font-size: 13px;
+  color: var(--accent);
+  letter-spacing: 0.14em;
+}
+
+.op-fin-note {
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--text-mute);
+  line-height: 1.5;
+  max-width: 420px;
+}
+
+/* —— step 0 动画 —— */
+@keyframes op-scale-in {
+  0%   { opacity: 0; transform: scale(0.55); }
+  60%  { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes op-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes op-grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes op-rise { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: translateY(0); } }
+
+.op-anim-fade      { animation: op-fade 650ms ease-out both; }
+.op-anim-fade-d    { animation: op-fade 650ms 300ms ease-out both; }
+.op-anim-fade-d2   { animation: op-fade 650ms 500ms ease-out both; }
+.op-anim-fade-d3   { animation: op-fade 650ms 900ms ease-out both; }
+.op-anim-fade-d4   { animation: op-fade 650ms 1400ms ease-out both; }
+.op-anim-scale     { animation: op-scale-in 1000ms cubic-bezier(.22,1,.36,1) both; }
+.op-anim-grow      { animation: op-grow-x 700ms 200ms ease-out both; transform-origin: left; }
+.op-anim-grow-earn { animation: op-grow-x 800ms 800ms cubic-bezier(.22,1,.36,1) both; }
+.op-anim-grow-spend{ animation: op-grow-x 1000ms 1100ms cubic-bezier(.22,1,.36,1) both; }
+.op-anim-burnwrap  { animation: op-rise 700ms 650ms ease-out both; }
+.op-anim-fin1      { animation: op-rise 700ms 350ms ease-out both; }
+.op-anim-fin2      { animation: op-rise 700ms 600ms ease-out both; }
+.op-anim-fin3      { animation: op-rise 700ms 850ms ease-out both; }
+
+
+/* ═══════════════════════════════════════════════════════════
+ * STEP 1 — 微软关系 + Anthropic 对比
+ * 主导动作：竖向分隔线自上而下生长 + 营收条形自底向上生长
+ * ═══════════════════════════════════════════════════════════ */
+.op-contrast-scene {
+  flex-direction: column;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+  width: 100%;
+  height: 100%;
+  justify-content: flex-start;
+}
+
+.op-contrast-head { margin-bottom: 44px; }
+.op-contrast-head .kicker { font-size: 16px; }
+
+.op-contrast-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 2px 1fr;
+  gap: 64px;
+  align-items: stretch;
+}
+
+.op-ct-left,
+.op-ct-right {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.op-ct-tag { font-size: 13px; letter-spacing: 0.18em; }
+
+/* 竖向分隔线 */
+.op-ct-divider {
+  background: var(--rule);
+  width: 2px;
+  transform-origin: top;
+}
+
+/* —— 左侧 —— */
+.op-ct-numwrap { display: flex; flex-direction: column; gap: 8px; }
+
+.op-ct-num {
+  font-size: 150px;
+  line-height: 0.85;
+  color: var(--accent);
+}
+
+.op-ct-cap {
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  color: var(--text-2);
+}
+
+.op-ct-sub {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding-left: 4px;
+  border-left: var(--rule-w) var(--rule-style) var(--rule);
+  padding-left: 22px;
+}
+
+.op-ct-sub-num {
+  font-size: 56px;
+  line-height: 0.9;
+  color: var(--text);
+}
+
+.op-ct-sub-cap { font-size: 13px; }
+
+/* 资金流向 SVG */
+.op-payflow { margin-top: 4px; }
+.op-payflow svg { width: 100%; max-width: 440px; height: 56px; }
+.op-payflow-line {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 8 8;
+}
+.op-payflow-arrow {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.op-payflow-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--text-mute);
+  letter-spacing: 0.2em;
+}
+
+.op-ct-quote {
+  font-size: 38px;
+  line-height: 1.3;
+  margin: 0;
+}
+
+/* —— 右侧 —— */
+.op-rev-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 56px;
+  height: 320px;
+  padding: 0 12px;
+}
+
+.op-rev-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.op-rev-val {
+  font-size: 64px;
+  line-height: 0.9;
+  color: var(--text);
+}
+
+.op-rev-val-mute { color: var(--text-mute); }
+
+.op-rev-bar {
+  width: 120px;
+  transform-origin: bottom;
+}
+
+.op-rev-anthropic {
+  height: 300px;            /* $300B → tallest */
+  background: var(--accent);
+}
+
+.op-rev-openai {
+  height: 250px;            /* $250B */
+  background: var(--text-mute);
+}
+
+.op-rev-name {
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.op-rev-flag {
+  position: absolute;
+  top: -6px;
+  right: -28px;
+  font-size: 12px;
+  color: var(--accent);
+  border: var(--rule-w) var(--rule-style) var(--accent);
+  padding: 3px 8px;
+  letter-spacing: 0.18em;
+}
+
+.op-ct-profit {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding-top: 22px;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+.op-ct-profit-num {
+  font-size: 84px;
+  line-height: 0.9;
+  color: var(--text);
+}
+
+.op-ct-profit-cap {
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  color: var(--text-mute);
+}
+
+.op-ct-note {
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-mute);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* —— step 1 动画 —— */
+@keyframes op-grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes op-drop-in { from { opacity: 0; transform: translateY(-26px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes op-draw-vline { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+.op-anim-ct-l       { animation: op-drop-in 650ms 200ms ease-out both; }
+.op-anim-ct-l2      { animation: op-rise 700ms 450ms ease-out both; }
+.op-anim-ct-l3      { animation: op-fade 650ms 800ms ease-out both; }
+.op-anim-payflow    { animation: op-fade 700ms 1100ms ease-out both; }
+.op-anim-ct-l4      { animation: op-rise 800ms 1300ms cubic-bezier(.22,1,.36,1) both; }
+.op-anim-divider    { animation: op-draw-vline 900ms 300ms ease-out both; transform-origin: top; }
+
+.op-anim-ct-r       { animation: op-drop-in 650ms 400ms ease-out both; }
+.op-anim-rev1       { animation: op-rise 650ms 700ms ease-out both; }
+.op-anim-rev2       { animation: op-rise 650ms 950ms ease-out both; }
+.op-anim-grow-rev1  { animation: op-grow-y 900ms 900ms cubic-bezier(.22,1,.36,1) both; }
+.op-anim-grow-rev2  { animation: op-grow-y 900ms 1150ms cubic-bezier(.22,1,.36,1) both; }
+.op-anim-profit     { animation: op-rise 700ms 1400ms ease-out both; }
+.op-anim-ct-r4      { animation: op-fade 650ms 1700ms ease-out both; }
+
+
+/* ═══════════════════════════════════════════════════════════
+ * STEP 2 — 对你的意义
+ * 主导动作：SVG 波浪趋势线自绘（stroke-dashoffset）
+ * ═══════════════════════════════════════════════════════════ */
+.op-mean-scene {
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+}
+
+.op-mean-inner {
+  max-width: 1180px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.op-mean-kicker { font-size: 16px; }
+
+.op-mean-quote {
+  font-size: 80px;
+  line-height: 1.2;
+}
+.op-mean-quote p { margin: 0; }
+.op-mean-sub { color: var(--accent); }
+
+/* SVG 趋势线 */
+.op-trend { margin-top: 8px; }
+.op-trend-svg { width: 100%; height: auto; max-height: 260px; }
+
+.op-trend-axis {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.op-trend-path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* length approx — set generously, dashoffset draws it */
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+}
+
+.op-trend-dot {
+  fill: var(--accent);
+  opacity: 0;
+}
+
+.op-trend-cap {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  fill: var(--text-mute);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.op-trend-cap-low { fill: var(--accent); }
+
+/* 两股力量 */
+.op-mean-forces {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  margin-top: 12px;
+}
+
+.op-force {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 28px 0;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+.op-force-arrow {
+  font-family: var(--font-display-en);
+  font-style: italic;
+  font-size: 88px;
+  line-height: 0.8;
+  font-weight: 400;
+}
+
+.op-force-down .op-force-arrow { color: var(--accent); }
+.op-force-up .op-force-arrow { color: var(--text); }
+
+.op-force-text {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-2);
+  padding-top: 8px;
+}
+
+.op-force-iponum {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.op-mean-tail {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 400;
+  color: var(--text-mute);
+  margin: 0;
+}
+
+/* —— step 2 动画 —— */
+@keyframes op-draw-path {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes op-pop-dot {
+  0%   { opacity: 0; transform: scale(0); }
+  60%  { opacity: 1; transform: scale(1.4); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes op-slide-in {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.op-anim-mean       { animation: op-slide-in 800ms cubic-bezier(.22,1,.36,1) both; }
+.op-anim-draw       { animation: op-draw-path 1500ms 500ms ease-out forwards; }
+.op-anim-dot-start  { animation: op-pop-dot 500ms 600ms ease-out both; transform-origin: center; }
+.op-anim-dot-end    { animation: op-pop-dot 500ms 1900ms ease-out both; transform-origin: center; }
+.op-anim-force1     { animation: op-rise 700ms 1100ms ease-out both; }
+.op-anim-force2     { animation: op-rise 700ms 1400ms ease-out both; }

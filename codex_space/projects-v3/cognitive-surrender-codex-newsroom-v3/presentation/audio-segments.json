@@ -1,0 +1,20 @@
+[
+  {
+    "chapter": "coldopen",
+    "step": 1,
+    "text": "AI 给了你一段答案。很完整。很顺。你复制，改两句，提交。事情推进了。但有人问你：这份判断的理由是什么？你突然卡住。你只能说：它是这么写的。",
+    "audio": "coldopen/1.mp3"
+  },
+  {
+    "chapter": "coldopen",
+    "step": 2,
+    "text": "这个瞬间，比“AI 会不会犯错”更麻烦。因为 AI 可能没有骗你。它只是太像答案。沃顿的研究者把这种状态叫作：认知投降。",
+    "audio": "coldopen/2.mp3"
+  },
+  {
+    "chapter": "coldopen",
+    "step": 3,
+    "text": "不是你用了 AI。而是 AI 的输出，悄悄变成了你的判断。你还以为方向盘在自己手里。",
+    "audio": "coldopen/3.mp3"
+  }
+]

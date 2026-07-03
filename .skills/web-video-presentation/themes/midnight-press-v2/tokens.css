@@ -1,0 +1,150 @@
+/* ─────────────────────────────────────────────────────────────────────
+ * Theme · midnight-press-v2  (Vizplainer-inspired dynamic upgrade)
+ *
+ *   Built on the same cinematic dark DNA as midnight-press: warm espresso
+ *   (not pure black), single hot-orange accent, Instrument Serif italic
+ *   English vs Noto Serif SC Chinese. V2 adds Vizplainer-inspired dynamic
+ *   tokens that make the dark stage *breathe* — glow pulses like embers,
+ *   particles float upward, spotlight dims periphery for dramatic focus.
+ *
+ *   v1 → v2 changes:
+ *     • ALL v1 tokens preserved unchanged (full backward compat)
+ *     • NEW: glow / shimmer / mesh / particle / gradient / counter tokens
+ *     • NEW: calibrated for cinematic / atmospheric / dramatic feel
+ *     • Motion kept slow (cinematic DNA) but now *living*
+ *
+ *   character knobs (inherited from v1):
+ *     • hero numbers   — italic editorial serif
+ *     • rule           — 1px solid warm hairline
+ *     • card radius    — sharp (small radius on cards)
+ *     • surface        — warm vignette only, no grain
+ *     • motion         — slow + cinematic, now breathing
+ *
+ *   v2 dynamic signatures:
+ *     • glow-border    — hot orange breathing glow, dual-hue orange→amber
+ *     • glow-breathe   — focal elements pulse with fire-like light
+ *     • shimmer        — warm amber light sweep across dark surface
+ *     • mesh           — orange + deep ember atmospheric depth
+ *     • particles      — floating embers drifting upward
+ *     • spotlight      — dramatic dark vignette focusing the mechanism
+ *     • gradient-text  — cream → orange → cream shifting headline
+ * ───────────────────────────────────────────────────────────────────── */
+:root {
+  /* ─── palette (unchanged from v1) ─── */
+  --shell:        #0d0b09;
+  --surface:      #1a1714;
+  --surface-2:    #231f1a;
+  --surface-3:    #2c2823;
+  --text:         #f5f0e5;
+  --text-2:       #ece4d2;
+  --text-mute:    #7a7972;
+  --text-faint:   #4a443e;
+  --rule:         #2f2a25;
+  --accent:       #ff4a2b;
+  --accent-soft:  rgba(255, 74, 43, 0.14);
+  --accent-glow:  rgba(255, 74, 43, 0.55);
+
+  /* ─── fonts (unchanged from v1) ─── */
+  --font-display-cn: "Noto Serif SC", "Source Han Serif SC", serif;
+  --font-display-en: "Instrument Serif", "GT Sectra", "Playfair Display", Georgia, serif;
+  --font-body:       "Manrope", "Inter", "Noto Sans SC", -apple-system, sans-serif;
+  --font-mono:       "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+  --font-features:   "ss01", "cv11", "tnum";
+
+  /* ─── motion: slow & cinematic (unchanged from v1) ─── */
+  --dur-base:       700ms;
+  --dur-slow:       1100ms;
+  --dur-cinematic:  1600ms;
+
+  /* ─── design identity (unchanged from v1) ─── */
+  --r-card:        var(--r-sm);
+  --r-stage:       0;
+  --rule-w:        1px;
+  --rule-style:    solid;
+  --hero-num-font:    var(--font-display-en);
+  --hero-num-style:   italic;
+  --hero-num-weight:  400;
+  --hero-num-track:   -0.025em;
+  --stage-pad-x:   140px;
+  --stage-pad-y:   100px;
+
+  /* ─── decoration: warm vignette (unchanged from v1) ─── */
+  --surface-vignette:
+    radial-gradient(circle at 50% 60%, transparent 0%, rgba(0, 0, 0, 0.45) 100%);
+
+  /* ═══════════════════════════════════════════════════════════════════
+   * V2 DYNAMIC EFFECT TOKENS — Vizplainer-inspired
+   * Calibrated for cinematic / atmospheric / dramatic feel.
+   * ═══════════════════════════════════════════════════════════════════ */
+
+  /* ── Glow (hot orange breathing with amber secondary — like fire) ── */
+  --glow-2:        rgba(255, 180, 60, 0.40);    /* warm amber — fire secondary */
+  --glow-blur:     28px;                         /* wider, softer glow on dark */
+  --glow-spread:   4px;
+  --glow-dur:      3500ms;                       /* breathing pace, like embers */
+
+  /* ── Shimmer (warm amber light sweep on dark) ── */
+  --shimmer-color:  rgba(255, 180, 100, 0.08);   /* subtle warm light band */
+  --shimmer-dur:    2800ms;
+
+  /* ── Block stagger (dramatic sequential reveal) ── */
+  --stagger-gap:   130ms;
+
+  /* ── Counter (dramatic data reveal) ── */
+  --counter-dur:   2000ms;                       /* slow, dramatic count-up */
+
+  /* ── Border trace (glowing edge drawing) ── */
+  --trace-dur:     1300ms;
+
+  /* ── Spotlight (dramatic dark focus — the "mechanism" spotlight) ── */
+  --spotlight-color: rgba(0, 0, 0, 0.65);        /* deep dark dimming */
+  --spotlight-size:  600px;                       /* wide dramatic spotlight */
+
+  /* ── Breathe pulse (focal element fire-glow) ── */
+  --pulse-dur:     2800ms;                       /* breathing fire pace */
+  --pulse-scale:   1.05;
+  --pulse-bright:  1.2;                          /* brighter glow on dark */
+
+  /* ── Mesh drift (orange + deep ember atmospheric depth) ── */
+  --mesh-c1:       rgba(255, 74, 43, 0.12);      /* hot orange blob */
+  --mesh-c2:       rgba(255, 140, 50, 0.08);     /* warm amber blob */
+  --mesh-c3:       rgba(180, 60, 20, 0.06);      /* deep ember blob */
+  --mesh-blur:     120px;                         /* heavy blur for atmosphere */
+  --mesh-dur:      10000ms;
+  --mesh-opacity:  0.7;
+
+  /* ── Data bar (dramatic chart growth) ── */
+  --bar-dur:       var(--dur-cinematic);
+
+  /* ── Slide panel (cinematic scene transition) ── */
+  --slide-x:       100px;
+  --slide-rot:     2deg;                          /* more dramatic rotation */
+
+  /* ── Typewriter (terminal wire-feed) ── */
+  --type-dur:      2500ms;
+
+  /* ── Particles (floating embers) ── */
+  --particle-color:   rgba(255, 120, 50, 0.35);  /* glowing ember orange */
+  --particle-size:    3px;
+  --particle-opacity: 0.6;
+  --particle-dur:     7000ms;                     /* faster — embers rise quick */
+  --particle-sway:    20px;                       /* more sway — fire flicker */
+  --particle-shadow-1: 12vw 35vh 0 0 var(--particle-color);
+  --particle-shadow-2: 45vw 18vh 0 1px var(--particle-color);
+  --particle-shadow-3: 78vw 55vh 0 0 var(--particle-color);
+  --particle-shadow-4: 25vw 72vh 0 1px var(--particle-color);
+  --particle-shadow-5: 68vw 82vh 0 0 var(--particle-color);
+
+  /* ── Gradient text (cream → orange → cream shifting) ── */
+  --grad-c1:      var(--text);
+  --grad-c2:      var(--accent);
+  --grad-dur:     4500ms;
+
+  /* ── Orbit indicator (processing / AI thinking) ── */
+  --orbit-size:   44px;
+  --orbit-dot:    7px;
+  --orbit-dur:    1800ms;
+
+  /* ── Text shadow: warm glow on serif (enhanced from v1) ── */
+  --text-shadow:  0 0 30px rgba(255, 74, 43, 0.06);
+}

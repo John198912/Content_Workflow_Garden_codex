@@ -1,0 +1,741 @@
+/* Chapter 2 · data-split — CSS prefix: .ds- */
+
+/* ═══ shared ═══ */
+.ds-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+  box-sizing: border-box;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ds-rule {
+  flex: 1;
+  width: 100%;
+}
+
+.ds-accent { color: var(--accent); }
+.ds-ink { color: var(--text); }
+.ds-mute { color: var(--text-mute); }
+
+.ds-num-fallback { /* fallback visible when @property unsupported */ }
+@supports (syntax: "<integer>") {
+  .ds-num-fallback { display: none; }
+}
+
+/* shared animations */
+.ds-path-draw {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: ds-draw-path 1.4s var(--ease-expo) forwards;
+  animation-delay: 400ms;
+}
+@keyframes ds-draw-path {
+  to { stroke-dashoffset: 0; }
+}
+
+.ds-card-rise {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: ds-card-rise 700ms var(--ease-expo) forwards;
+  animation-delay: calc(var(--i, 0) * 200ms);
+}
+@keyframes ds-card-rise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ds-row-slide {
+  opacity: 0;
+  transform: translateX(-40px);
+  animation: ds-row-slide 600ms var(--ease-expo) forwards;
+  animation-delay: calc(var(--i, 0) * 250ms + 400ms);
+}
+@keyframes ds-row-slide {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.ds-headline-in {
+  opacity: 0;
+  transform: translateX(-30px);
+  animation: ds-headline-slide 700ms var(--ease-expo) forwards;
+  animation-delay: 200ms;
+}
+@keyframes ds-headline-slide {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.ds-stamp-in {
+  opacity: 0;
+  transform: scale(0.8);
+  animation: ds-stamp 600ms var(--ease-overshoot) forwards;
+  animation-delay: calc(var(--i, 0) * 200ms + 500ms);
+}
+@keyframes ds-stamp {
+  60% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.ds-dot-pop {
+  opacity: 0;
+  transform: scale(0);
+  animation: ds-dot-pop 500ms var(--ease-overshoot) forwards;
+  animation-delay: calc(var(--i, 0) * 200ms + 1.6s);
+}
+@keyframes ds-dot-pop {
+  to { opacity: 1; transform: scale(1); }
+}
+
+.ds-dot-ring {
+  opacity: 0;
+  animation: ds-dot-ring 600ms var(--ease-quart) forwards;
+  animation-delay: 2s;
+}
+@keyframes ds-dot-ring {
+  to { opacity: 0.4; }
+}
+
+/* ═══ step 0: 规律打破 ═══ */
+.ds-break-scene {
+  align-items: stretch;
+  gap: 20px;
+}
+
+.ds-break-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ds-break-kicker {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.ds-break-grid {
+  display: flex;
+  gap: 32px;
+  width: 100%;
+  flex: 1;
+  align-items: stretch;
+}
+
+.ds-break-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 28px 24px;
+  border: 1px solid var(--rule);
+  background: var(--surface-2);
+}
+
+.ds-break-card-tag {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  font-weight: 500;
+}
+.ds-break-card-tag.ds-accent { color: var(--accent); }
+
+.ds-break-svg {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+}
+
+.ds-break-card-verdict {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+.ds-break-card-verdict.ds-accent { color: var(--accent); }
+
+.ds-arrow-down { color: var(--text-mute); }
+.ds-arrow-up { color: var(--text); }
+.ds-break-card-verdict.ds-accent .ds-arrow-up { color: var(--accent); }
+
+.ds-break-card-note {
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-mute);
+  margin: 0;
+  font-style: italic;
+}
+
+.ds-break-conclusion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+}
+
+.ds-strike {
+  font-family: var(--font-body);
+  font-size: 28px;
+  color: var(--text-faint);
+  text-decoration: line-through;
+}
+
+.ds-mark {
+  font-family: var(--font-display-en);
+  font-size: 36px;
+  font-weight: 700;
+}
+
+/* ═══ step 1: 美国数据三组 ═══ */
+.ds-us-scene {
+  align-items: stretch;
+  gap: 14px;
+}
+
+.ds-us-masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.ds-us-masthead-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ds-us-kicker {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.ds-us-source {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-faint);
+}
+
+.ds-us-sample {
+  font-size: 36px;
+  color: var(--text-mute);
+  font-style: italic;
+}
+
+.ds-us-rule { height: 0; }
+
+.ds-us-headline {
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.ds-us-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 4px;
+}
+
+.ds-us-row {
+  display: grid;
+  grid-template-columns: 180px 1fr auto;
+  align-items: center;
+  gap: 24px;
+}
+
+.ds-us-num {
+  font-size: 88px;
+  line-height: 1;
+  text-align: right;
+}
+.ds-us-num.ds-accent { color: var(--accent); }
+.ds-us-num.ds-mute { color: var(--text-mute); }
+.ds-us-num.ds-ink { color: var(--text); }
+
+.ds-us-bar-track {
+  height: 12px;
+  background: var(--surface-3);
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.ds-us-bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0;
+  animation: ds-bar-h-grow 1s var(--ease-expo) forwards;
+  animation-delay: calc(var(--i, 0) * 250ms + 1000ms);
+}
+
+.ds-bar-ink { background: var(--text); }
+.ds-bar-accent { background: var(--accent); }
+.ds-bar-mute { background: var(--text-faint); }
+
+@keyframes ds-bar-h-grow {
+  to { width: var(--w, 50%); }
+}
+
+.ds-us-desc {
+  font-family: var(--font-body);
+  font-size: 20px;
+  margin: 0;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.ds-us-desc.ds-accent { color: var(--accent); }
+.ds-us-desc.ds-mute { color: var(--text-mute); }
+.ds-us-desc.ds-ink { color: var(--text-2); }
+
+.ds-us-caption {
+  font-family: var(--font-body);
+  font-size: 22px;
+  color: var(--text-mute);
+  text-align: center;
+  margin: 8px 0 0;
+  font-style: italic;
+}
+
+/* ═══ step 2: 专家vs公众鸿沟 ═══ */
+.ds-gap-scene {
+  align-items: stretch;
+  gap: 12px;
+}
+
+.ds-gap-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ds-gap-kicker {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.ds-gap-title {
+  font-family: var(--font-display-cn);
+  font-size: 80px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.ds-gap-chart {
+  display: flex;
+  gap: 32px;
+  width: 100%;
+  flex: 1;
+  align-items: stretch;
+}
+
+.ds-gap-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.ds-gap-domain {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.ds-gap-bars {
+  display: flex;
+  gap: 20px;
+  flex: 1;
+  align-items: flex-end;
+  width: 100%;
+  justify-content: center;
+  padding-bottom: 20px;
+}
+
+.ds-gap-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 120px;
+}
+
+.ds-gap-num {
+  font-size: 72px;
+  line-height: 1;
+}
+.ds-gap-num.ds-accent { color: var(--accent); }
+.ds-gap-num.ds-ink { color: var(--text); }
+
+.ds-gap-bar-track {
+  width: 100%;
+  height: 160px;
+  background: var(--surface-3);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.ds-gap-bar-fill {
+  width: 100%;
+  height: 0;
+  animation: ds-bar-v-grow 1s var(--ease-expo) forwards;
+  animation-delay: 600ms;
+}
+
+.ds-bar-expert {
+  background: var(--text);
+}
+.ds-bar-public {
+  background: var(--accent);
+}
+
+@keyframes ds-bar-v-grow {
+  to { height: var(--h, 50%); }
+}
+
+.ds-gap-label {
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--text-mute);
+  margin: 0;
+}
+
+.ds-gap-diff {
+  font-family: var(--font-body);
+  font-size: 22px;
+  color: var(--text-2);
+  margin: 0;
+  text-align: center;
+}
+.ds-gap-diff .ds-accent {
+  font-family: var(--font-display-en);
+  font-style: italic;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.ds-gap-conclusion {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  text-align: center;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  line-height: 1.3;
+}
+
+/* ═══ step 3: Z世代暴跌 ═══ */
+.ds-gen-scene {
+  align-items: stretch;
+  gap: 16px;
+}
+
+.ds-gen-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ds-gen-kicker {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.ds-gen-title {
+  font-family: var(--font-display-cn);
+  font-size: 80px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.ds-gen-chart {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-gen-svg {
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+}
+
+.ds-gen-labels {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0 8%;
+  pointer-events: none;
+}
+
+.ds-gen-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.ds-gen-num {
+  font-size: 64px;
+  line-height: 1;
+}
+.ds-gen-num.ds-accent { color: var(--accent); }
+.ds-gen-num.ds-ink { color: var(--text); }
+
+.ds-gen-year {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-mute);
+  letter-spacing: 0.06em;
+}
+
+.ds-gen-conclusion {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  text-align: center;
+  line-height: 1.2;
+}
+.ds-gen-conclusion .ds-accent {
+  font-family: var(--font-display-en);
+  font-style: italic;
+  font-size: 64px;
+}
+
+/* ═══ step 4: 中国三高并存 ═══ */
+.ds-cn-scene {
+  align-items: stretch;
+  gap: 16px;
+}
+
+.ds-cn-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.ds-cn-kicker {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.ds-cn-source {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-faint);
+}
+
+.ds-cn-rule { height: 0; }
+
+.ds-cn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+  flex: 1;
+}
+
+.ds-cn-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px 28px;
+  border: 1px solid var(--rule);
+  background: var(--surface-2);
+}
+
+.ds-cn-tag {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  font-weight: 500;
+}
+.ds-cn-card--accent .ds-cn-tag { color: var(--accent); }
+
+.ds-cn-num {
+  font-size: 72px;
+  line-height: 1;
+  color: var(--text);
+}
+.ds-cn-card--accent .ds-cn-num { color: var(--accent); }
+
+.ds-cn-suffix {
+  font-size: 48px;
+}
+
+.ds-cn-desc {
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-2);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.ds-cn-conclusion {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  text-align: center;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  line-height: 1.3;
+}
+
+/* ═══ step 5: 熟练麻木 ═══ */
+.ds-numb-scene {
+  justify-content: center;
+  position: relative;
+}
+
+.ds-numb-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display-cn);
+  font-size: 200px;
+  font-weight: 700;
+  color: var(--text-ghost);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0.4;
+  letter-spacing: -0.04em;
+}
+
+.ds-numb-layout {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.ds-numb-kicker {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-mute);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ds-numb-hero {
+  font-family: var(--font-display-cn);
+  font-size: 120px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.ds-numb-sub {
+  font-family: var(--font-body);
+  font-size: 32px;
+  margin: 0;
+  font-style: italic;
+}
+
+.ds-numb-divider {
+  width: 120px;
+  height: 1px;
+  background: var(--rule);
+  margin: 8px 0;
+}
+
+.ds-numb-transition {
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--text-2);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.ds-numb-teaser {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--text-mute);
+  margin: 8px 0 0;
+  letter-spacing: 0.04em;
+}
+
+.ds-numb-arrow {
+  width: 40px;
+  height: 28px;
+  margin: 4px 0;
+}
+
+.ds-draw-arrow {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: ds-draw-arrow-anim 1s var(--ease-expo) forwards;
+  animation-delay: 1s;
+}
+@keyframes ds-draw-arrow-anim {
+  to { stroke-dashoffset: 0; }
+}

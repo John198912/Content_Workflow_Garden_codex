@@ -1,0 +1,38 @@
+/* ─── timeline chapter ─── prefix: .tl- ─── */
+.tl-scene { display: flex; flex-direction: column; height: 100%; font-family: var(--font-body); color: var(--text); }
+.tl-center { align-items: center; justify-content: center; }
+.tl-accent { color: var(--accent); }
+.tl-accent-num { color: var(--accent); }
+
+/* Step 0: Intro */
+.tl-intro-label { font-family: var(--font-display-cn); font-size: 100px; font-weight: 700; line-height: 1.1; text-align: center; }
+.tl-intro-sub { font-family: var(--font-display-cn); font-size: 52px; font-weight: 400; color: var(--text-2); text-align: center; }
+.tl-intro-hint { font-family: var(--font-body); font-size: 24px; color: var(--text-mute); text-align: center; margin-top: 16px; font-style: italic; }
+
+/* Event card (steps 1-3) */
+.tl-event-card { display: flex; flex-direction: column; gap: 20px; max-width: 900px; width: 100%; padding: 40px 48px; border: 1px solid var(--rule); background: var(--surface-2); }
+.tl-event-card-accent { border-color: var(--accent); border-width: 2px; }
+.tl-event-date { display: flex; align-items: baseline; gap: 16px; }
+.tl-event-day { font-size: 120px; line-height: 1; }
+.tl-event-month { font-family: var(--font-mono); font-size: 18px; letter-spacing: 0.2em; color: var(--text-mute); }
+.tl-event-rule { width: 100%; }
+.tl-event-title { font-family: var(--font-display-cn); font-size: 48px; font-weight: 700; line-height: 1.2; }
+.tl-event-detail { font-family: var(--font-body); font-size: 26px; color: var(--text-2); line-height: 1.6; }
+.tl-event-firm { font-family: var(--font-mono); font-size: 20px; color: var(--text-mute); letter-spacing: 0.05em; }
+.tl-event-quote { font-family: var(--font-display-en); font-style: italic; font-size: 28px; color: var(--text); }
+.tl-event-tag { font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.12em; color: var(--text-faint); text-transform: uppercase; padding-top: 8px; border-top: 1px solid var(--rule); }
+.tl-tag-accent { color: var(--accent); }
+.tl-event-numbers { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.tl-big-num { font-size: 72px; }
+.tl-num-label { font-family: var(--font-mono); font-size: 16px; color: var(--text-mute); letter-spacing: 0.08em; }
+
+/* Step 4: Connection */
+.tl-connection-wrap { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+.tl-conn-label { font-family: var(--font-display-cn); font-size: 36px; font-weight: 600; padding: 12px 32px; border: 1px solid var(--rule); }
+.tl-conn-label-accent { border-color: var(--accent); color: var(--accent); }
+.tl-conn-arrow { display: flex; align-items: baseline; gap: 8px; }
+.tl-conn-num { font-size: 96px; color: var(--accent); }
+.tl-conn-unit { font-family: var(--font-display-cn); font-size: 36px; color: var(--text-mute); }
+.tl-conn-rule { width: 200px; }
+.tl-conn-verdict { font-family: var(--font-display-cn); font-size: 48px; font-weight: 600; line-height: 1.4; }
+.tl-conn-sub { font-family: var(--font-body); font-size: 26px; color: var(--text-mute); max-width: 800px; }

@@ -1,0 +1,104 @@
+.ava-scene {
+  width: 100%;
+  height: 100%;
+  padding: 82px 104px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-display-cn);
+  overflow: hidden;
+}
+
+.ava-sheet {
+  height: 100%;
+  display: grid;
+  align-content: center;
+  gap: 36px;
+}
+
+.ava-sheet h1 {
+  margin: 0;
+  font-size: 88px;
+}
+
+.ava-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 34px;
+}
+
+.ava-cols article {
+  min-height: 520px;
+  padding: 44px;
+  border: 2px solid var(--text);
+  background: var(--surface-2);
+}
+
+.ava-cols span,
+.ava-experiment span {
+  font-family: var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+  font-size: 22px;
+}
+
+.ava-cols p {
+  margin: 44px 0 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-body);
+  font-size: 36px;
+  color: var(--text-2);
+}
+
+.ava-cols .right p {
+  opacity: 0.18;
+}
+
+.ava-cols .right p.is-on {
+  opacity: 1;
+  color: var(--accent);
+}
+
+.ava-experiment,
+.ava-close {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+.ava-experiment b {
+  display: block;
+  margin-top: 28px;
+  color: var(--accent);
+  font-size: 140px;
+  line-height: 1;
+}
+
+.ava-experiment p {
+  font-family: var(--font-body);
+  font-size: 42px;
+  color: var(--text-2);
+}
+
+.ava-experiment footer {
+  margin-top: 36px;
+  padding: 22px 38px;
+  background: var(--accent);
+  color: var(--surface);
+  font-size: 48px;
+}
+
+.ava-close p {
+  margin: 0;
+  font-size: 68px;
+}
+
+.ava-close b {
+  display: block;
+  margin-top: 26px;
+  color: var(--accent);
+  font-size: 112px;
+  line-height: 1.05;
+}
+

@@ -1,0 +1,28 @@
+/* ─── measurement-fallacy chapter ─── prefix: .mf- ─── */
+.mf-scene { display: flex; flex-direction: column; height: 100%; font-family: var(--font-body); color: var(--text); }
+.mf-center { align-items: center; justify-content: center; }
+.mf-accent { color: var(--accent); }
+.mf-pre { font-family: var(--font-mono); font-size: 16px; letter-spacing: 0.1em; color: var(--text-mute); text-align: center; }
+.mf-name { font-family: var(--font-display-en); font-size: 64px; font-weight: 700; text-align: center; }
+.mf-hint { font-family: var(--font-body); font-size: 24px; color: var(--text-faint); text-align: center; font-style: italic; }
+.mf-bs-quote { font-family: var(--font-display-en); font-size: 52px; font-weight: 700; font-style: italic; line-height: 1.25; text-align: center; max-width: 1100px; margin: 0; }
+.mf-bs-trans { font-family: var(--font-display-cn); font-size: 36px; text-align: center; max-width: 900px; }
+.mf-tests-wrap { display: flex; flex-direction: column; gap: 20px; max-width: 1000px; }
+.mf-tests-label { font-family: var(--font-mono); font-size: 16px; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; text-align: center; }
+.mf-test { display: flex; align-items: center; gap: 20px; padding: 16px 24px; border: 1px solid var(--rule); background: var(--surface-2); }
+.mf-test-num { font-size: 48px; color: var(--accent); min-width: 80px; }
+.mf-test-name { font-family: var(--font-display-cn); font-size: 32px; font-weight: 700; min-width: 160px; }
+.mf-test-q { font-family: var(--font-body); font-size: 24px; color: var(--text-2); }
+.mf-yale-wrap { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+.mf-yale-pre { font-family: var(--font-body); font-size: 26px; color: var(--text-mute); }
+.mf-yale-finding { font-family: var(--font-display-cn); font-size: 34px; line-height: 1.5; }
+.mf-yale-result { font-family: var(--font-display-cn); font-size: 44px; font-weight: 700; }
+.mf-reframe-wrap { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+.mf-reframe-pre { font-family: var(--font-body); font-size: 26px; color: var(--text-mute); font-style: italic; }
+.mf-reframe-q { font-family: var(--font-display-cn); font-size: 64px; font-weight: 700; margin: 0; }
+.mf-reframe-a { font-family: var(--font-display-cn); font-size: 40px; font-weight: 500; }
+.mf-reframe-real { font-family: var(--font-display-cn); font-size: 36px; line-height: 1.5; }
+.mf-system-wrap { display: flex; flex-direction: column; align-items: center; gap: 28px; max-width: 900px; text-align: center; }
+.mf-system-item { font-family: var(--font-display-cn); font-size: 38px; line-height: 1.5; }
+.mf-system-rule { width: 120px; }
+.mf-system-llm { font-size: 36px; }

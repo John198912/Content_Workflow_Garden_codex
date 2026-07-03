@@ -1,0 +1,65 @@
+/* ═══════════════════════════════════════════════════════════════════
+ * Chapter 3 · openai — 烧钱最多的人
+ * CSS prefix: .op-   ·   3 steps (0–2)   ·   theme: newsroom-v2
+ *   0 — counter (financial ticker) + glow (loss pulse)
+ *   1 — gradient-text (contrast) + trace (rule)
+ *   2 — bar (cost ratio) + pulse
+ * ═══════════════════════════════════════════════════════════════════ */
+.op-stage { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden; padding: 0 100px; }
+.op-mesh { position: absolute; inset: -20%; background: radial-gradient(circle at 30% 40%, var(--mesh-c1) 0%, transparent 40%), radial-gradient(circle at 70% 60%, var(--mesh-c2) 0%, transparent 45%); filter: blur(var(--mesh-blur)); opacity: var(--mesh-opacity); animation: op-mesh-d var(--mesh-dur) ease-in-out infinite alternate; pointer-events: none; z-index: 0; }
+@keyframes op-mesh-d { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(2%,-2%) scale(1.04); } }
+
+/* STEP 0 — financial numbers */
+.op-fin-scene { z-index: 1; width: 100%; max-width: 1300px; }
+.op-fin-head { text-align: center; margin-bottom: 48px; }
+.op-fin-head .kicker { font-family: var(--font-mono); font-size: 20px; letter-spacing: 0.15em; color: var(--accent); display: block; margin-bottom: 12px; opacity: 0; animation: op-fade 0.5s 0.2s forwards; }
+.op-fin-title { font-family: var(--font-display-cn); font-size: 44px; color: var(--text); margin: 0; opacity: 0; animation: op-fade 0.6s 0.4s forwards; }
+.op-fin-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: var(--rule-w) var(--rule-style) var(--rule); border-bottom: var(--rule-w) var(--rule-style) var(--rule); }
+.op-fin-cell { padding: 36px 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; border-right: var(--rule-w) var(--rule-style) var(--rule); opacity: 0; transform: translateY(30px); }
+.op-fin-cell:last-child { border-right: none; }
+.op-fin-anim1 { animation: op-cell 0.7s 0.6s forwards; }
+.op-fin-anim2 { animation: op-cell 0.7s calc(0.6s + var(--stagger-gap)) forwards; }
+.op-fin-anim3 { animation: op-cell 0.7s calc(0.6s + var(--stagger-gap) * 2) forwards; }
+.op-fin-anim4 { animation: op-cell 0.7s calc(0.6s + var(--stagger-gap) * 3) forwards; }
+@keyframes op-cell { 0% { opacity: 0; transform: translateY(30px); } 100% { opacity: 1; transform: translateY(0); } }
+.op-fin-num { font-size: 56px; line-height: 1; color: var(--text); }
+.op-fin-num-loss { color: var(--accent); position: relative; }
+.op-fin-num-loss::after { content: ""; position: absolute; inset: -12px; border: var(--rule-w) var(--rule-style) var(--accent); box-shadow: 0 0 var(--glow-blur) var(--glow-spread) var(--accent-glow); animation: op-glow-p var(--glow-dur) ease-in-out infinite; opacity: 0; animation: op-glow-p var(--glow-dur) 1.5s ease-in-out infinite; }
+@keyframes op-glow-p { 0%,100% { opacity: 0.3; } 50% { opacity: 0.8; } }
+.op-fin-label { font-family: var(--font-display-cn); font-size: 20px; color: var(--text-2); }
+.op-fin-sub { font-size: 14px; color: var(--text-faint); }
+.op-fin-ratio { margin-top: 40px; display: flex; align-items: center; gap: 24px; opacity: 0; animation: op-fade 0.6s 1.6s forwards; }
+.op-ratio-text { font-family: var(--font-display-cn); font-size: 32px; color: var(--text); }
+.op-ratio-num { font-family: var(--font-display-en); font-size: 48px; font-style: italic; color: var(--accent); }
+
+/* STEP 1 — Microsoft vs Anthropic */
+.op-cmp-scene { z-index: 1; width: 100%; max-width: 1300px; }
+.op-cmp-head { text-align: center; margin-bottom: 48px; }
+.op-cmp-head .kicker { font-family: var(--font-mono); font-size: 20px; letter-spacing: 0.15em; color: var(--accent); display: block; margin-bottom: 12px; opacity: 0; animation: op-fade 0.5s 0.2s forwards; }
+.op-cmp-title { font-family: var(--font-display-cn); font-size: 40px; color: var(--text); margin: 0; opacity: 0; animation: op-fade 0.6s 0.4s forwards; }
+.op-cmp-split { display: flex; gap: 0; border: var(--rule-w) var(--rule-style) var(--rule); }
+.op-cmp-side { flex: 1; padding: 40px; display: flex; flex-direction: column; gap: 20px; opacity: 0; transform: translateX(-30px); }
+.op-cmp-side:first-child { border-right: var(--rule-w) var(--rule-style) var(--rule); }
+.op-cmp-side:last-child { transform: translateX(30px); }
+.op-cmp-anim1 { animation: op-slide-l 0.7s 0.6s forwards; }
+.op-cmp-anim2 { animation: op-slide-r 0.7s 0.9s forwards; }
+@keyframes op-slide-l { 0% { opacity: 0; transform: translateX(-30px); } 100% { opacity: 1; transform: translateX(0); } }
+@keyframes op-slide-r { 0% { opacity: 0; transform: translateX(30px); } 100% { opacity: 1; transform: translateX(0); } }
+.op-cmp-name { font-family: var(--font-display-cn); font-size: 32px; color: var(--text); }
+.op-cmp-name-win { background: linear-gradient(90deg, var(--grad-c1), var(--grad-c2), var(--grad-c1)); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: op-grad var(--grad-dur) ease-in-out infinite; }
+@keyframes op-grad { 0%,100% { background-position: 0% center; } 50% { background-position: 100% center; } }
+.op-cmp-stat { font-family: var(--font-display-en); font-size: 40px; font-style: italic; color: var(--text); }
+.op-cmp-stat-accent { color: var(--accent); }
+.op-cmp-desc { font-family: var(--font-body); font-size: 18px; color: var(--text-mute); line-height: 1.5; }
+
+/* STEP 2 — what it means */
+.op-mean-scene { z-index: 1; text-align: center; }
+.op-mean-kicker { font-family: var(--font-mono); font-size: 20px; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 32px; opacity: 0; animation: op-fade 0.5s 0.2s forwards; }
+.op-mean-title { font-family: var(--font-display-cn); font-size: 48px; color: var(--text); margin: 0 0 40px; max-width: 900px; opacity: 0; animation: op-fade 0.6s 0.4s forwards; }
+.op-mean-path { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 32px; opacity: 0; animation: op-fade 0.6s 0.8s forwards; }
+.op-mean-arrow { font-family: var(--font-display-en); font-size: 36px; color: var(--text-faint); }
+.op-mean-dir { font-family: var(--font-display-cn); font-size: 28px; color: var(--text); }
+.op-mean-dir em { font-style: italic; color: var(--accent); }
+.op-mean-ipo { font-family: var(--font-body); font-size: 22px; color: var(--text-mute); max-width: 800px; line-height: 1.6; opacity: 0; animation: op-fade 0.6s 1.2s forwards; }
+.op-mean-ipo strong { color: var(--accent); font-weight: 600; }
+@keyframes op-fade { 0% { opacity: 0; } 100% { opacity: 1; } }

@@ -1,0 +1,47 @@
+{
+  "id": "bold-signal-v2",
+  "name": "Bold Signal v2",
+  "nameZh": "焦点信号 · 动效版",
+  "description": "The dark pitch-deck theme tuned for the FULL Vizplainer motion treatment: neon-border glow cards, breathing blue/purple-style ambient orbs (here hot-orange → magenta), shimmer sweeps, 3-state forward-flip carousel and pulsing live indicators. Punchy but smoothed easing — cinematic, never springy. The flagship demo theme for the v2 motion vocabulary.",
+  "descriptionZh": "暗色路演主题，按 Vizplainer 动效全量调校：霓虹边光晕卡、呼吸式环境光球(此处橙→品红替代蓝→紫)、shimmer 扫光、3 态前翻轮播、脉冲实时指示点。爽脆但平滑的 ease-out，有电影感、绝不弹跳。是 v2 动效词汇的旗舰演示主题。",
+  "mood": [
+    "dark",
+    "bold",
+    "signal",
+    "hero",
+    "modern",
+    "pitch",
+    "animated",
+    "neon-glow",
+    "motion-graphics"
+  ],
+  "bestFor": [
+    "pitch deck / 投资人路演",
+    "产品发布 / 新品宣传",
+    "营销片头 / brand keynote",
+    "AI 产品演示",
+    "需要强动效的宣言型章节"
+  ],
+  "preview": {
+    "shell": "#0c0c0c",
+    "surface": "#16161a",
+    "text": "#f5f5f5",
+    "accent": "#ff5722",
+    "accent2": "#d81e88"
+  },
+  "v2Of": "bold-signal",
+  "motionHooks": [
+    "cascade",
+    "rise-step",
+    "glow-card",
+    "ambient-orbs",
+    "shimmer",
+    "carousel-slide",
+    "tab-underline",
+    "accordion-row",
+    "status-dot",
+    "spinner",
+    "typing-dots",
+    "count-up"
+  ]
+}

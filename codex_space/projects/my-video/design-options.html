@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI 就业真相视频 · 视觉方向对比</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #111827;
+        --muted: #667085;
+        --line: #d8dde6;
+        --paper: #f6f4ee;
+        --white: #ffffff;
+        --red: #bd2b24;
+        --blue: #002fa7;
+        --cyan: #66d9ef;
+        --orange: #ff5a1f;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background: #e7ebef;
+        color: var(--ink);
+        font-family:
+          Inter, "IBM Plex Sans", "Noto Sans SC", -apple-system,
+          BlinkMacSystemFont, sans-serif;
+      }
+
+      .page {
+        max-width: 1480px;
+        margin: 0 auto;
+        padding: 56px 40px 80px;
+      }
+
+      header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 40px;
+        align-items: end;
+        margin-bottom: 34px;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 960px;
+        font-family: Georgia, "Noto Serif SC", serif;
+        font-size: 56px;
+        line-height: 1.05;
+        letter-spacing: 0;
+      }
+
+      .deck-note {
+        max-width: 620px;
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.6;
+      }
+
+      .criteria {
+        min-width: 320px;
+        padding: 22px 24px;
+        background: rgba(255,255,255,0.62);
+        border: 1px solid var(--line);
+      }
+
+      .criteria b {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 14px;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+
+      .criteria p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+
+      .option {
+        background: var(--white);
+        border: 1px solid var(--line);
+        box-shadow: 0 22px 80px rgba(15, 23, 42, 0.10);
+      }
+
+      .screen {
+        aspect-ratio: 16 / 9;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .meta {
+        padding: 24px 26px 28px;
+        display: grid;
+        gap: 16px;
+      }
+
+      .meta h2 {
+        margin: 0;
+        font-size: 26px;
+        letter-spacing: 0;
+      }
+
+      .meta p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .tags span {
+        padding: 6px 9px;
+        border: 1px solid var(--line);
+        color: #344054;
+        font-size: 12px;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+      }
+
+      .screen-a {
+        background: #f4ede0;
+        color: #171717;
+        font-family: Georgia, "Noto Serif SC", serif;
+        padding: 48px 54px;
+      }
+
+      .screen-a .mast {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 13px;
+        border-bottom: 3px double #171717;
+        font-size: 17px;
+        letter-spacing: .16em;
+      }
+
+      .screen-a h3 {
+        margin: 45px 0 0;
+        max-width: 620px;
+        font-size: 58px;
+        line-height: 1.02;
+      }
+
+      .screen-a .redline {
+        color: var(--red);
+      }
+
+      .screen-a .dates {
+        position: absolute;
+        right: 52px;
+        bottom: 48px;
+        display: grid;
+        gap: 10px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 18px;
+      }
+
+      .screen-a .dates span {
+        padding: 10px 14px;
+        border-left: 5px solid var(--red);
+        background: rgba(255,255,255,0.42);
+      }
+
+      .screen-b {
+        background:
+          linear-gradient(90deg, rgba(255,90,31,.08) 1px, transparent 1px),
+          linear-gradient(rgba(255,90,31,.08) 1px, transparent 1px),
+          #12100e;
+        background-size: 42px 42px;
+        color: #f8f1e7;
+        padding: 46px 54px;
+        font-family: "IBM Plex Mono", monospace;
+      }
+
+      .screen-b .ticker {
+        display: flex;
+        gap: 12px;
+        color: #ffb199;
+        font-size: 14px;
+      }
+
+      .screen-b .terminal {
+        position: absolute;
+        left: 54px;
+        right: 54px;
+        bottom: 50px;
+        display: grid;
+        gap: 13px;
+      }
+
+      .screen-b .terminal div {
+        display: grid;
+        grid-template-columns: 90px 1fr auto;
+        gap: 16px;
+        align-items: center;
+        padding: 13px 16px;
+        background: rgba(255,255,255,.055);
+        border: 1px solid rgba(255,255,255,.16);
+      }
+
+      .screen-b h3 {
+        margin: 52px 0 0;
+        max-width: 680px;
+        font-family: Impact, "Arial Black", sans-serif;
+        font-size: 66px;
+        line-height: .98;
+        letter-spacing: 0;
+      }
+
+      .screen-b .hot { color: var(--orange); }
+
+      .screen-c {
+        background:
+          linear-gradient(90deg, rgba(0,47,167,.08) 1px, transparent 1px),
+          linear-gradient(rgba(0,47,167,.08) 1px, transparent 1px),
+          #fafaf8;
+        background-size: 44px 44px;
+        color: #050505;
+        padding: 46px 52px;
+        font-family: Helvetica, Arial, "Noto Sans SC", sans-serif;
+      }
+
+      .screen-c .num {
+        position: absolute;
+        right: 52px;
+        top: 32px;
+        color: var(--blue);
+        font-size: 132px;
+        font-weight: 200;
+        line-height: 1;
+      }
+
+      .screen-c h3 {
+        margin: 122px 0 0;
+        max-width: 650px;
+        font-size: 54px;
+        font-weight: 300;
+        line-height: 1.05;
+      }
+
+      .screen-c .axis {
+        position: absolute;
+        left: 52px;
+        right: 52px;
+        bottom: 54px;
+        height: 2px;
+        background: var(--blue);
+      }
+
+      .screen-c .axis i {
+        position: absolute;
+        top: -22px;
+        width: 2px;
+        height: 46px;
+        background: var(--blue);
+      }
+
+      .screen-c .axis i:nth-child(1) { left: 8%; }
+      .screen-c .axis i:nth-child(2) { left: 38%; }
+      .screen-c .axis i:nth-child(3) { left: 74%; }
+
+      .screen-d {
+        background: #0e1830;
+        color: #e6f0ff;
+        padding: 42px 52px;
+        font-family: "IBM Plex Mono", monospace;
+      }
+
+      .screen-d::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, rgba(102,217,239,.11) 1px, transparent 1px),
+          linear-gradient(rgba(102,217,239,.11) 1px, transparent 1px);
+        background-size: 38px 38px;
+      }
+
+      .screen-d > * { position: relative; }
+
+      .screen-d .schema {
+        position: absolute;
+        right: 52px;
+        top: 52px;
+        width: 260px;
+        height: 260px;
+        border: 2px dashed var(--cyan);
+      }
+
+      .screen-d .schema::before,
+      .screen-d .schema::after {
+        content: "";
+        position: absolute;
+        background: var(--cyan);
+      }
+
+      .screen-d .schema::before {
+        left: 50%;
+        top: -70px;
+        width: 2px;
+        height: 398px;
+      }
+
+      .screen-d .schema::after {
+        top: 50%;
+        left: -70px;
+        width: 398px;
+        height: 2px;
+      }
+
+      .screen-d h3 {
+        margin: 60px 0 0;
+        max-width: 590px;
+        color: var(--cyan);
+        font-size: 46px;
+        line-height: 1.08;
+      }
+
+      .screen-d .formula {
+        position: absolute;
+        left: 52px;
+        bottom: 48px;
+        display: flex;
+        gap: 13px;
+        align-items: center;
+        font-size: 16px;
+      }
+
+      .screen-d .formula span {
+        padding: 10px 12px;
+        border: 1px solid rgba(102,217,239,.52);
+        background: rgba(102,217,239,.08);
+      }
+
+      .pick {
+        margin-top: 32px;
+        padding: 28px 30px;
+        background: #111827;
+        color: #f9fafb;
+      }
+
+      .pick h2 {
+        margin: 0 0 12px;
+        font-size: 24px;
+      }
+
+      .pick p {
+        margin: 0;
+        color: #d1d5db;
+        font-size: 17px;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <div>
+          <h1>《当 AI 开始改口》视频模板方向对比</h1>
+          <p class="deck-note">
+            这不是最终成片，只是视觉模板选择板。你选定方向后，我会先重做第一 part
+            给你确认，再统一改完整片。
+          </p>
+        </div>
+        <aside class="criteria">
+          <b>选择标准</b>
+          <p>这条内容不是鸡汤，也不是科技炫技。核心气质应该是：资本叙事、新闻调查、数据证据、最后落回个人重新定价。</p>
+        </aside>
+      </header>
+
+      <section class="grid">
+        <article class="option">
+          <div class="screen screen-a">
+            <div class="mast">
+              <span>THE AI JOBS FILE</span>
+              <span>May 2026</span>
+            </div>
+            <h3>当 AI 开始<span class="redline">"改口"</span></h3>
+            <div class="dates">
+              <span>5.22 OpenAI S-1</span>
+              <span>5.26 Altman 认错</span>
+              <span>5.28 Anthropic 9650B</span>
+            </div>
+          </div>
+          <div class="meta">
+            <h2>A · 调查报社版</h2>
+            <p>像一篇被拍成视频的深度特稿。适合强调“时间线、报道证据、叙事变化”，可信度强，最稳。</p>
+            <div class="tags">
+              <span>newsroom</span><span>纪录片</span><span>报纸排版</span><span>低炫技</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="option">
+          <div class="screen screen-b">
+            <div class="ticker">
+              <span>IPO WATCH</span><span>VALUATION</span><span>LAYOFFS</span><span>TOKEN BURN</span>
+            </div>
+            <h3>PUBLIC STORY <span class="hot">SOFTENS</span><br />BUDGET LINE HARDENS</h3>
+            <div class="terminal">
+              <div><span>5.22</span><b>S-1 FILED</b><span>PRIVATE</span></div>
+              <div><span>5.26</span><b>ALT_MAN WALKBACK</b><span>DAY +4</span></div>
+              <div><span>5.28</span><b>ANTHROPIC 965B</b><span>TOP VAL</span></div>
+            </div>
+          </div>
+          <div class="meta">
+            <h2>B · 资本雷达版</h2>
+            <p>更像 Bloomberg 终端 + 风险监控大屏。节奏更紧，适合把“估值、IPO、裁员、token 成本”拍出压迫感。</p>
+            <div class="tags">
+              <span>midnight / signal</span><span>暗色</span><span>资本市场</span><span>强冲击</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="option">
+          <div class="screen screen-c">
+            <div class="num">04</div>
+            <h3>when narrative meets public market pricing</h3>
+            <div class="axis"><i></i><i></i><i></i></div>
+          </div>
+          <div class="meta">
+            <h2>C · 瑞士数据版</h2>
+            <p>克制、国际化、数据报告感。适合 B 站/YouTube 长视频里做高级信息图，但情绪冲击弱一些。</p>
+            <div class="tags">
+              <span>swiss-ikb</span><span>网格系统</span><span>信息图</span><span>高级克制</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="option">
+          <div class="screen screen-d">
+            <div class="schema"></div>
+            <h3>AI 不只替代岗位，它重构岗位所在的系统。</h3>
+            <div class="formula">
+              <span>public narrative</span><b>→</b><span>enterprise budget</span><b>→</b><span>human repricing</span>
+            </div>
+          </div>
+          <div class="meta">
+            <h2>D · 系统蓝图版</h2>
+            <p>把全片拍成一张不断展开的组织系统图。非常适合解释“岗位不是点，组织是系统”，但金融新闻感少一点。</p>
+            <div class="tags">
+              <span>blueprint</span><span>系统拆解</span><span>工程图</span><span>逻辑强</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="pick">
+        <h2>我的推荐排序</h2>
+        <p>
+          首选 A 调查报社版：最贴合“AI 教父改口 + IPO + 估值 + 就业真相”的内容气质。
+          如果你想要更有短视频冲击力，选 B。想要更高级克制，选 C。想突出系统思维，选 D。
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,164 @@
+/* Chapter 6 · fear-table — CSS prefix: .ftb- */
+
+.ftb-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+  box-sizing: border-box;
+  gap: 20px;
+}
+
+.ftb-fade-up {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: ftb-up var(--dur-base) var(--ease-quart) forwards;
+  animation-delay: calc(var(--i, 0) * 160ms);
+}
+@keyframes ftb-up { to { opacity: 1; transform: translateY(0); } }
+
+.ftb-accent { color: var(--accent); }
+
+.ftb-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+.ftb-kicker {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ftb-rule { flex: 1; }
+
+/* table */
+.ftb-table {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.ftb-thead {
+  display: grid;
+  grid-template-columns: 120px 140px 160px 1fr;
+  gap: 0;
+  border-bottom: 2px solid var(--text);
+}
+.ftb-th {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-mute);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 10px 12px;
+  font-weight: 500;
+}
+
+.ftb-row {
+  display: grid;
+  grid-template-columns: 120px 140px 160px 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--rule);
+  border-left: 4px solid transparent;
+  align-items: center;
+  opacity: 0;
+  transform: translateX(-30px);
+  animation: ftb-row-in 600ms var(--ease-expo) forwards;
+  animation-delay: calc(var(--i, 0) * 300ms + 200ms);
+}
+.ftb-warn { border-left-color: var(--text-faint); }
+.ftb-no { border-left-color: var(--accent); }
+.ftb-never { border-left-color: var(--accent); }
+@keyframes ftb-row-in {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.ftb-td {
+  padding: 14px 12px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--text-2);
+  line-height: 1.4;
+}
+.ftb-td-layer {
+  font-family: var(--font-display-cn);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--text);
+}
+.ftb-td-fear {
+  color: var(--text-mute);
+  font-style: italic;
+}
+
+.ftb-badge {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  padding: 3px 8px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ftb-badge::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.ftb-badge-warn {
+  color: var(--text-mute);
+  background: var(--surface-3);
+}
+.ftb-badge-warn::before { background: var(--text-faint); }
+.ftb-badge-no {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.ftb-badge-no::before { background: var(--accent); }
+.ftb-badge-never {
+  color: var(--surface);
+  background: var(--accent);
+}
+.ftb-badge-never::before { background: var(--surface); }
+
+/* row color coding — cure column as quote style */
+.ftb-td-cure {
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.ftb-warn .ftb-td-cure { color: var(--text-2); }
+.ftb-no .ftb-td-cure { color: var(--text); }
+.ftb-never .ftb-td-cure { color: var(--accent); font-weight: 700; }
+
+/* transition scene */
+.ftb-transition-scene {
+  gap: 24px;
+  text-align: center;
+}
+.ftb-transition-title {
+  font-family: var(--font-display-cn);
+  font-size: 88px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+.ftb-transition-sub {
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--text-mute);
+  margin: 0;
+  font-style: italic;
+}
